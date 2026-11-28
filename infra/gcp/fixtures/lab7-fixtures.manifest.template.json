@@ -1,0 +1,10 @@
+{
+  "users": [
+    { "username": "uat.custodian.a", "password": "GENERATED_THROWAWAY_PLACEHOLDER", "role": "CUSTODIAN" }
+  ],
+  "assets": [
+    { "assetId": "L7SYN-01", "name": "Lab 7 synthetic asset 01", "category": "Lab 7 synthetic", "description": "Disposable synthetic record for CR-01 RG-01/RG-05 verification. Not real equipment.", "custodianUsername": "uat.custodian.a" },
+    { "assetId": "L7SYN-02", "name": "Lab 7 synthetic asset 02", "category": "Lab 7 synthetic", "description": "Disposable synthetic record for CR-01 RG-01/RG-05 verification. Not real equipment.", "custodianUsername": "uat.custodian.a" },
+    { "assetId": "L7SYN-03", "name": "Lab 7 synthetic asset 03", "category": "Lab 7 synthetic", "description": "Disposable synthetic record for CR-01 RG-01/RG-05 verification. Not real equipment.", "custodianUsername": "uat.custodian.a" }
+  ]
+}
