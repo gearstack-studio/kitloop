@@ -43,6 +43,15 @@ describe('FEAT-05 borrower My loans: active and returned groups', () => {
     expect(panel.queryByText(/· (ACTIVE|RETURNED)$/)).toBeNull()
   })
 
+  it('TS-05R-08 AC-05R-8 (review on #112): equal return times are ordered by loan ID, not by API order', () => {
+    const sameTime = '2026-11-22T08:00:00Z'
+    const later = borrowerLoan('L9', 'Light stand', '2026-11-21T09:00:00Z', sameTime)   // API order: checkedOutAt desc
+    const earlier = borrowerLoan('L5', 'Boom arm', '2026-11-20T09:00:00Z', sameTime)
+    render(<Loans loans={[later, earlier]} status="ready" onRetry={vi.fn()} custodian={false} />)
+    const items = within(screen.getByRole('group', { name: 'Returned loans (2)' })).getAllByRole('article')
+    expect(items.map(item => item.querySelector('strong')?.textContent)).toEqual(['Boom arm · Returned', 'Light stand · Returned'])
+  })
+
   it('TS-05R-09 AC-05R-8 [RED]: each empty group shows its own message', () => {
     const view = render(<Loans loans={[]} status="ready" onRetry={vi.fn()} custodian={false} />)
     expect(within(group(/^Active loans \(0\)$/)).getByText('No active loans.')).toBeTruthy()
