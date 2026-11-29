@@ -193,7 +193,7 @@ This section was added for Deliverable 2 Part D (#104). It does **not** rewrite 
 
 ### Coverage gaps and planned final verification
 
-1. FR-13 to FR-17, BR-12, and the BR-05/BR-13 edit, report and retirement paths have **no executed tests**. They are contracted (#111, PR #115) and scheduled in `sprint-3-contracts.md` §7 for 30 Nov–9 Dec.
+1. FR-13 to FR-17, BR-12, and the BR-05/BR-13 edit, report and retirement paths have **no executed tests** in this version. They are contracted (#111, #115). FR-14 is targeted for 29 Nov (PR #118). FR-13 and FR-15–FR-17 are targeted for 3–9 Dec, a stated deviation from plan.md's exam-period mitigation (`sprint-3-contracts.md` r1.1 §7).
 2. Sprint 2 (FR-11 returned, FR-12) is verified on staging but **not yet released or production-verified**. #105 holds the release PR, the pipeline deploy, and synthetic production verification.
 3. Spec 10 (TS-04R-15 = TS-05R-12) passed locally (6/6) and is on PR #114, awaiting independent review.
 4. Final verification on the Sprint 3 release candidate: the full server, client and Playwright suites (including specs 09–11), the cross-feature regression (return ↔ availability ↔ quota ↔ new assets), and the post-deploy journey and persistence checks (#105, by 12 Dec).
