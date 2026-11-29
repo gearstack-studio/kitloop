@@ -1,10 +1,6 @@
-# FEAT-07 asset create green — commit 95efa1e (feat(assets): FEAT-07 asset creation GREEN (FR-14, BR-03, BR-05, NFR-03) (#103))
-# Run at: 2026-11-29T12:46:15Z
+# FEAT-07 asset create green — commit 9941aad (test(return): longer first-render wait in TS-04R-12 (flaky cold start) (#103))
+# Run at: 2026-11-29T12:48:38Z
 $ docker compose --profile test run --build --rm test sh -c 'npm run db:deploy && npx vitest run '
- Network kitloop-103i_default Creating 
- Network kitloop-103i_default Creating 
- Network kitloop-103i_default Created 
- Network kitloop-103i_default Created 
  Container kitloop-103i-db-test-1 Creating 
  Container kitloop-103i-db-test-1 Created 
  Container kitloop-103i-db-test-1 Starting 
@@ -15,18 +11,18 @@ $ docker compose --profile test run --build --rm test sh -c 'npm run db:deploy &
 #1 DONE 0.0s
 
 #2 [internal] load build definition from Dockerfile
-#2 transferring dockerfile: 2.34kB done
+#2 transferring dockerfile: 2.34kB 0.0s done
 #2 DONE 0.0s
 
 #3 resolve image config for docker-image://docker.io/docker/dockerfile:1
-#3 DONE 0.4s
+#3 DONE 1.0s
 
 #4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 #4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
 #4 CACHED
 
 #5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
-#5 DONE 0.4s
+#5 DONE 1.0s
 
 #6 [internal] load .dockerignore
 #6 transferring context: 288B done
@@ -37,65 +33,57 @@ $ docker compose --profile test run --build --rm test sh -c 'npm run db:deploy &
 #7 DONE 0.0s
 
 #8 [internal] load build context
-#8 transferring context: 447.02kB 0.5s done
-#8 DONE 0.5s
+#8 transferring context: 447.02kB 0.3s done
+#8 DONE 0.3s
 
-#9 [server-deps 3/7] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+#9 [server-deps 6/7] COPY server/prisma ./prisma
 #9 CACHED
 
-#10 [server-deps 5/7] RUN npm ci
+#10 [server-deps 2/7] WORKDIR /app/server
 #10 CACHED
 
-#11 [server-deps 2/7] WORKDIR /app/server
+#11 [server-deps 5/7] RUN npm ci
 #11 CACHED
 
-#12 [server-deps 4/7] COPY server/package*.json ./
+#12 [server-deps 3/7] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 #12 CACHED
 
-#13 [server-deps 6/7] COPY server/prisma ./prisma
+#13 [server-deps 4/7] COPY server/package*.json ./
 #13 CACHED
 
 #14 [server-deps 7/7] RUN npx prisma generate
 #14 CACHED
 
 #15 [server-test 1/2] COPY server/ ./
-#15 DONE 0.1s
+#15 CACHED
 
 #16 [server-test 2/2] RUN npm run build
-#16 0.407 
-#16 0.407 > server@1.0.0 build
-#16 0.407 > npm run typecheck && tsc -p tsconfig.build.json
-#16 0.407 
-#16 0.492 
-#16 0.492 > server@1.0.0 typecheck
-#16 0.492 > tsc --noEmit
-#16 0.492 
-#16 DONE 4.2s
+#16 CACHED
 
 #17 exporting to image
-#17 exporting layers
-#17 exporting layers 0.2s done
-#17 exporting manifest sha256:6641e83ba670a501e2ff66a54cd0be3848eb694ca361a81555020ec9790fd9de 0.0s done
-#17 exporting config sha256:f4fd3bde49b2d164ce0db1d04af0b99671fed65063ccdf529946b5972d122076 0.0s done
-#17 exporting attestation manifest sha256:864989eeb234e14203b5c409a53d34cd3c4ad62c2277e59092e50f263e3499ce 0.0s done
-#17 exporting manifest list sha256:7fefb43f987e920b536aa1226c3e09757cd00bae3a559410360432c1ca59e9df 0.0s done
+#17 exporting layers done
+#17 exporting manifest sha256:6641e83ba670a501e2ff66a54cd0be3848eb694ca361a81555020ec9790fd9de done
+#17 exporting config sha256:f4fd3bde49b2d164ce0db1d04af0b99671fed65063ccdf529946b5972d122076 done
+#17 exporting attestation manifest sha256:0236435eea929005f93ed420651e9f6469595f601c08e6e2f0a959e2281f31e5 0.0s done
+#17 exporting manifest list sha256:31b7c7dff915a5a1b147bd612e1733258f3ba97c7d7a08d4e89942bfe7b55fa0
+#17 exporting manifest list sha256:31b7c7dff915a5a1b147bd612e1733258f3ba97c7d7a08d4e89942bfe7b55fa0 0.0s done
 #17 naming to docker.io/library/kitloop-103i-test:latest done
-#17 unpacking to docker.io/library/kitloop-103i-test:latest 0.1s done
-#17 DONE 0.4s
+#17 unpacking to docker.io/library/kitloop-103i-test:latest done
+#17 DONE 0.1s
 
 #18 resolving provenance for metadata file
 #18 DONE 0.0s
  Image kitloop-103i-test Built 
  Container kitloop-103i-db-test-1 Waiting 
  Container kitloop-103i-db-test-1 Healthy 
- Container kitloop-103i-test-run-1fbd663ee745 Creating 
- Container kitloop-103i-test-run-1fbd663ee745 Created 
+ Container kitloop-103i-test-run-9efabc264248 Creating 
+ Container kitloop-103i-test-run-9efabc264248 Created 
 ◇ injected env (0) from .env.test
 
  RUN  v5.0.5 /app/server
 
- ✓ tests/request-lifecycle.test.ts (13 tests) 3043ms
- ✓ tests/auth.test.ts (19 tests) 1265ms
+ ✓ tests/request-lifecycle.test.ts (13 tests) 2797ms
+ ✓ tests/auth.test.ts (19 tests) 1169ms
 stdout | tests/borrowing-quota.test.ts > TC08a: starting at P = 1 with 2 parallel writes, capacity is never exceeded
 TC08a P=1, rounds=20: ["BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED"]
 
@@ -103,7 +91,7 @@ stdout | tests/borrowing-quota.test.ts > TC08a: starting at P = 0 with 3 paralle
 TC08a P=0, rounds=10: ["BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED"]
 
 stdout | tests/borrowing-quota.test.ts > TC20: submission racing checkout at P = 2 obeys the capacity invariant
-TC20 checkout, P=2: {"201/409":10}
+TC20 checkout, P=2: {"201/201":1,"201/409":9}
 
 stdout | tests/borrowing-quota.test.ts > TC20: submission racing checkout at P = 1 obeys the capacity invariant
 TC20 checkout, P=1: {"409/201":10}
@@ -117,55 +105,52 @@ TC20 decline, P=2: {"200/409":10}
 stdout | tests/borrowing-quota.test.ts > TC20: submission racing auto-decline at P = 2 obeys the capacity invariant
 TC20 auto-decline, P=2: {"201/409":10}
 
- ✓ tests/borrowing-quota.test.ts (23 tests) 8656ms
-   ✓ TC08a: starting at P = 1 with 2 parallel writes, capacity is never exceeded 1773ms
-   ✓ TC08a: starting at P = 0 with 3 parallel writes, capacity is never exceeded 1142ms
-   ✓ TC20: submission racing checkout at P = 2 obeys the capacity invariant 658ms
-   ✓ TC20: submission racing checkout at P = 1 obeys the capacity invariant 563ms
-   ✓ TC20: submission racing cancel at P = 2 obeys the capacity invariant 543ms
-   ✓ TC20: submission racing decline at P = 2 obeys the capacity invariant 551ms
-   ✓ TC20: submission racing auto-decline at P = 2 obeys the capacity invariant 1034ms
- ✓ tests/loan-return.test.ts (14 tests) 1483ms
- ✓ tests/catalog.test.ts (11 tests) 833ms
- ✓ tests/lifecycle-rollout.test.ts (13 tests) 5271ms
-   ✓ Phase 1, compatibility release (REQUEST_LIFECYCLE_WRITES=disabled) (5)
-     ✓ still reads lifecycle rows written while writes were enabled, so it is a safe rollback target after them 305ms
+ ✓ tests/borrowing-quota.test.ts (23 tests) 9672ms
+   ✓ TC08a: starting at P = 1 with 2 parallel writes, capacity is never exceeded 1847ms
+   ✓ TC08a: starting at P = 0 with 3 parallel writes, capacity is never exceeded 1463ms
+   ✓ TC20: submission racing checkout at P = 2 obeys the capacity invariant 738ms
+   ✓ TC20: submission racing checkout at P = 1 obeys the capacity invariant 648ms
+   ✓ TC20: submission racing cancel at P = 2 obeys the capacity invariant 701ms
+   ✓ TC20: submission racing decline at P = 2 obeys the capacity invariant 683ms
+   ✓ TC20: submission racing auto-decline at P = 2 obeys the capacity invariant 1169ms
+ ✓ tests/loan-return.test.ts (14 tests) 1268ms
+ ✓ tests/catalog.test.ts (11 tests) 795ms
+ ✓ tests/lifecycle-rollout.test.ts (13 tests) 5621ms
    ✓ Pre-lifecycle rollback gate: lifecycle-cli rollback-check --require-zero (PR #72 re-review P1) (4)
-     ✓ exits 0 and reports SAFE only when the expected database has zero lifecycle-only rows 603ms
-     ✓ exits 4 (UNSAFE) when lifecycle-only rows exist, e.g. after phase 2 and a rollback to phase 1 530ms
-     ✓ refuses (exit 2) without checking when connected to a different database or without --expect-database 575ms
-     ✓ exits 1 (not 0) when the database cannot be reached 367ms
- ✓ tests/borrow-requests.test.ts (10 tests) 2002ms
- ✓ tests/checkout.test.ts (11 tests) 1392ms
- ✓ tests/asset-create.test.ts (27 tests) 622ms
- ✓ tests/reconcile-competing-requests.test.ts (6 tests) 2282ms
+     ✓ exits 0 and reports SAFE only when the expected database has zero lifecycle-only rows 551ms
+     ✓ exits 4 (UNSAFE) when lifecycle-only rows exist, e.g. after phase 2 and a rollback to phase 1 380ms
+     ✓ refuses (exit 2) without checking when connected to a different database or without --expect-database 825ms
+     ✓ exits 1 (not 0) when the database cannot be reached 404ms
+ ✓ tests/borrow-requests.test.ts (10 tests) 1826ms
+ ✓ tests/checkout.test.ts (11 tests) 1381ms
+ ✓ tests/asset-create.test.ts (27 tests) 664ms
+ ✓ tests/reconcile-competing-requests.test.ts (6 tests) 2118ms
    ✓ P2 reconciliation of pre-existing competing PENDING requests (6)
-     ✓ dry run reports stale requests (active loan) and kept requests (loan returned) without changing anything 354ms
-     ✓ apply declines only the stale requests, with reason and time, and keeps every other record and its history 368ms
-     ✓ is idempotent: a second run closes nothing and leaves closure timestamps unchanged 327ms
-     ✓ races safely with a borrower cancelling the same stale request: exactly one closure wins 535ms
- ✓ tests/loan-duration.test.ts (12 tests) 878ms
- ✓ tests/returned-loans.test.ts (5 tests) 453ms
- ✓ tests/readable-names.test.ts (7 tests) 571ms
- ✓ tests/bootstrap.test.ts (6 tests) 456ms
- ✓ tests/loan-return-clock.test.ts (4 tests) 106ms
+     ✓ dry run reports stale requests (active loan) and kept requests (loan returned) without changing anything 326ms
+     ✓ apply declines only the stale requests, with reason and time, and keeps every other record and its history 319ms
+     ✓ races safely with a borrower cancelling the same stale request: exactly one closure wins 536ms
+ ✓ tests/loan-duration.test.ts (12 tests) 863ms
+ ✓ tests/returned-loans.test.ts (5 tests) 472ms
+ ✓ tests/readable-names.test.ts (7 tests) 630ms
+ ✓ tests/bootstrap.test.ts (6 tests) 452ms
+ ✓ tests/loan-return-clock.test.ts (4 tests) 112ms
  ✓ tests/checkout-unit.test.ts (7 tests) 6ms
- ✓ tests/health.test.ts (6 tests) 51ms
- ✓ tests/asset-create-unit.test.ts (22 tests) 7ms
- ✓ tests/returned-loans-unit.test.ts (3 tests) 5ms
+ ✓ tests/health.test.ts (6 tests) 40ms
+ ✓ tests/asset-create-unit.test.ts (22 tests) 8ms
+ ✓ tests/returned-loans-unit.test.ts (3 tests) 4ms
  ✓ tests/borrowing-quota-unit.test.ts (6 tests) 7ms
  ✓ tests/runtime-config.test.ts (4 tests) 6ms
- ✓ tests/spa.test.ts (2 tests) 69ms
+ ✓ tests/spa.test.ts (2 tests) 63ms
  ✓ tests/availability.test.ts (1 test) 3ms
  ✓ tests/loan-return-unit.test.ts (5 tests) 4ms
- ✓ tests/seed-policy.test.ts (1 test) 4ms
+ ✓ tests/seed-policy.test.ts (1 test) 3ms
 
  Test Files  25 passed (25)
       Tests  238 passed (238)
-   Start at  12:46:25
-   Duration  35.08s (tests 91%, import 7%, transform 2%)
+   Start at  12:48:47
+   Duration  35.44s (tests 91%, import 7%, transform 2%)
 
-    Isolate  25 workers spawned · ~96ms startup each (spawn + environment, per file)
-             at least ~2.30s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  25 workers spawned · ~91ms startup each (spawn + environment, per file)
+             at least ~2.18s faster with isolate: false — reuses workers across files instead of one per file
 
 exit 0
