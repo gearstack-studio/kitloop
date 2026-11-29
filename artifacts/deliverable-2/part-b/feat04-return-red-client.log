@@ -1,0 +1,2251 @@
+# FEAT-04 return red — commit f1d8bc8 (test(return): RED tests for FEAT-04 return TS-04R-01..14 (#84))
+# Run at: 2026-11-29T05:39:16Z
+$ docker compose --profile test run --rm client-test npx vitest run tests/loan-return.test.tsx
+ Image kitloop-101a-client-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 554B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.34kB 0.0s done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.4s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 0.4s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 288B done
+#6 DONE 0.0s
+
+#7 [client-test 1/6] FROM docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#7 resolve docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 382.62kB 0.1s done
+#8 DONE 0.1s
+
+#9 [client-test 2/6] WORKDIR /app/client
+#9 CACHED
+
+#10 [client-test 3/6] COPY client/package*.json ./
+#10 CACHED
+
+#11 [client-test 4/6] RUN npm ci
+#11 CACHED
+
+#12 [client-test 5/6] COPY client/ ./
+#12 DONE 0.1s
+
+#13 [client-test 6/6] RUN npm run build && npm run lint
+#13 0.445 
+#13 0.445 > client@0.0.0 build
+#13 0.445 > tsc -b && vite build
+#13 0.445 
+#13 3.797 vite v8.3.5 building client environment for production...
+#13 3.822 transforming...
+#13 3.966 ✓ 43 modules transformed.
+#13 4.082 rendering chunks...
+#13 4.168 computing gzip size...
+#13 4.174 dist/index.html                          0.54 kB │ gzip:  0.34 kB
+#13 4.174 dist/assets/light-trails-Wu1C7WPy.svg    4.48 kB │ gzip:  1.25 kB
+#13 4.174 dist/assets/index-BAuD8a2T.css          32.92 kB │ gzip:  7.26 kB
+#13 4.174 dist/assets/index-HHGTkOIR.js          252.49 kB │ gzip: 78.02 kB
+#13 4.174 
+#13 4.175 ✓ built in 376ms
+#13 4.364 
+#13 4.364 > client@0.0.0 lint
+#13 4.364 > eslint .
+#13 4.364 
+#13 DONE 9.5s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.7s done
+#14 exporting manifest sha256:ce1bde4a01af992d85c3a7c494079ecd8adf0acb0a52e714d63a3c4d466b2f7c 0.0s done
+#14 exporting config sha256:b2169aed288ff567aa7d5759b3c636e5052eb717ad78d4bfd1575f7232d6d161 0.0s done
+#14 exporting attestation manifest sha256:8d9f29a1cca4fa062ca595cf7f6ca66d6029478cb5dedefbbfdcca0d2621e31b 0.0s done
+#14 exporting manifest list sha256:97c781cd2d038e5c2ff2b6dd5661b5f4d0dcc2c38a5f8cc975693187a2e58328 0.0s done
+#14 naming to docker.io/library/kitloop-101a-client-test:latest done
+#14 unpacking to docker.io/library/kitloop-101a-client-test:latest
+#14 unpacking to docker.io/library/kitloop-101a-client-test:latest 0.4s done
+#14 DONE 1.3s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image kitloop-101a-client-test Built 
+ Container kitloop-101a-client-test-run-289a98c67e3a Creating 
+ Container kitloop-101a-client-test-run-289a98c67e3a Created 
+
+ RUN  v5.1.0 /app/client
+
+ ❯ tests/loan-return.test.tsx (5 tests | 4 failed) 4106ms
+   ❯ FEAT-04 custodian return (mocked HTTP) (5)
+     × TS-04R-12: asks for confirmation, posts with CSRF, reports the return time, and refreshes loans and catalog 1039ms
+     × TS-04R-12: keeps the loan when the custodian backs out of the confirmation 1009ms
+     × TS-04R-12: disables the return control while the request is in flight (no duplicate returns) 1009ms
+     × TS-04R-13: a 409 shows the already-returned message and refreshes the active loans 1008ms
+     ✓ TS-04R-14: a borrower sees their loan but no return control 38ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/loan-return.test.tsx > FEAT-04 custodian return (mocked HTTP) > TS-04R-12: asks for confirmation, posts with CSRF, reports the return time, and refreshes loans and catalog
+TestingLibraryElementError: Unable to find role="button" and name "Return Camera"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell shell--authenticated"
+    >
+      <header
+        class="topbar"
+      >
+        <a
+          aria-label="KitLoop home"
+          class="brand"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="kitloop-logo"
+            fill="none"
+            focusable="false"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-opacity="0.65"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="27.02"
+              cy="9.11"
+              fill="#38BDF8"
+              r="2.15"
+            >
+              <animatemotion
+                calcMode="paced"
+                dur="14s"
+                path="M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span
+            class="brand-name"
+          >
+            KitLoop
+          </span>
+        </a>
+        <div
+          class="topbar-controls"
+        >
+          <span
+            class="identity-tag"
+          >
+            <span
+              class="visually-hidden"
+            >
+              Signed in as 
+            </span>
+            Custodian account
+          </span>
+          <button
+            class="btn btn--secondary"
+          >
+            <span
+              class="btn-label"
+            >
+              Sign out
+            </span>
+          </button>
+        </div>
+      </header>
+      <main
+        class="dashboard"
+      >
+        <div
+          class="page-heading"
+        >
+          <div>
+            <span
+              class="eyebrow"
+            >
+              CUSTODIAN
+               WORKSPACE
+            </span>
+            <h1>
+              Manage the handoff.
+            </h1>
+            <p>
+              Review requests and check out equipment in your assigned inventory.
+            </p>
+          </div>
+        </div>
+        <section
+          aria-busy="false"
+          aria-labelledby="catalog-heading"
+          class="panel catalog"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="catalog-heading"
+            >
+              Equipment catalog
+            </h2>
+            <span
+              class="catalog-count"
+            >
+              1
+               
+              asset
+            </span>
+          </div>
+          <ul
+            class="asset-grid"
+          >
+            <li>
+              <article
+                class="asset-card asset-card--unavailable"
+              >
+                <div
+                  class="asset-meta"
+                >
+                  <span>
+                    Camera
+                  </span>
+                  <span
+                    class="unavailable"
+                  >
+                    Checked out
+                  </span>
+                </div>
+                <h3>
+                  Camera
+                </h3>
+                <p>
+                  Synthetic
+                </p>
+                <div
+                  class="asset-footer"
+                >
+                  <code>
+                    CAM-01
+                  </code>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="requests-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="requests-heading"
+            >
+              Pending requests
+            </h2>
+            <span>
+              0
+               records
+            </span>
+          </div>
+          <p
+            class="empty"
+          >
+            No pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.
+          </p>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="loans-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="loans-heading"
+            >
+              Active loans
+            </h2>
+            <span>
+              1
+               records
+            </span>
+          </div>
+          <div
+            class="record-list"
+          >
+            <article
+              class="record"
+            >
+              <div>
+                <strong>
+                  Camera
+                   · 
+                  ACTIVE
+                </strong>
+                <small>
+                  CAM-01
+                </small>
+                <small>
+                  Borrower: 
+                  borrower.demo
+                </small>
+                <small>
+                  Checked out by: 
+                  custodian.demo
+                </small>
+                <small>
+                  Checked out 
+                  11/28/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <small>
+                  Due 
+                  12/1/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <details
+                  class="record-ids"
+                >
+                  <summary>
+                    Record IDs
+                  </summary>
+                  <small>
+                    Loan 
+                    L1
+                  </small>
+                  <small>
+                    Request 
+                    R1
+                  </small>
+                  <small>
+                    Borrower ID 
+                    B1
+                  </small>
+                  <small>
+                    Custodian ID 
+                    C1
+                  </small>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell shell--authenticated"
+    >
+      <header
+        class="topbar"
+      >
+        <a
+          aria-label="KitLoop home"
+          class="brand"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="kitloop-logo"
+            fill="none"
+            focusable="false"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-opacity="0.65"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="27.02"
+              cy="9.11"
+              fill="#38BDF8"
+              r="2.15"
+            >
+              <animatemotion
+                calcMode="paced"
+                dur="14s"
+                path="M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span
+            class="brand-name"
+          >
+            KitLoop
+          </span>
+        </a>
+        <div
+          class="topbar-controls"
+        >
+          <span
+            class="identity-tag"
+          >
+            <span
+              class="visually-hidden"
+            >
+              Signed in as 
+            </span>
+            Custodian account
+          </span>
+          <button
+            class="btn btn--secondary"
+          >
+            <span
+              class="btn-label"
+            >
+              Sign out
+            </span>
+          </button>
+        </div>
+      </header>
+      <main
+        class="dashboard"
+      >
+        <div
+          class="page-heading"
+        >
+          <div>
+            <span
+              class="eyebrow"
+            >
+              CUSTODIAN
+               WORKSPACE
+            </span>
+            <h1>
+              Manage the handoff.
+            </h1>
+            <p>
+              Review requests and check out equipment in your assigned inventory.
+            </p>
+          </div>
+        </div>
+        <section
+          aria-busy="false"
+          aria-labelledby="catalog-heading"
+          class="panel catalog"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="catalog-heading"
+            >
+              Equipment catalog
+            </h2>
+            <span
+              class="catalog-count"
+            >
+              1
+               
+              asset
+            </span>
+          </div>
+          <ul
+            class="asset-grid"
+          >
+            <li>
+              <article
+                class="asset-card asset-card--unavailable"
+              >
+                <div
+                  class="asset-meta"
+                >
+                  <span>
+                    Camera
+                  </span>
+                  <span
+                    class="unavailable"
+                  >
+                    Checked out
+                  </span>
+                </div>
+                <h3>
+                  Camera
+                </h3>
+                <p>
+                  Synthetic
+                </p>
+                <div
+                  class="asset-footer"
+                >
+                  <code>
+                    CAM-01
+                  </code>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="requests-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="requests-heading"
+            >
+              Pending requests
+            </h2>
+            <span>
+              0
+               records
+            </span>
+          </div>
+          <p
+            class="empty"
+          >
+            No pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.
+          </p>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="loans-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="loans-heading"
+            >
+              Active loans
+            </h2>
+            <span>
+              1
+               records
+            </span>
+          </div>
+          <div
+            class="record-list"
+          >
+            <article
+              class="record"
+            >
+              <div>
+                <strong>
+                  Camera
+                   · 
+                  ACTIVE
+                </strong>
+                <small>
+                  CAM-01
+                </small>
+                <small>
+                  Borrower: 
+                  borrower.demo
+                </small>
+                <small>
+                  Checked out by: 
+                  custodian.demo
+                </small>
+                <small>
+                  Checked out 
+                  11/28/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <small>
+                  Due 
+                  12/1/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <details
+                  class="record-ids"
+                >
+                  <summary>
+                    Record IDs
+                  </summary>
+                  <small>
+                    Loan 
+                    L1
+                  </small>
+                  <small>
+                    Request 
+                    R1
+                  </small>
+                  <small>
+                    Borrower ID 
+                    B1
+                  </small>
+                  <small>
+                    Custodian ID 
+                    C1
+                  </small>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/loan-return.test.tsx:62:33
+     60|   it('TS-04R-12: asks for confirmation, posts with CSRF, reports the r…
+     61|     render(<App />)
+     62|     const button = await screen.findByRole('button', { name: 'Return C…
+       |                                 ^
+     63|     await userEvent.click(button)
+     64|     expect(posts).toBe(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/loan-return.test.tsx > FEAT-04 custodian return (mocked HTTP) > TS-04R-12: keeps the loan when the custodian backs out of the confirmation
+TestingLibraryElementError: Unable to find role="button" and name "Return Camera"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell shell--authenticated"
+    >
+      <header
+        class="topbar"
+      >
+        <a
+          aria-label="KitLoop home"
+          class="brand"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="kitloop-logo"
+            fill="none"
+            focusable="false"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-opacity="0.65"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="27.02"
+              cy="9.11"
+              fill="#38BDF8"
+              r="2.15"
+            >
+              <animatemotion
+                calcMode="paced"
+                dur="14s"
+                path="M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span
+            class="brand-name"
+          >
+            KitLoop
+          </span>
+        </a>
+        <div
+          class="topbar-controls"
+        >
+          <span
+            class="identity-tag"
+          >
+            <span
+              class="visually-hidden"
+            >
+              Signed in as 
+            </span>
+            Custodian account
+          </span>
+          <button
+            class="btn btn--secondary"
+          >
+            <span
+              class="btn-label"
+            >
+              Sign out
+            </span>
+          </button>
+        </div>
+      </header>
+      <main
+        class="dashboard"
+      >
+        <div
+          class="page-heading"
+        >
+          <div>
+            <span
+              class="eyebrow"
+            >
+              CUSTODIAN
+               WORKSPACE
+            </span>
+            <h1>
+              Manage the handoff.
+            </h1>
+            <p>
+              Review requests and check out equipment in your assigned inventory.
+            </p>
+          </div>
+        </div>
+        <section
+          aria-busy="false"
+          aria-labelledby="catalog-heading"
+          class="panel catalog"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="catalog-heading"
+            >
+              Equipment catalog
+            </h2>
+            <span
+              class="catalog-count"
+            >
+              1
+               
+              asset
+            </span>
+          </div>
+          <ul
+            class="asset-grid"
+          >
+            <li>
+              <article
+                class="asset-card asset-card--unavailable"
+              >
+                <div
+                  class="asset-meta"
+                >
+                  <span>
+                    Camera
+                  </span>
+                  <span
+                    class="unavailable"
+                  >
+                    Checked out
+                  </span>
+                </div>
+                <h3>
+                  Camera
+                </h3>
+                <p>
+                  Synthetic
+                </p>
+                <div
+                  class="asset-footer"
+                >
+                  <code>
+                    CAM-01
+                  </code>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="requests-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="requests-heading"
+            >
+              Pending requests
+            </h2>
+            <span>
+              0
+               records
+            </span>
+          </div>
+          <p
+            class="empty"
+          >
+            No pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.
+          </p>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="loans-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="loans-heading"
+            >
+              Active loans
+            </h2>
+            <span>
+              1
+               records
+            </span>
+          </div>
+          <div
+            class="record-list"
+          >
+            <article
+              class="record"
+            >
+              <div>
+                <strong>
+                  Camera
+                   · 
+                  ACTIVE
+                </strong>
+                <small>
+                  CAM-01
+                </small>
+                <small>
+                  Borrower: 
+                  borrower.demo
+                </small>
+                <small>
+                  Checked out by: 
+                  custodian.demo
+                </small>
+                <small>
+                  Checked out 
+                  11/28/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <small>
+                  Due 
+                  12/1/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <details
+                  class="record-ids"
+                >
+                  <summary>
+                    Record IDs
+                  </summary>
+                  <small>
+                    Loan 
+                    L1
+                  </small>
+                  <small>
+                    Request 
+                    R1
+                  </small>
+                  <small>
+                    Borrower ID 
+                    B1
+                  </small>
+                  <small>
+                    Custodian ID 
+                    C1
+                  </small>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell shell--authenticated"
+    >
+      <header
+        class="topbar"
+      >
+        <a
+          aria-label="KitLoop home"
+          class="brand"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="kitloop-logo"
+            fill="none"
+            focusable="false"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-opacity="0.65"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="27.02"
+              cy="9.11"
+              fill="#38BDF8"
+              r="2.15"
+            >
+              <animatemotion
+                calcMode="paced"
+                dur="14s"
+                path="M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span
+            class="brand-name"
+          >
+            KitLoop
+          </span>
+        </a>
+        <div
+          class="topbar-controls"
+        >
+          <span
+            class="identity-tag"
+          >
+            <span
+              class="visually-hidden"
+            >
+              Signed in as 
+            </span>
+            Custodian account
+          </span>
+          <button
+            class="btn btn--secondary"
+          >
+            <span
+              class="btn-label"
+            >
+              Sign out
+            </span>
+          </button>
+        </div>
+      </header>
+      <main
+        class="dashboard"
+      >
+        <div
+          class="page-heading"
+        >
+          <div>
+            <span
+              class="eyebrow"
+            >
+              CUSTODIAN
+               WORKSPACE
+            </span>
+            <h1>
+              Manage the handoff.
+            </h1>
+            <p>
+              Review requests and check out equipment in your assigned inventory.
+            </p>
+          </div>
+        </div>
+        <section
+          aria-busy="false"
+          aria-labelledby="catalog-heading"
+          class="panel catalog"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="catalog-heading"
+            >
+              Equipment catalog
+            </h2>
+            <span
+              class="catalog-count"
+            >
+              1
+               
+              asset
+            </span>
+          </div>
+          <ul
+            class="asset-grid"
+          >
+            <li>
+              <article
+                class="asset-card asset-card--unavailable"
+              >
+                <div
+                  class="asset-meta"
+                >
+                  <span>
+                    Camera
+                  </span>
+                  <span
+                    class="unavailable"
+                  >
+                    Checked out
+                  </span>
+                </div>
+                <h3>
+                  Camera
+                </h3>
+                <p>
+                  Synthetic
+                </p>
+                <div
+                  class="asset-footer"
+                >
+                  <code>
+                    CAM-01
+                  </code>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="requests-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="requests-heading"
+            >
+              Pending requests
+            </h2>
+            <span>
+              0
+               records
+            </span>
+          </div>
+          <p
+            class="empty"
+          >
+            No pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.
+          </p>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="loans-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="loans-heading"
+            >
+              Active loans
+            </h2>
+            <span>
+              1
+               records
+            </span>
+          </div>
+          <div
+            class="record-list"
+          >
+            <article
+              class="record"
+            >
+              <div>
+                <strong>
+                  Camera
+                   · 
+                  ACTIVE
+                </strong>
+                <small>
+                  CAM-01
+                </small>
+                <small>
+                  Borrower: 
+                  borrower.demo
+                </small>
+                <small>
+                  Checked out by: 
+                  custodian.demo
+                </small>
+                <small>
+                  Checked out 
+                  11/28/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <small>
+                  Due 
+                  12/1/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <details
+                  class="record-ids"
+                >
+                  <summary>
+                    Record IDs
+                  </summary>
+                  <small>
+                    Loan 
+                    L1
+                  </small>
+                  <small>
+                    Request 
+                    R1
+                  </small>
+                  <small>
+                    Borrower ID 
+                    B1
+                  </small>
+                  <small>
+                    Custodian ID 
+                    C1
+                  </small>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/loan-return.test.tsx:79:40
+     77|   it('TS-04R-12: keeps the loan when the custodian backs out of the co…
+     78|     render(<App />)
+     79|     await userEvent.click(await screen.findByRole('button', { name: 'R…
+       |                                        ^
+     80|     await userEvent.click(screen.getByRole('button', { name: 'Keep loa…
+     81|     expect(posts).toBe(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/loan-return.test.tsx > FEAT-04 custodian return (mocked HTTP) > TS-04R-12: disables the return control while the request is in flight (no duplicate returns)
+TestingLibraryElementError: Unable to find role="button" and name "Return Camera"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell shell--authenticated"
+    >
+      <header
+        class="topbar"
+      >
+        <a
+          aria-label="KitLoop home"
+          class="brand"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="kitloop-logo"
+            fill="none"
+            focusable="false"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-opacity="0.65"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="27.02"
+              cy="9.11"
+              fill="#38BDF8"
+              r="2.15"
+            >
+              <animatemotion
+                calcMode="paced"
+                dur="14s"
+                path="M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span
+            class="brand-name"
+          >
+            KitLoop
+          </span>
+        </a>
+        <div
+          class="topbar-controls"
+        >
+          <span
+            class="identity-tag"
+          >
+            <span
+              class="visually-hidden"
+            >
+              Signed in as 
+            </span>
+            Custodian account
+          </span>
+          <button
+            class="btn btn--secondary"
+          >
+            <span
+              class="btn-label"
+            >
+              Sign out
+            </span>
+          </button>
+        </div>
+      </header>
+      <main
+        class="dashboard"
+      >
+        <div
+          class="page-heading"
+        >
+          <div>
+            <span
+              class="eyebrow"
+            >
+              CUSTODIAN
+               WORKSPACE
+            </span>
+            <h1>
+              Manage the handoff.
+            </h1>
+            <p>
+              Review requests and check out equipment in your assigned inventory.
+            </p>
+          </div>
+        </div>
+        <section
+          aria-busy="false"
+          aria-labelledby="catalog-heading"
+          class="panel catalog"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="catalog-heading"
+            >
+              Equipment catalog
+            </h2>
+            <span
+              class="catalog-count"
+            >
+              1
+               
+              asset
+            </span>
+          </div>
+          <ul
+            class="asset-grid"
+          >
+            <li>
+              <article
+                class="asset-card asset-card--unavailable"
+              >
+                <div
+                  class="asset-meta"
+                >
+                  <span>
+                    Camera
+                  </span>
+                  <span
+                    class="unavailable"
+                  >
+                    Checked out
+                  </span>
+                </div>
+                <h3>
+                  Camera
+                </h3>
+                <p>
+                  Synthetic
+                </p>
+                <div
+                  class="asset-footer"
+                >
+                  <code>
+                    CAM-01
+                  </code>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="requests-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="requests-heading"
+            >
+              Pending requests
+            </h2>
+            <span>
+              0
+               records
+            </span>
+          </div>
+          <p
+            class="empty"
+          >
+            No pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.
+          </p>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="loans-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="loans-heading"
+            >
+              Active loans
+            </h2>
+            <span>
+              1
+               records
+            </span>
+          </div>
+          <div
+            class="record-list"
+          >
+            <article
+              class="record"
+            >
+              <div>
+                <strong>
+                  Camera
+                   · 
+                  ACTIVE
+                </strong>
+                <small>
+                  CAM-01
+                </small>
+                <small>
+                  Borrower: 
+                  borrower.demo
+                </small>
+                <small>
+                  Checked out by: 
+                  custodian.demo
+                </small>
+                <small>
+                  Checked out 
+                  11/28/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <small>
+                  Due 
+                  12/1/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <details
+                  class="record-ids"
+                >
+                  <summary>
+                    Record IDs
+                  </summary>
+                  <small>
+                    Loan 
+                    L1
+                  </small>
+                  <small>
+                    Request 
+                    R1
+                  </small>
+                  <small>
+                    Borrower ID 
+                    B1
+                  </small>
+                  <small>
+                    Custodian ID 
+                    C1
+                  </small>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell shell--authenticated"
+    >
+      <header
+        class="topbar"
+      >
+        <a
+          aria-label="KitLoop home"
+          class="brand"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="kitloop-logo"
+            fill="none"
+            focusable="false"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-opacity="0.65"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="27.02"
+              cy="9.11"
+              fill="#38BDF8"
+              r="2.15"
+            >
+              <animatemotion
+                calcMode="paced"
+                dur="14s"
+                path="M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span
+            class="brand-name"
+          >
+            KitLoop
+          </span>
+        </a>
+        <div
+          class="topbar-controls"
+        >
+          <span
+            class="identity-tag"
+          >
+            <span
+              class="visually-hidden"
+            >
+              Signed in as 
+            </span>
+            Custodian account
+          </span>
+          <button
+            class="btn btn--secondary"
+          >
+            <span
+              class="btn-label"
+            >
+              Sign out
+            </span>
+          </button>
+        </div>
+      </header>
+      <main
+        class="dashboard"
+      >
+        <div
+          class="page-heading"
+        >
+          <div>
+            <span
+              class="eyebrow"
+            >
+              CUSTODIAN
+               WORKSPACE
+            </span>
+            <h1>
+              Manage the handoff.
+            </h1>
+            <p>
+              Review requests and check out equipment in your assigned inventory.
+            </p>
+          </div>
+        </div>
+        <section
+          aria-busy="false"
+          aria-labelledby="catalog-heading"
+          class="panel catalog"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="catalog-heading"
+            >
+              Equipment catalog
+            </h2>
+            <span
+              class="catalog-count"
+            >
+              1
+               
+              asset
+            </span>
+          </div>
+          <ul
+            class="asset-grid"
+          >
+            <li>
+              <article
+                class="asset-card asset-card--unavailable"
+              >
+                <div
+                  class="asset-meta"
+                >
+                  <span>
+                    Camera
+                  </span>
+                  <span
+                    class="unavailable"
+                  >
+                    Checked out
+                  </span>
+                </div>
+                <h3>
+                  Camera
+                </h3>
+                <p>
+                  Synthetic
+                </p>
+                <div
+                  class="asset-footer"
+                >
+                  <code>
+                    CAM-01
+                  </code>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="requests-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="requests-heading"
+            >
+              Pending requests
+            </h2>
+            <span>
+              0
+               records
+            </span>
+          </div>
+          <p
+            class="empty"
+          >
+            No pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.
+          </p>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="loans-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="loans-heading"
+            >
+              Active loans
+            </h2>
+            <span>
+              1
+               records
+            </span>
+          </div>
+          <div
+            class="record-list"
+          >
+            <article
+              class="record"
+            >
+              <div>
+                <strong>
+                  Camera
+                   · 
+                  ACTIVE
+                </strong>
+                <small>
+                  CAM-01
+                </small>
+                <small>
+                  Borrower: 
+                  borrower.demo
+                </small>
+                <small>
+                  Checked out by: 
+                  custodian.demo
+                </small>
+                <small>
+                  Checked out 
+                  11/28/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <small>
+                  Due 
+                  12/1/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <details
+                  class="record-ids"
+                >
+                  <summary>
+                    Record IDs
+                  </summary>
+                  <small>
+                    Loan 
+                    L1
+                  </small>
+                  <small>
+                    Request 
+                    R1
+                  </small>
+                  <small>
+                    Borrower ID 
+                    B1
+                  </small>
+                  <small>
+                    Custodian ID 
+                    C1
+                  </small>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ startReturn tests/loan-return.test.tsx:55:38
+     53|
+     54| async function startReturn() {
+     55|   await userEvent.click(await screen.findByRole('button', { name: 'Ret…
+       |                                      ^
+     56|   await userEvent.click(screen.getByRole('button', { name: 'Confirm re…
+     57| }
+ ❯ tests/loan-return.test.tsx:87:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/loan-return.test.tsx > FEAT-04 custodian return (mocked HTTP) > TS-04R-13: a 409 shows the already-returned message and refreshes the active loans
+TestingLibraryElementError: Unable to find role="button" and name "Return Camera"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell shell--authenticated"
+    >
+      <header
+        class="topbar"
+      >
+        <a
+          aria-label="KitLoop home"
+          class="brand"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="kitloop-logo"
+            fill="none"
+            focusable="false"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-opacity="0.65"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="27.02"
+              cy="9.11"
+              fill="#38BDF8"
+              r="2.15"
+            >
+              <animatemotion
+                calcMode="paced"
+                dur="14s"
+                path="M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span
+            class="brand-name"
+          >
+            KitLoop
+          </span>
+        </a>
+        <div
+          class="topbar-controls"
+        >
+          <span
+            class="identity-tag"
+          >
+            <span
+              class="visually-hidden"
+            >
+              Signed in as 
+            </span>
+            Custodian account
+          </span>
+          <button
+            class="btn btn--secondary"
+          >
+            <span
+              class="btn-label"
+            >
+              Sign out
+            </span>
+          </button>
+        </div>
+      </header>
+      <main
+        class="dashboard"
+      >
+        <div
+          class="page-heading"
+        >
+          <div>
+            <span
+              class="eyebrow"
+            >
+              CUSTODIAN
+               WORKSPACE
+            </span>
+            <h1>
+              Manage the handoff.
+            </h1>
+            <p>
+              Review requests and check out equipment in your assigned inventory.
+            </p>
+          </div>
+        </div>
+        <section
+          aria-busy="false"
+          aria-labelledby="catalog-heading"
+          class="panel catalog"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="catalog-heading"
+            >
+              Equipment catalog
+            </h2>
+            <span
+              class="catalog-count"
+            >
+              1
+               
+              asset
+            </span>
+          </div>
+          <ul
+            class="asset-grid"
+          >
+            <li>
+              <article
+                class="asset-card asset-card--unavailable"
+              >
+                <div
+                  class="asset-meta"
+                >
+                  <span>
+                    Camera
+                  </span>
+                  <span
+                    class="unavailable"
+                  >
+                    Checked out
+                  </span>
+                </div>
+                <h3>
+                  Camera
+                </h3>
+                <p>
+                  Synthetic
+                </p>
+                <div
+                  class="asset-footer"
+                >
+                  <code>
+                    CAM-01
+                  </code>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="requests-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="requests-heading"
+            >
+              Pending requests
+            </h2>
+            <span>
+              0
+               records
+            </span>
+          </div>
+          <p
+            class="empty"
+          >
+            No pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.
+          </p>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="loans-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="loans-heading"
+            >
+              Active loans
+            </h2>
+            <span>
+              1
+               records
+            </span>
+          </div>
+          <div
+            class="record-list"
+          >
+            <article
+              class="record"
+            >
+              <div>
+                <strong>
+                  Camera
+                   · 
+                  ACTIVE
+                </strong>
+                <small>
+                  CAM-01
+                </small>
+                <small>
+                  Borrower: 
+                  borrower.demo
+                </small>
+                <small>
+                  Checked out by: 
+                  custodian.demo
+                </small>
+                <small>
+                  Checked out 
+                  11/28/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <small>
+                  Due 
+                  12/1/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <details
+                  class="record-ids"
+                >
+                  <summary>
+                    Record IDs
+                  </summary>
+                  <small>
+                    Loan 
+                    L1
+                  </small>
+                  <small>
+                    Request 
+                    R1
+                  </small>
+                  <small>
+                    Borrower ID 
+                    B1
+                  </small>
+                  <small>
+                    Custodian ID 
+                    C1
+                  </small>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell shell--authenticated"
+    >
+      <header
+        class="topbar"
+      >
+        <a
+          aria-label="KitLoop home"
+          class="brand"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="kitloop-logo"
+            fill="none"
+            focusable="false"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-opacity="0.65"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="27.02"
+              cy="9.11"
+              fill="#38BDF8"
+              r="2.15"
+            >
+              <animatemotion
+                calcMode="paced"
+                dur="14s"
+                path="M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span
+            class="brand-name"
+          >
+            KitLoop
+          </span>
+        </a>
+        <div
+          class="topbar-controls"
+        >
+          <span
+            class="identity-tag"
+          >
+            <span
+              class="visually-hidden"
+            >
+              Signed in as 
+            </span>
+            Custodian account
+          </span>
+          <button
+            class="btn btn--secondary"
+          >
+            <span
+              class="btn-label"
+            >
+              Sign out
+            </span>
+          </button>
+        </div>
+      </header>
+      <main
+        class="dashboard"
+      >
+        <div
+          class="page-heading"
+        >
+          <div>
+            <span
+              class="eyebrow"
+            >
+              CUSTODIAN
+               WORKSPACE
+            </span>
+            <h1>
+              Manage the handoff.
+            </h1>
+            <p>
+              Review requests and check out equipment in your assigned inventory.
+            </p>
+          </div>
+        </div>
+        <section
+          aria-busy="false"
+          aria-labelledby="catalog-heading"
+          class="panel catalog"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="catalog-heading"
+            >
+              Equipment catalog
+            </h2>
+            <span
+              class="catalog-count"
+            >
+              1
+               
+              asset
+            </span>
+          </div>
+          <ul
+            class="asset-grid"
+          >
+            <li>
+              <article
+                class="asset-card asset-card--unavailable"
+              >
+                <div
+                  class="asset-meta"
+                >
+                  <span>
+                    Camera
+                  </span>
+                  <span
+                    class="unavailable"
+                  >
+                    Checked out
+                  </span>
+                </div>
+                <h3>
+                  Camera
+                </h3>
+                <p>
+                  Synthetic
+                </p>
+                <div
+                  class="asset-footer"
+                >
+                  <code>
+                    CAM-01
+                  </code>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="requests-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="requests-heading"
+            >
+              Pending requests
+            </h2>
+            <span>
+              0
+               records
+            </span>
+          </div>
+          <p
+            class="empty"
+          >
+            No pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.
+          </p>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="loans-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="loans-heading"
+            >
+              Active loans
+            </h2>
+            <span>
+              1
+               records
+            </span>
+          </div>
+          <div
+            class="record-list"
+          >
+            <article
+              class="record"
+            >
+              <div>
+                <strong>
+                  Camera
+                   · 
+                  ACTIVE
+                </strong>
+                <small>
+                  CAM-01
+                </small>
+                <small>
+                  Borrower: 
+                  borrower.demo
+                </small>
+                <small>
+                  Checked out by: 
+                  custodian.demo
+                </small>
+                <small>
+                  Checked out 
+                  11/28/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <small>
+                  Due 
+                  12/1/2026, 10:00:00 AM GMT+0 (UTC)
+                </small>
+                <details
+                  class="record-ids"
+                >
+                  <summary>
+                    Record IDs
+                  </summary>
+                  <small>
+                    Loan 
+                    L1
+                  </small>
+                  <small>
+                    Request 
+                    R1
+                  </small>
+                  <small>
+                    Borrower ID 
+                    B1
+                  </small>
+                  <small>
+                    Custodian ID 
+                    C1
+                  </small>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/loan-return.test.tsx:99:33
+     97|   it('TS-04R-13: a 409 shows the already-returned message and refreshe…
+     98|     mode = 'conflict'; render(<App />)
+     99|     const before = await screen.findByRole('button', { name: 'Return C…
+       |                                 ^
+    100|     await startReturn()
+    101|     await screen.findByText(/already returned/i)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  05:39:32
+   Duration  6.80s (tests 63%, environment 25%, transform 7%, setup 4%, import 2%)
+
+
+exit 1
