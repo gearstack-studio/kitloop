@@ -2,7 +2,7 @@ name: Pull Request CI
 
 on:
   pull_request:
-    branches: [sprint-1-staging, sprint-2-staging, main]
+    branches: [sprint-1-staging, sprint-2-staging, sprint-3-staging, main]
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_call:
 
