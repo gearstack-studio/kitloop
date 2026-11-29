@@ -10,6 +10,7 @@ import BorrowerNav from './components/BorrowerNav'
 import { CancelRequest, DeclineRequest } from './components/RequestActions'
 import Loans, { type Loan, type LoanStatus } from './components/Loans'
 import BorrowingLimit from './components/BorrowingLimit'
+import AssetCreate, { type AssetCreateResult, type AssetDraft } from './components/AssetCreate'
 import { isBorrowingQuota, type BorrowingQuota, type QuotaStatus } from './borrowingQuota'
 import { AmbientButton, AmbientLink } from './components/Ambient'
 import { AuthButton, AuthCard, Field } from './components/Auth'
@@ -35,7 +36,9 @@ const apiBase = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000'
 
 class ApiFailure extends Error {
   status: number
-  constructor(status: number, message: string) { super(message); this.status = status }
+  // NFR-03: per-field messages from a 400/409 (FEAT-07 asset creation); absent for other errors.
+  fields?: Record<string, string>
+  constructor(status: number, message: string, fields?: Record<string, string>) { super(message); this.status = status; this.fields = fields }
 }
 
 async function api<T>(path: string, options: RequestInit = {}, csrf?: string): Promise<{ data: T; token?: string }> {
@@ -54,7 +57,8 @@ async function api<T>(path: string, options: RequestInit = {}, csrf?: string): P
     throw new ApiFailure(0, 'Unable to reach the KitLoop API. Please try again.')
   }
   const body = response.status === 204 ? null : await response.json().catch(() => null)
-  if (!response.ok) throw new ApiFailure(response.status, body?.error?.message ?? 'The request could not be completed.')
+  if (!response.ok) throw new ApiFailure(response.status, body?.error?.message ?? 'The request could not be completed.',
+    body?.error?.fields && typeof body.error.fields === 'object' ? body.error.fields : undefined)
   return { data: body as T, token: response.headers.get('X-CSRF-Token') ?? undefined }
 }
 
@@ -285,6 +289,31 @@ function App() {
     } finally { setBusy(false) }
   }
 
+  // FEAT-07 asset creation (FR-14). Kept apart from act(): the form needs the server's per-field messages back, and a
+  // created asset needs a catalog refresh but no quota re-read (custodians have no quota).
+  async function createAsset(draft: AssetDraft): Promise<AssetCreateResult> {
+    if (!identity) return { ok: false, fields: {} }
+    const epoch = sessionEpoch.current
+    setBusy(true); setError(''); setNotice('')
+    try {
+      const { data } = await api<Asset>('/assets', { method: 'POST', body: JSON.stringify(draft) }, csrf)
+      if (epoch !== sessionEpoch.current) return { ok: false, fields: {} }
+      setNotice(`Added ${data.assetId} ${data.name}; it is now in the catalog and available.`)
+      try { await refreshData(identity.role) } catch (failure) {
+        if (epoch !== sessionEpoch.current) return { ok: true }
+        if ((failure as ApiFailure).status === 401) endSession('Your session has ended. Please sign in again.')
+        else { setCatalogStatus('error'); setError('The equipment was added, but the catalog could not be refreshed. Retry loading.') }
+      }
+      return { ok: true }
+    } catch (failure) {
+      if (epoch !== sessionEpoch.current) return { ok: false, fields: {} }
+      const issue = failure as ApiFailure
+      if (issue.status === 401) { endSession('Your session has ended. Please sign in again.'); return { ok: false, fields: {} } }
+      setError(issue.status === 403 ? 'You do not have permission for this action.' : issue.message)
+      return { ok: false, fields: issue.fields ?? {} }
+    } finally { setBusy(false) }
+  }
+
   const route = path === '/' || path === '/login' || path === '/dashboard' || path === '/requests' ? path : null
   // #91 (R05): entering My requests re-reads the quota (effect below). Invalidate the held quota in the same render that
   // changes the route, so stale capacity is never shown as usable or authorizes a request while that read is pending.
@@ -343,6 +372,7 @@ function App() {
       <div className="page-heading"><div><span className="eyebrow">{identity.role} WORKSPACE</span><h1>{identity.role === 'BORROWER' ? 'Find your next tool.' : 'Manage the handoff.'}</h1><p>{identity.role === 'BORROWER' ? 'Browse equipment and follow your requests and loans.' : 'Review requests and check out equipment in your assigned inventory.'}</p></div></div>
       {error && <p className="alert" role="alert">{error}</p>}{notice && <p className="notice" role="status">{notice}</p>}
       {identity.role === 'BORROWER' && <BorrowerNav path={route} />}
+      {identity.role === 'CUSTODIAN' && <AssetCreate busy={busy} onCreate={createAsset} />}
       {route !== '/requests' && <Catalog assets={assets} status={catalogStatus} onRetry={retryCatalog}
         canRequest={identity.role === 'BORROWER'} requests={requests} requestStatus={requestStatus}
         busy={busy} quota={identity.role === 'BORROWER' ? quotaState : 'off'}

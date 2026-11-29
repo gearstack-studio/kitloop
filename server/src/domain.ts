@@ -1,4 +1,4 @@
-import { Prisma, RequestStatus, Role } from "@prisma/client";
+import { RequestStatus, Role } from "@prisma/client";
 import { Router } from "express";
 import { ApiError } from "./api-error.js";
 import { activeLoanWhere, assetState } from "./availability.js";
@@ -9,6 +9,7 @@ import { borrowerLoanDetails, borrowerLoanDto, checkoutInput, checkoutRequest, c
 import { borrowingQuota, requestLifecycleWrites } from "./config.js";
 import { cancelInput, cancelRequest, declineInput, declineRequest } from "./request-lifecycle.js";
 import { returnInput, returnLoan } from "./loan-return.js";
+import { assetInput, createAsset } from "./asset-create.js";
 
 export const domainRouter = Router();
 domainRouter.use(requireAuth);
@@ -60,26 +61,9 @@ domainRouter.get("/assets", async (_request, response) => {
   response.json(catalog);
 });
 
+// FEAT-07 asset creation (FR-14, BR-03, BR-05, NFR-03): custodian-only, CSRF-protected; every invalid field reported.
 domainRouter.post("/assets", requireRole(Role.CUSTODIAN), requireCsrf, async (request, response) => {
-  const body = request.body;
-  const assetId = requiredText(body?.assetId, "assetId", 80);
-  const name = requiredText(body?.name, "name");
-  const category = requiredText(body?.category, "category", 100);
-  const description = requiredText(body?.description, "description", 1000);
-  try {
-    const asset = await prisma.asset.create({
-      data: {
-        assetId, name, category, description,
-        custodianAssets: { create: { custodianId: request.principal!.id } },
-      },
-    });
-    response.status(201).json(asset);
-  } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      throw new ApiError(409, "CONFLICT", "Asset ID already exists");
-    }
-    throw error;
-  }
+  response.status(201).json(await createAsset(request.principal!.id, assetInput(request.body)));
 });
 
 domainRouter.patch("/assets/:assetId", requireRole(Role.CUSTODIAN), requireCsrf, async (request, response) => {

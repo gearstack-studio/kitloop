@@ -14,7 +14,7 @@ This record shows that the accepted Sprint 1 journey still works on the Delivera
 | **Accepted Sprint 1 baseline** (after Lab 6 UAT) | `e5ed70d` | [#77](https://github.com/gearstack-studio/kitloop/pull/77) | 2026-11-22 21:31 | Recorded as "Sprint 1 accepted" in [SRS §11](../srs.md#11-revision-record). Contains UAT fixes #55–#65. |
 | **Deliverable 2 candidate base** (Lab 7 CR-01 maintenance) | `69d4963` | [#97](https://github.com/gearstack-studio/kitloop/pull/97) | 2026-11-28 18:36 | Current `main` and the base of `sprint-2-staging`. It is serving in production (see §3). At the §3 probe (23:30 ICT) lifecycle writes were already `enabled` (RG-01 Phase 2) and the quota `disabled`; the quota was enabled at 2026-11-29 00:17 ICT on the same SHA (§4, LAB7-RG05). |
 | **Sprint 2 release** (FEAT-04 return FR-12, FEAT-05 returned-loan readback FR-11, spec 10) | `7028470`, tag **`sprint-2`** | [#117](https://github.com/gearstack-studio/kitloop/pull/117) (`sprint-2-staging` `0f8f1c0` → `main`) | 2026-11-29 20:22 | Merged at the verified head with CI green; recorded on [#105](https://github.com/gearstack-studio/kitloop/issues/105). **Not deployed**: `LAB5_DEPLOY_ENABLED=false`, so production still serves `69d4963` (§3). |
-| **Final D2 candidate** (Sprint 1 + Sprint 2 + Sprint 3 work) | not yet created | Part E [#105](https://github.com/gearstack-studio/kitloop/issues/105) | — | Planned as the `sprint-3-staging` → `main` release after FR-14 ([#118](https://github.com/gearstack-studio/kitloop/pull/118)). §2 is therefore still **preliminary**: it must be re-run on that candidate commit (see §2 "Re-run on the final candidate"). |
+| **Final D2 candidate** (Sprint 1 + Sprint 2 + Sprint 3 work) | not yet created | Part E [#105](https://github.com/gearstack-studio/kitloop/issues/105) | — | FR-14 ([#118](https://github.com/gearstack-studio/kitloop/pull/118)) is merged into `sprint-3-staging` (`00f5508`), with spec 10 synced (#121). The candidate release PR `sprint-3-staging` → `main` is next. §2 is therefore still **preliminary**: it must be re-run on that candidate commit (see §2 "Re-run on the final candidate"). |
 
 `git merge-base --is-ancestor` confirms that `49cb6e3` and `e5ed70d` are both ancestors of `69d4963`, so the candidate contains the original Sprint 1 slice.
 
@@ -168,7 +168,7 @@ The two "partly met" AC above, and every Remaining register entry that still blo
 | ~~OPEN-4~~ | **Closed 2026-11-29.** `KITLOOP_BORROWING_QUOTA = enabled` in `lab5-production` (LAB7-O5) | GitHub API read on 2026-11-29; SDS as-built table in #116 | — | [#105](https://github.com/gearstack-studio/kitloop/issues/105) | — |
 | ~~OPEN-5~~ | **Closed 2026-11-29.** CR-01 documentation updated (CR-01-DOC) | Dated addenda in #116, merged `bceceb5` | — | [#104](https://github.com/gearstack-studio/kitloop/issues/104) | — |
 
-Status as of 2026-11-29 20:30 ICT: RG-01, RG-03, RG-04 and RG-05 are PASS (§4 LAB7 rows), and BC-03 and BC-06 are active in production (§5). OPEN-3, OPEN-4 and OPEN-5 are closed. **OPEN-1 and OPEN-2 remain**, so #100 stays open until the D2 candidate re-run and the Sprint 1 tags are done. No release gate is failing.
+Status as of 2026-11-29 21:05 ICT: RG-01, RG-03, RG-04 and RG-05 are PASS (§4 LAB7 rows), and BC-03 and BC-06 are active in production (§5). OPEN-3, OPEN-4 and OPEN-5 are closed. **OPEN-1 and OPEN-2 remain**, so #100 stays open until the D2 candidate re-run and the Sprint 1 tags are done. No release gate is failing.
 
 ## 7. Reproduce
 

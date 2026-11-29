@@ -1,0 +1,22 @@
+# Historical run (e381ad8) of the first restart script. Superseded after review F-02/F-03 on #118: that script did not assert its checks. See feat07-restart-readback.log for the asserted run.
+# TS-14-14 restart readback — commit 9941aad — 2026-11-29T12:54:21Z
+migrations applied (fresh database)
+synthetic custodian ts1414.custodian created
+API process started
+login HTTP 200
+$ POST /api/assets {"assetId":"KL-TS1414-001","name":"Restart camera",...}
+{"assetId":"KL-TS1414-001","name":"Restart camera","category":"Camera","description":"Synthetic restart readback asset","available":true}
+  -> HTTP 201
+$ GET /api/assets (before restart)
+[{"assetId":"KL-TS1414-001","name":"Restart camera","category":"Camera","description":"Synthetic restart readback asset","available":true}]
+API process stopped
+API process started
+login HTTP 200
+$ GET /api/assets (after restart, new session)
+[{"assetId":"KL-TS1414-001","name":"Restart camera","category":"Camera","description":"Synthetic restart readback asset","available":true}]
+TS-14-14 PASS: asset read back unchanged and available after the restart
+$ POST the same Asset ID again after restart
+{"error":{"code":"ASSET_ID_TAKEN","message":"This Asset ID already exists","fields":{"assetId":"This Asset ID already exists"}}}
+  -> HTTP 409
+API process stopped
+cleaned up: container and temp files removed
