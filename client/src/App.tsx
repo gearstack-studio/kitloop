@@ -375,9 +375,10 @@ function App() {
       <Loans loans={loans} status={loanStatus} custodian={identity.role === 'CUSTODIAN'} busy={busy}
         onRetry={() => { setLoanStatus('loading'); void loadLoans(identity.role) }}
         onReturn={identity.role === 'CUSTODIAN' ? loan => {
-          // FEAT-04 return (FR-12): server assigns time and actor; the notice reports the committed return time.
-          void act<Loan>(`/loans/${loan.id}/return`, {}, returned =>
-            `Return recorded: ${loan.asset?.name ?? loan.assetId} returned ${returned.returnedAt ? formatLocalTimestamp(returned.returnedAt) : ''} and available again unless retired.`)
+          // FEAT-04 return (FR-12): server assigns time and actor; the notice reports the committed return time and the
+          // asset state the server recomputed in the same transaction (contract r2 section 3.4).
+          void act<Loan & { assetState?: 'AVAILABLE' | 'RETIRED' }>(`/loans/${loan.id}/return`, {}, returned =>
+            `Return recorded: ${loan.asset?.name ?? loan.assetId} returned${returned.returnedAt ? ` ${formatLocalTimestamp(returned.returnedAt)}` : ''}${returned.assetState === 'RETIRED' ? '; the asset stays retired.' : ' and available again.'}`)
         } : undefined} />
     </main>}
   </div>
