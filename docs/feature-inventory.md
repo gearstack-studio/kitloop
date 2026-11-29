@@ -46,3 +46,17 @@ Use the SRS provisional decisions: seeded accounts and synthetic assets; explici
 | Reviewed PR | Pending | PR URL, resolved review comments, and merge record |
 
 Both team members must check scope, priorities, unique ownership, SRS IDs, and planned test coverage. Record their actual reviews in the PR and update this table with evidence. Preparing these documents does not complete the human review or reviewed-PR gates. When the SRS changes, update this inventory, RTM, test plans, and sprint allocation together.
+
+## Deliverable 2 status (2026-11-29)
+
+Recorded for Part D (#104). The allocation above is the original plan; this table is the actual state. The review gates link real PRs and reviewers.
+
+| Feature | Delivered portion | Sprint (actual) | Review gate (PR, reviewer) | State |
+| --- | --- | --- | --- | --- |
+| FEAT-01 | Auth, RBAC, sessions | 1 | #12 and later; UAT Team 7 | Released (`69d4963`) |
+| FEAT-02 | Catalog and availability | 1 | #14; UAT | Released. Search/filter (FR-16): contract proposed (PR #115). |
+| FEAT-03 | Requests, queue, lifecycle (BC-03), CR-01 quota (BR-14) | 1 + Lab 6/7 | #18, #72, #87–#92 | Released; quota in force in production |
+| FEAT-04 | Checkout (Sprint 1, BC-01); **return FR-12** | 1 + **2** | Return: contract #107 (yiiipunn: r1 changes requested, r2 approved); implementation #108 (yiiipunn: REQUEST_CHANGES on `412f220`, APPROVE on `5dddf11`) | Return on `sprint-2-staging` (`552e0c6`); release pending (#105) |
+| FEAT-05 | Active loans (Sprint 1); **returned-loan readback FR-11** | 1 + **2** | Contract #109 (DEV4952); implementation #112 (DEV4952: APPROVE on `72ade40`, verified and merged at `7b14e3f`); spec 10 #114 (review pending) | Readback on `sprint-2-staging` (`25565f5`); overdue FR-13: contract proposed (PR #115) |
+| FEAT-06 | Inventory summary FR-17 | 3 | Contract PR #115 (DEV4952 review pending) | Contract proposed |
+| FEAT-07 | Create FR-14; edit/retire FR-15 | 3 | FR-14 contract #111 (yiiipunn: APPROVE r1.1 `3397fca`); FR-15 contract PR #115 | FR-14 implementation in progress (#103); FR-15 contract proposed |
