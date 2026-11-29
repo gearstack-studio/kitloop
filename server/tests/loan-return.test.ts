@@ -1,4 +1,4 @@
-// FEAT-04 return (FR-12, BR-05, BR-07, BR-08, NFR-06). STS TS-04R-01..10 in docs/sprints/sprint-2/FEAT-04-return.md.
+// FEAT-04 return (FR-12, BR-05, BR-07, BR-08, NFR-06). STS TS-04R-01..10, 16, 17, 19 in docs/sprints/sprint-2/FEAT-04-return.md.
 import request from "supertest";
 import { Role } from "@prisma/client";
 import { randomUUID } from "node:crypto";
@@ -86,6 +86,8 @@ describe("FEAT-04 return: POST /api/loans/:id/return (PostgreSQL)", () => {
     expect(response.status).toBe(200);
     expect(response.body).toMatchObject({ id: loanId, status: "RETURNED", returnCustodianId: custodian.id,
       returnCustodian: { id: custodian.id, username: custodian.username } });
+    // r2 (SDS 5.5, L97): the response carries the asset state recomputed inside the return transaction.
+    expect(response.body.assetState).toBe("AVAILABLE");
     const row = await loanRow(loanId);
     expect(row.returnedAt).not.toBeNull();
     expect(row.returnedAt!.getTime()).toBeGreaterThanOrEqual(row.checkedOutAt.getTime());
@@ -115,7 +117,9 @@ describe("FEAT-04 return: POST /api/loans/:id/return (PostgreSQL)", () => {
   it("TS-04R-03 AC-04R-2: returning a loan on a retired asset closes the loan but the asset stays unavailable", async () => {
     const { loanId, assetId } = await activeLoan();
     await prisma.asset.update({ where: { assetId }, data: { retiredAt: new Date() } });
-    expect((await returnLoan(custodian, loanId)).status).toBe(200);
+    const response = await returnLoan(custodian, loanId);
+    expect(response.status).toBe(200);
+    expect(response.body.assetState).toBe("RETIRED");
     expect((await loanRow(loanId)).returnedAt).not.toBeNull();
     const asset = await prisma.asset.findUniqueOrThrow({ where: { assetId } });
     expect(asset.retiredAt).not.toBeNull();
@@ -136,11 +140,14 @@ describe("FEAT-04 return: POST /api/loans/:id/return (PostgreSQL)", () => {
     expect(after.returnCustodianId).toBe(custodian.id);
   });
 
-  it("TS-04R-05 AC-04R-4: two simultaneous returns give exactly one success and one 409 with a single return time", async () => {
+  it("TS-04R-05 AC-04R-4: two different assigned custodians return at once: one success, one 409, the winner's values persist", async () => {
     const { loanId } = await activeLoan();
     const results = await Promise.all([returnLoan(custodian, loanId), returnLoan(otherCustodian, loanId)]);
     expect(results.map(r => r.status).sort()).toEqual([200, 409]);
     const winner = results.find(r => r.status === 200)!;
+    const loser = results.find(r => r.status === 409)!;
+    expect(loser.body.error.code).toBe("LOAN_ALREADY_RETURNED");
+    expect([custodian.id, otherCustodian.id]).toContain(winner.body.returnCustodianId);
     const row = await loanRow(loanId);
     expect(row.returnCustodianId).toBe(winner.body.returnCustodianId);
     expect(new Date(winner.body.returnedAt).getTime()).toBe(row.returnedAt!.getTime());
@@ -165,13 +172,29 @@ describe("FEAT-04 return: POST /api/loans/:id/return (PostgreSQL)", () => {
     await assertStillActive(loanId, assetId);
   });
 
-  it("TS-04R-08 AC-04R-7: missing CSRF is 403, a body with keys is 400, an oversized body is 413; nothing changes", async () => {
+  it("TS-04R-08 AC-04R-7: Origin, CSRF, JSON, body-key and size rejections use their codes and change nothing", async () => {
     const { loanId, assetId } = await activeLoan();
-    expect((await returnLoan(custodian, loanId, {}, false)).status).toBe(403);
-    const withKeys = await returnLoan(custodian, loanId, { returnedAt: "2020-01-01T00:00:00.000Z" });
-    expect(withKeys.status).toBe(400);
-    expect(withKeys.body.error.code).toBe("VALIDATION_ERROR");
-    expect((await returnLoan(custodian, loanId, { pad: "x".repeat(17_000) })).status).toBe(413);
+    const raw = (text: string, headers: Record<string, string> = {}) => {
+      let call = request(app).post(`/api/loans/${loanId}/return`).set("Cookie", custodian.cookie)
+        .set("Content-Type", "application/json");
+      for (const [name, value] of Object.entries({ Origin: origin, "X-CSRF-Token": custodian.csrf, ...headers })) {
+        call = call.set(name, value);
+      }
+      return call.send(text);
+    };
+    const expectError = async (call: Promise<request.Response>, status: number, code: string) => {
+      const response = await call;
+      expect(response.status).toBe(status);
+      expect(response.body.error.code).toBe(code);
+    };
+    await expectError(raw("{}", { Origin: "https://evil.example" }), 403, "FORBIDDEN_ORIGIN");
+    await expectError(returnLoan(custodian, loanId, {}, false), 403, "INVALID_CSRF");
+    await expectError(raw("{}", { "X-CSRF-Token": "wrong-token" }), 403, "INVALID_CSRF");
+    await expectError(raw("{not json"), 400, "INVALID_JSON");
+    await expectError(raw("null"), 400, "INVALID_JSON");
+    await expectError(raw("[]"), 400, "VALIDATION_ERROR");
+    await expectError(returnLoan(custodian, loanId, { returnedAt: "2020-01-01T00:00:00.000Z" }), 400, "VALIDATION_ERROR");
+    await expectError(returnLoan(custodian, loanId, { pad: "x".repeat(17_000) }), 413, "PAYLOAD_TOO_LARGE");
     await assertStillActive(loanId, assetId);
     expect((await returnLoan(custodian, loanId, {})).status).toBe(200);
   });
@@ -218,4 +241,56 @@ describe("FEAT-04 return: POST /api/loans/:id/return (PostgreSQL)", () => {
 
     expect((await prisma.borrowRequest.findUniqueOrThrow({ where: { id: requestId } })).status).toBe("CHECKED_OUT");
   });
+
+  it("TS-04R-16 AC-04R-11: custodian views carry returnCustodian: null while active and the actor once returned", async () => {
+    const { loanId } = await activeLoan();
+    const active = await request(app).get("/api/loans/active").set("Cookie", custodian.cookie);
+    const item = active.body.find((loan: { id: string }) => loan.id === loanId);
+    expect(item).toBeDefined();
+    expect(item).toHaveProperty("returnCustodian", null);
+    expect((await returnLoan(otherCustodian, loanId)).status).toBe(200);
+    const detail = await request(app).get(`/api/loans/${loanId}`).set("Cookie", custodian.cookie);
+    expect(detail.status).toBe(200);
+    expect(detail.body.returnCustodian).toEqual({ id: otherCustodian.id, username: otherCustodian.username });
+  });
+
+  it("TS-04R-17 AC-04R-12: after a return the borrower DTO keeps exactly the FEAT-05 section 4 key set", async () => {
+    const { loanId } = await activeLoan();
+    expect((await returnLoan(custodian, loanId)).status).toBe(200);
+    const keys = ["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt", "id", "requestId",
+      "returnCustodianId", "returnedAt", "status"];
+    const mine = await request(app).get("/api/loans/mine").set("Cookie", borrower.cookie);
+    const listed = mine.body.find((loan: { id: string }) => loan.id === loanId);
+    const direct = await request(app).get(`/api/loans/${loanId}`).set("Cookie", borrower.cookie);
+    for (const body of [listed, direct.body]) {
+      expect(Object.keys(body).sort()).toEqual(keys);
+      expect(Object.keys(body.asset).sort()).toEqual(["assetId", "name"]);
+      expect(JSON.stringify(body)).not.toContain(custodian.username);
+      expect(JSON.stringify(body)).not.toContain(borrower.username);
+    }
+  });
+
+  it("TS-04R-19 AC-04R-6: the return waits on the asset lock and re-checks authority under it (assignment removed: 404)", async () => {
+    const { loanId, assetId } = await activeLoan();
+    let pending: Promise<request.Response> | undefined;
+    await prisma.$transaction(async tx => {
+      await tx.$queryRaw`SELECT "assetId" FROM "Asset" WHERE "assetId" = ${assetId} FOR UPDATE`;
+      pending = Promise.resolve(returnLoan(custodian, loanId));
+      // The return must be blocked on a row lock (the asset row this transaction holds), not finished or failed.
+      const deadline = Date.now() + 3000;
+      for (;;) {
+        const [{ waiting }] = await prisma.$queryRaw<{ waiting: number }[]>`
+          SELECT count(*)::int AS waiting FROM pg_stat_activity
+          WHERE datname = current_database() AND wait_event_type = 'Lock' AND query ILIKE '%FOR UPDATE%'`;
+        if (waiting > 0) break;
+        if (Date.now() > deadline) throw new Error("the return never waited on the asset row lock");
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+      await prisma.custodianAsset.deleteMany({ where: { custodianId: custodian.id, assetId } });
+    }, { timeout: 15_000 });
+    const response = await pending!;
+    expect(response.status).toBe(404);
+    expect(response.body.error.code).toBe("NOT_FOUND");
+    await assertStillActive(loanId, assetId);
+  }, 20_000);
 });
