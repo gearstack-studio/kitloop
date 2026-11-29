@@ -1,0 +1,19 @@
+# merged tree (pre-commit) start=2026-11-29T19:06:19+07:00 ICT
+# cwd=e2e cmd: npm run test:e2e:quota
+
+> kitloop-e2e@0.0.0 test:e2e:quota
+> playwright test -c playwright.quota.config.ts
+
+
+Running 7 tests using 1 worker
+
+  ok 1 [chromium-quota] › tests\09-borrowing-quota.spec.ts:59:7 › CR-01 borrowing quota in the browser (spec 09) › TC11 S1/S2: capacity is shown and the limit disables the form and catalog (2.5s)
+  ok 2 [chromium-quota] › tests\09-borrowing-quota.spec.ts:78:7 › CR-01 borrowing quota in the browser (spec 09) › TC12 (E): a reload reads the quota from the server again and nothing is cached in the browser (1.8s)
+  ok 3 [chromium-quota] › tests\09-borrowing-quota.spec.ts:91:7 › CR-01 borrowing quota in the browser (spec 09) › TC18 S1: cancelling re-reads the quota and re-enables submission (1.6s)
+  ok 4 [chromium-quota] › tests\09-borrowing-quota.spec.ts:109:7 › CR-01 borrowing quota in the browser (spec 09) › TC11 S6: a stale page gets the server's 409, shows it, re-reads the quota and sends one POST (1.8s)
+  ok 5 [chromium-quota] › tests\09-borrowing-quota.spec.ts:133:7 › CR-01 borrowing quota in the browser (spec 09) › TC18 S2 (Refresh): another user's decline is shown only after a real quota re-read (3.5s)
+  ok 6 [chromium-quota] › tests\09-borrowing-quota.spec.ts:168:7 › CR-01 borrowing quota in the browser (spec 09) › TC18 S2 (route entry): entering My requests invalidates the held quota; no POST while the re-read is pending (1.6s)
+  ok 7 [chromium-quota] › tests\09-borrowing-quota.spec.ts:197:7 › CR-01 borrowing quota in the browser (spec 09) › TC10 (E): each borrower sees only their own quota and requests; query parameters are refused (1.4s)
+
+  7 passed (25.9s)
+# exit=0

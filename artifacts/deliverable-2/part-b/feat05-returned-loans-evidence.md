@@ -55,6 +55,23 @@ Environment:
 
 Counts match the base: `sprint-2-staging` has 158 server and 105 client tests. FEAT-05 adds 8 server and 6 client tests.
 
+## After FEAT-04 merged: staging merge `94f48de`
+
+#108 (FEAT-04) merged into `sprint-2-staging` at `552e0c6`. This branch merged it in at `94f48de`, with no rebase and no history rewrite.
+
+- **D-6 conflict in `client/src/components/Loans.tsx`:** FEAT-04's `ReturnLoan` is kept unchanged and rendered through `LoanRecord`'s `action` slot on the custodian path.
+- **Contract-driven label update:** FEAT-04's TS-04R-14 waited for the borrower text `Camera · ACTIVE`, which is now `Camera · Active` (AC-05R-8). Its no-Return-control assertions are unchanged.
+
+| Log | Tree | Result |
+| --- | --- | --- |
+| [60](feat05-logs/60-merge-server-test.log) | merged | server **189/189** |
+| [61](feat05-logs/61-merge-client-test.log) | merged, before the TS-04R-14 update | client 1 failed (TS-04R-14 label), 120 passed |
+| [61b](feat05-logs/61b-merge-client-test.log) | merged | client **121/121** |
+| [62](feat05-logs/62-merge-server-build.log), [63](feat05-logs/63-merge-client-lint.log), [64](feat05-logs/64-merge-client-build.log) | merged | exit 0 ×3 |
+| [65](feat05-logs/65-merge-e2e-default.log) | merged | default E2E 92 passed, 2 skipped, **1 failed**: `08-landing-animation` "20 s observation", 88 frames vs > 100 (timing, unrelated to loans) |
+| [65b](feat05-logs/65b-merge-e2e-spec08-rerun.log) | merged | spec 08 alone: 12 passed, 2 skipped |
+| [66](feat05-logs/66-merge-e2e-quota.log) | merged | spec 09 **7/7** |
+
 ## AC to executed test
 
 | AC | Test | Level | Result |
@@ -74,7 +91,7 @@ Counts match the base: `sprint-2-staging` has 158 server and 105 client tests. F
 ## Deviations and limits
 
 - **TS-05R-07** restarts the API process, not `docker compose restart api` as the STS says. The property tested is the same: nothing is held in API memory, and the data is read back from the same PostgreSQL DB. The script also checks the second-borrower 404 and the custodian 403 after the restart.
-- **D-6 (shared `Loans.tsx`):** #108 also edits `Loans.tsx` (custodian Return control). This branch moves the per-loan markup into `LoanRecord`, so whichever PR merges second must rebase. The custodian rendering is unchanged here.
+- **D-6 (shared `Loans.tsx`):** resolved in `94f48de` after #108 merged (see above).
 - **CI:** #110 is merged, so this PR's checks run on GitHub. `sprint-2-staging` still has no branch protection (an admin setting).
 - **Production verification** (contract §9) follows the Sprint 2 release (#105).
 

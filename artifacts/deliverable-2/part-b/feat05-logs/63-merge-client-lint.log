@@ -1,0 +1,7 @@
+# merged tree (pre-commit) start=2026-11-29T19:02:46+07:00 ICT
+# cwd=client cmd: npm run lint
+
+> client@0.0.0 lint
+> eslint .
+
+# exit=0

@@ -1,0 +1,16 @@
+# merge tree + TS-04R-14 label update start=2026-11-29T19:02:18+07:00 ICT
+
+> client@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-feat05/client
+
+Not implemented: Window's scrollTo() method
+
+ Test Files  14 passed (14)
+      Tests  121 passed (121)
+   Start at  19:02:19
+   Duration  13.20s (environment 39%, tests 35%, setup 15%, import 7%, transform 4%)
+
+# exit=0
