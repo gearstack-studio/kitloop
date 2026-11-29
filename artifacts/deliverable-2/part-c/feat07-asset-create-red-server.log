@@ -1,0 +1,201 @@
+# FEAT-07 asset create red — commit 166804a (test(assets): RED tests for FEAT-07 asset creation TS-14-01..13, 15 (#103))
+# Run at: 2026-11-29T12:45:37Z
+# Server image: built from b392452 (the RED parent; its server/src is identical to this commit), new test files mounted
+$ docker compose --profile test run --rm --pull never -v <tests>:/app/server/tests test sh -c 'npm run db:deploy && npx vitest run tests/asset-create.test.ts tests/asset-create-unit.test.ts'
+ Network kitloop-103i_default Creating 
+ Network kitloop-103i_default Creating 
+ Network kitloop-103i_default Created 
+ Network kitloop-103i_default Created 
+ Container kitloop-103i-db-test-1 Creating 
+ Container kitloop-103i-db-test-1 Created 
+ Container kitloop-103i-db-test-1 Starting 
+ Container kitloop-103i-db-test-1 Started 
+ Container kitloop-103i-db-test-1 Waiting 
+ Container kitloop-103i-db-test-1 Healthy 
+ Container kitloop-103i-test-run-8cdab370291c Creating 
+ Container kitloop-103i-test-run-8cdab370291c Created 
+◇ injected env (0) from .env.test
+
+ RUN  v5.0.5 /app/server
+
+ ❯ tests/asset-create.test.ts (27 tests | 13 failed) 552ms
+   ❯ FEAT-07 asset creation: POST /api/assets (PostgreSQL) (27)
+     × TS-14-01 AC-14-1: a custodian creates an asset; 201 catalog DTO, trimmed row, one assignment to the creator 15ms
+     ✓ TS-14-02 AC-14-2: the new asset is listed as available for a borrower and a custodian 21ms
+     × TS-14-03 AC-14-3: a duplicate Asset ID, also of a retired asset, is 409 ASSET_ID_TAKEN and changes nothing 16ms
+     ✓ TS-14-04 AC-14-4: missing assetId gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 7ms
+     ✓ TS-14-04 AC-14-4: missing name gets 400 VALIDATION_ERROR with fields.name and writes nothing 5ms
+     ✓ TS-14-04 AC-14-4: missing category gets 400 VALIDATION_ERROR with fields.category and writes nothing 5ms
+     ✓ TS-14-04 AC-14-4: missing description gets 400 VALIDATION_ERROR with fields.description and writes nothing 5ms
+     ✓ TS-14-04 AC-14-4: blank name gets 400 VALIDATION_ERROR with fields.name and writes nothing 5ms
+     ✓ TS-14-04 AC-14-4: name over 200 gets 400 VALIDATION_ERROR with fields.name and writes nothing 5ms
+     ✓ TS-14-04 AC-14-4: category over 100 gets 400 VALIDATION_ERROR with fields.category and writes nothing 6ms
+     ✓ TS-14-04 AC-14-4: description over 1000 gets 400 VALIDATION_ERROR with fields.description and writes nothing 4ms
+     ✓ TS-14-04 AC-14-4: non-string name gets 400 VALIDATION_ERROR with fields.name and writes nothing 5ms
+     × TS-14-04 AC-14-4: lower-case Asset ID gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 7ms
+     × TS-14-04 AC-14-4: Asset ID with a space gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 7ms
+     × TS-14-04 AC-14-4: Asset ID with an underscore gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 7ms
+     × TS-14-04 AC-14-4: Asset ID with a double hyphen gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 6ms
+     × TS-14-04 AC-14-4: Asset ID with a trailing hyphen gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 6ms
+     × TS-14-04 AC-14-4: Asset ID under 3 gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 5ms
+     × TS-14-04 AC-14-4: Asset ID over 40 gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 6ms
+     × TS-14-04 AC-14-4: unknown key gets 400 VALIDATION_ERROR with fields.retiredAt and writes nothing 6ms
+     ✓ TS-14-04 AC-14-4: an array body gets 400 VALIDATION_ERROR and writes nothing 5ms
+     × TS-14-05 AC-14-4: every invalid field is reported at once 3ms
+     ✓ TS-14-06 AC-14-1/4: boundary lengths are accepted (Asset ID 3 and 40; name 200, category 100, description 1000) 11ms
+     × TS-14-06 AC-14-1/4 (r1.1): the length is checked after trimming, so a padded 200-character name is accepted and stored trimmed 3ms
+     ✓ TS-14-07 AC-14-5: borrower 403, anonymous 401, bad Origin 403, missing CSRF 403; nothing written 12ms
+     × TS-14-08 AC-14-6: two simultaneous creates of one Asset ID: one 201, one 409, one row, the winner's assignment only 17ms
+     ✓ TS-14-09 AC-14-7: the new asset can be requested and checked out by its creator; an unassigned custodian cannot 66ms
+ ❯ tests/asset-create-unit.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/asset-create-unit.test.ts [ tests/asset-create-unit.test.ts ]
+Error: Cannot find module '../src/asset-create.js' imported from /app/server/tests/asset-create-unit.test.ts
+ ❯ tests/asset-create-unit.test.ts:4:1
+      2| import { describe, expect, it } from "vitest";
+      3| import { ApiError } from "../src/api-error.js";
+      4| import { assetInput } from "../src/asset-create.js";
+       | ^
+      5|
+      6| const valid = { assetId: "KL-CAM-003", name: "Camera", category: "Came…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-01 AC-14-1: a custodian creates an asset; 201 catalog DTO, trimmed row, one assignment to the creator
+AssertionError: expected { assetId: 'T-79D472A2-CAM', …(4) } to deeply equal { assetId: 'T-79D472A2-CAM', …(4) }
+
+- Expected
++ Received
+
+  {
+    "assetId": "T-79D472A2-CAM",
+-   "available": true,
+    "category": "Camera",
+    "description": "Synthetic test asset",
+    "name": "Field camera",
++   "retiredAt": null,
+  }
+
+ ❯ tests/asset-create.test.ts:67:27
+     65|
+     66|     expect(response.status).toBe(201);
+     67|     expect(response.body).toEqual({ assetId, name: "Field camera", cat…
+       |                           ^
+     68|     const row = await prisma.asset.findUniqueOrThrow({ where: { assetI…
+     69|     expect(row).toMatchObject({ name: "Field camera", category: "Camer…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-03 AC-14-3: a duplicate Asset ID, also of a retired asset, is 409 ASSET_ID_TAKEN and changes nothing
+AssertionError: expected 'CONFLICT' to be 'ASSET_ID_TAKEN' // Object.is equality
+
+Expected: "ASSET_ID_TAKEN"
+Received: "CONFLICT"
+
+ ❯ tests/asset-create.test.ts:86:39
+     84|     const duplicate = await create(otherCustodian, { ...validBody(asse…
+     85|     expect(duplicate.status).toBe(409);
+     86|     expect(duplicate.body.error.code).toBe("ASSET_ID_TAKEN");
+       |                                       ^
+     87|     expect(duplicate.body.error.fields).toEqual({ assetId: "This Asset…
+     88|     expect((await prisma.asset.findUniqueOrThrow({ where: { assetId } …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-04 AC-14-4: lower-case Asset ID gets 400 VALIDATION_ERROR with fields.assetId and writes nothing
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-04 AC-14-4: Asset ID with a space gets 400 VALIDATION_ERROR with fields.assetId and writes nothing
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-04 AC-14-4: Asset ID with an underscore gets 400 VALIDATION_ERROR with fields.assetId and writes nothing
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-04 AC-14-4: Asset ID with a double hyphen gets 400 VALIDATION_ERROR with fields.assetId and writes nothing
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-04 AC-14-4: Asset ID with a trailing hyphen gets 400 VALIDATION_ERROR with fields.assetId and writes nothing
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-04 AC-14-4: Asset ID under 3 gets 400 VALIDATION_ERROR with fields.assetId and writes nothing
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-04 AC-14-4: Asset ID over 40 gets 400 VALIDATION_ERROR with fields.assetId and writes nothing
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-04 AC-14-4: unknown key gets 400 VALIDATION_ERROR with fields.retiredAt and writes nothing
+AssertionError: expected 201 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 201
+
+ ❯ tests/asset-create.test.ts:122:31
+    120|       const id = newId();
+    121|       const response = await create(custodian, body(id));
+    122|       expect(response.status).toBe(400);
+       |                               ^
+    123|       expect(response.body.error.code).toBe("VALIDATION_ERROR");
+    124|       expect(response.body.error.fields).toHaveProperty(field);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-05 AC-14-4: every invalid field is reported at once
+AssertionError: expected [ 'name' ] to deeply equal [ 'assetId', 'category', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "assetId",
+-   "category",
+-   "description",
+    "name",
+  ]
+
+ ❯ tests/asset-create.test.ts:140:60
+    138|     const response = await create(custodian, { assetId: "bad id", name…
+    139|     expect(response.status).toBe(400);
+    140|     expect(Object.keys(response.body.error.fields).sort()).toEqual(["a…
+       |                                                            ^
+    141|   });
+    142|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-06 AC-14-1/4 (r1.1): the length is checked after trimming, so a padded 200-character name is accepted and stored trimmed
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ tests/asset-create.test.ts:155:29
+    153|     const name = "n".repeat(200);
+    154|     const response = await create(custodian, { ...validBody(assetId), …
+    155|     expect(response.status).toBe(201);
+       |                             ^
+    156|     expect((await prisma.asset.findUniqueOrThrow({ where: { assetId } …
+    157|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-08 AC-14-6: two simultaneous creates of one Asset ID: one 201, one 409, one row, the winner's assignment only
+AssertionError: expected 'CONFLICT' to be 'ASSET_ID_TAKEN' // Object.is equality
+
+Expected: "ASSET_ID_TAKEN"
+Received: "CONFLICT"
+
+ ❯ tests/asset-create.test.ts:176:66
+    174|     const results = await Promise.all([create(custodian, validBody(ass…
+    175|     expect(results.map(r => r.status).sort()).toEqual([201, 409]);
+    176|     expect(results.find(r => r.status === 409)!.body.error.code).toBe(…
+       |                                                                  ^
+    177|     expect(await rowCount(assetId)).toBe(1);
+    178|     const owners = (await assignments(assetId)).map(a => a.custodianId…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  13 failed | 14 passed (27)
+   Start at  12:45:45
+   Duration  1.09s (tests 63%, transform 20%, import 15%, worker 1%)
+
+
+exit 1
