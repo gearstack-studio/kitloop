@@ -553,3 +553,9 @@ These items were active proposals in r1–r3 and are **not active requirements i
 | r3 (`03bb7c7`) | Activation plan, RG-02 and RG-05 evidence, contingency K1–K3, decision register | Superseded |
 | **r4 (draft)** | **DC-1 K2a:** pending-only BR-14, four-field DTO, one-statement read, checkout reduces P, lifecycle-only dependency, recomputed fixtures, revised gates (RG-02 N/A), deployment procedure, decision register with the actual DC-1 record, AC and TC classification, prepared issue revisions | Approved and merged (`7519274`) |
 | **r4.1 (decision record)** | Records the 21:48 ICT agreements (OD-02–OD-08, OD-11b, OD-12, OD-13, revised AC). Corrects the client-mock assumption (§14.2) and the TC19 client classification. No scope or requirement change. | **Proposed; review PENDING** |
+
+## Addendum (2026-11-29, Deliverable 2 Part D): status after release
+
+§20.2 says the deploy variable `KITLOOP_BORROWING_QUOTA` "does not exist yet". That was true when written. It now exists in the `lab5-production` environment and is **`enabled`**. It was read on 2026-11-29 for Part D, which closes LAB7-O5 (Part A OPEN-4).
+
+The quota was activated by the authorized manual same-SHA deploy at 00:17 ICT (LAB7-OD13). The historical text above is kept unchanged.

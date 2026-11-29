@@ -1,0 +1,99 @@
+# FEAT-07 asset create r2-red — commit 46b6ed8 (test(assets): RED for the review on #118 (F-01, F-03, F-04, F-05, F-06) (#103))
+# Run at: 2026-11-29T13:33:15Z
+$ docker compose --profile test run --build --rm client-test npx vitest run tests/asset-create.test.tsx
+ Image kitloop-103i-client-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 554B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.34kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.5s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 0.6s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 288B done
+#6 DONE 0.0s
+
+#7 [client-test 1/6] FROM docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#7 resolve docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 413.79kB 0.5s done
+#8 DONE 0.5s
+
+#9 [client-test 2/6] WORKDIR /app/client
+#9 CACHED
+
+#10 [client-test 3/6] COPY client/package*.json ./
+#10 CACHED
+
+#11 [client-test 4/6] RUN npm ci
+#11 CACHED
+
+#12 [client-test 5/6] COPY client/ ./
+#12 DONE 0.0s
+
+#13 [client-test 6/6] RUN npm run build && npm run lint
+#13 0.353 
+#13 0.353 > client@0.0.0 build
+#13 0.353 > tsc -b && vite build
+#13 0.353 
+#13 3.092 vite v8.3.5 building client environment for production...
+#13 3.107 transforming...
+#13 3.213 ✓ 44 modules transformed.
+#13 3.296 rendering chunks...
+#13 3.355 computing gzip size...
+#13 3.361 dist/index.html                          0.54 kB │ gzip:  0.34 kB
+#13 3.361 dist/assets/light-trails-Wu1C7WPy.svg    4.48 kB │ gzip:  1.25 kB
+#13 3.361 dist/assets/index-De_qfkE_.css          33.67 kB │ gzip:  7.38 kB
+#13 3.361 dist/assets/index-CjqRqrr1.js          257.35 kB │ gzip: 79.39 kB
+#13 3.361 
+#13 3.362 ✓ built in 267ms
+#13 3.473 
+#13 3.473 > client@0.0.0 lint
+#13 3.473 > eslint .
+#13 3.473 
+#13 DONE 7.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.6s done
+#14 exporting manifest sha256:2b7958e914fab56c03ac2e1252683c350ecdcce18b3cdf36db49817b9dd48130 0.0s done
+#14 exporting config sha256:6f5bd08f3adfac737596291aa637f5b9a5f02596e8028af2ff5b3da4db403bf7 0.0s done
+#14 exporting attestation manifest sha256:0fe2e94f61b5862ca2b250c0414bd21e5b501c4bc70e53da4669dde1d31e193f 0.0s done
+#14 exporting manifest list sha256:ec3d2ee770097a43da57d9f58112df79d054c625481dc19d11f911bbe1c04b93 0.0s done
+#14 naming to docker.io/library/kitloop-103i-client-test:latest done
+#14 unpacking to docker.io/library/kitloop-103i-client-test:latest
+#14 unpacking to docker.io/library/kitloop-103i-client-test:latest 0.3s done
+#14 DONE 1.0s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image kitloop-103i-client-test Built 
+ Container kitloop-103i-client-test-run-761d3532fc8b Creating 
+ Container kitloop-103i-client-test-run-761d3532fc8b Created 
+
+ RUN  v5.1.0 /app/client
+
+ ✓ tests/asset-create.test.tsx (7 tests) 1686ms
+   ✓ FEAT-07 add equipment (mocked HTTP) (7)
+     ✓ TS-14-11: posts exactly the four trimmed fields with CSRF, then notifies, clears the form and refreshes the catalog 448ms
+     ✓ TS-14-11: disables the form controls while the create is in flight 373ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  13:33:27
+   Duration  3.72s (tests 47%, environment 34%, transform 10%, setup 5%, import 3%)
+
+exit 0

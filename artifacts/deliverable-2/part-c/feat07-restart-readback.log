@@ -1,0 +1,16 @@
+# TS-14-14 restart readback — commit 6ded3df — 2026-11-29T13:37:33Z
+ok: fresh database migrated (container kl-ts1414-8ae18b25)
+ok: synthetic custodian ts1414.custodian created
+ok: API process 937 started on port 53800
+ok: login 200
+ok: create 201 with the exact catalog DTO: {"assetId":"KL-TS1414-001","name":"Restart camera","category":"Camera","description":"Synthetic restart readback asset","available":true}
+ok: catalog before restart: [{"assetId":"KL-TS1414-001","name":"Restart camera","category":"Camera","description":"Synthetic restart readback asset","available":true}]
+ok: API process stopped (health no longer answers)
+ok: API process 954 started on port 53800
+ok: login 200
+ok: catalog after restart (new process, new session): [{"assetId":"KL-TS1414-001","name":"Restart camera","category":"Camera","description":"Synthetic restart readback asset","available":true}]
+ok: duplicate after restart: 409 {"error":{"code":"ASSET_ID_TAKEN","message":"This Asset ID already exists","fields":{"assetId":"This Asset ID already exists"}}}
+ok: state unchanged after the rejected duplicate
+ok: API process stopped (health no longer answers)
+TS-14-14 PASS
+exit 0

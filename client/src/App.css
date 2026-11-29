@@ -620,3 +620,21 @@
 .quota-panel--full .quota-meter span { background: var(--kl-warning); }
 .quota-limit { padding: var(--space-3) var(--space-4); border: 1px solid var(--kl-warning-border); border-radius: var(--radius-control); background: var(--kl-warning-bg); color: var(--kl-warning); }
 @media (prefers-reduced-motion: reduce) { .quota-meter span { transition: none; } }
+
+/* FEAT-07 asset creation form (FR-14). */
+.asset-create-form { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.asset-create-field { display: grid; gap: var(--space-2); min-width: 0; }
+.asset-create-field input,
+.asset-create-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3);
+  color: var(--kl-text);
+  background: var(--kl-surface);
+  border: 1px solid var(--kl-border);
+  border-radius: var(--radius-control);
+  font: inherit;
+}
+.asset-create-field [aria-invalid="true"] { border-color: var(--kl-error-border); }
+.field-error { color: var(--color-error); font-size: 13px; }
+.asset-create-form button { justify-self: start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); }
