@@ -45,7 +45,8 @@ function LoanRecord({ loan, custodian, action }: { loan: Loan; custodian: boolea
 function BorrowerLoanGroups({ loans }: { loans: Loan[] }) {
   const active = loans.filter(loan => !loan.returnedAt)   // API order kept: checkedOutAt descending
   const returned = loans.filter(loan => loan.returnedAt)
-    .sort((a, b) => Date.parse(b.returnedAt!) - Date.parse(a.returnedAt!))   // newest return first
+    // Newest return first; equal times by loan id, so the order never depends on the API's checkedOutAt order.
+    .sort((a, b) => Date.parse(b.returnedAt!) - Date.parse(a.returnedAt!) || a.id.localeCompare(b.id))
   const groups = [
     { id: 'active-loans-heading', title: 'Active loans', items: active, empty: 'No active loans.' },
     { id: 'returned-loans-heading', title: 'Returned loans', items: returned, empty: 'No returned loans yet.' },
