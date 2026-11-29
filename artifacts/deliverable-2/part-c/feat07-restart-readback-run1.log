@@ -1,3 +1,4 @@
+# Historical run (e381ad8) of the first restart script. Superseded after review F-02/F-03 on #118: that script did not assert its checks. See feat07-restart-readback.log for the asserted run.
 # TS-14-14 restart readback — commit 9941aad — 2026-11-29T12:54:21Z
 migrations applied (fresh database)
 synthetic custodian ts1414.custodian created

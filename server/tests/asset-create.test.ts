@@ -118,13 +118,31 @@ describe("FEAT-07 asset creation: POST /api/assets (PostgreSQL)", () => {
   for (const [label, body, field] of invalid) {
     it(`TS-14-04 AC-14-4: ${label} gets 400 VALIDATION_ERROR with fields.${field} and writes nothing`, async () => {
       const id = newId();
-      const response = await create(custodian, body(id));
+      const submitted = body(id) as { assetId?: unknown };
+      const response = await create(custodian, submitted);
       expect(response.status).toBe(400);
       expect(response.body.error.code).toBe("VALIDATION_ERROR");
       expect(response.body.error.fields).toHaveProperty(field);
-      expect(await rowCount(id)).toBe(0);
+      // Review F-05 on #118: check the ID that was actually submitted (and its trimmed form), not only the generated one.
+      for (const candidate of new Set([id, ...(typeof submitted.assetId === "string" ? [submitted.assetId, submitted.assetId.trim()] : [])])) {
+        expect(await rowCount(candidate)).toBe(0);
+        expect(await prisma.custodianAsset.count({ where: { assetId: candidate } })).toBe(0);
+      }
     });
   }
+
+  it("TS-14-04 AC-14-4 (review F-01): an own \"__proto__\" key sent as raw JSON is rejected as unknown and writes nothing", async () => {
+    const assetId = newId("PROTO");
+    // A raw body: JSON.parse turns "__proto__" into an own key, which an object literal in the test would not.
+    const raw = `{"assetId":"${assetId}","name":"Field camera","category":"Camera","description":"Synthetic test asset","__proto__":{"x":1}}`;
+    const response = await request(app).post("/api/assets").set("Origin", origin).set("Cookie", custodian.cookie)
+      .set("X-CSRF-Token", custodian.csrf).set("Content-Type", "application/json").send(raw);
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe("VALIDATION_ERROR");
+    expect(Object.prototype.hasOwnProperty.call(response.body.error.fields, "__proto__")).toBe(true);
+    expect(await rowCount(assetId)).toBe(0);
+    expect(await prisma.custodianAsset.count({ where: { assetId } })).toBe(0);
+  });
 
   it("TS-14-04 AC-14-4: an array body gets 400 VALIDATION_ERROR and writes nothing", async () => {
     const before = await prisma.asset.count();
@@ -166,6 +184,14 @@ describe("FEAT-07 asset creation: POST /api/assets (PostgreSQL)", () => {
     const noCsrf = await create(custodian, validBody(id), { "X-CSRF-Token": "" });
     expect(noCsrf.status).toBe(403);
     expect(noCsrf.body.error.code).toBe("INVALID_CSRF");
+    // Review F-06 on #118: a wrong token and a JSON primitive are rejected for this endpoint too.
+    const wrongCsrf = await create(custodian, validBody(id), { "X-CSRF-Token": "not-the-session-token" });
+    expect(wrongCsrf.status).toBe(403);
+    expect(wrongCsrf.body.error.code).toBe("INVALID_CSRF");
+    const primitive = await request(app).post("/api/assets").set("Origin", origin).set("Cookie", custodian.cookie)
+      .set("X-CSRF-Token", custodian.csrf).set("Content-Type", "application/json").send("1");
+    expect(primitive.status).toBe(400);
+    expect(primitive.body.error.code).toBe("INVALID_JSON");
     expect(await rowCount(id)).toBe(0);
   });
 
@@ -175,9 +201,9 @@ describe("FEAT-07 asset creation: POST /api/assets (PostgreSQL)", () => {
     expect(results.map(r => r.status).sort()).toEqual([201, 409]);
     expect(results.find(r => r.status === 409)!.body.error.code).toBe("ASSET_ID_TAKEN");
     expect(await rowCount(assetId)).toBe(1);
-    const owners = (await assignments(assetId)).map(a => a.custodianId);
-    expect(owners).toHaveLength(1);
-    expect([custodian.id, otherCustodian.id]).toContain(owners[0]);
+    // Review F-04 on #118: the single assignment belongs to the caller whose response was 201.
+    const winner = [custodian, otherCustodian][results.findIndex(r => r.status === 201)];
+    expect((await assignments(assetId)).map(a => a.custodianId)).toEqual([winner.id]);
   });
 
   it("TS-14-09 AC-14-7: the new asset can be requested and checked out by its creator; an unassigned custodian cannot", async () => {

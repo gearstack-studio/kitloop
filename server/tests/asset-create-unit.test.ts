@@ -40,6 +40,12 @@ describe("TS-14-10 assetInput()", () => {
     });
   });
 
+  it("reports an own \"__proto__\" key from parsed JSON as unknown (review F-01 on #118)", () => {
+    const fields = fieldsOf(JSON.parse(`{"assetId":"KL-CAM-003","name":"Camera","category":"Camera","description":"Mirrorless camera","__proto__":{"x":1}}`));
+    expect(Object.keys(fields ?? {})).toEqual(["__proto__"]);
+    expect(Object.prototype.hasOwnProperty.call(fields, "__proto__")).toBe(true);
+  });
+
   it("reports an unknown key and a missing key", () => {
     const { description: _omit, ...rest } = valid;
     expect(fieldsOf({ ...rest, retiredAt: null })).toEqual({

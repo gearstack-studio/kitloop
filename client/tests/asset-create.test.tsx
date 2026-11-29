@@ -4,7 +4,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from '../src/App'
 
-type Mode = 'success' | 'invalid' | 'taken' | 'held'
+type Mode = 'success' | 'invalid' | 'taken' | 'held' | 'forbidden' | 'expired'
 let role: 'CUSTODIAN' | 'BORROWER'
 let mode: Mode
 let created: boolean, catalogReads: number, bodies: unknown[]
@@ -24,6 +24,8 @@ beforeEach(() => {
     if (path === '/api/assets' && options?.method === 'POST') {
       expect((options.headers as Record<string, string>)['X-CSRF-Token']).toBe('test-csrf')
       bodies.push(JSON.parse(options.body as string))
+      if (mode === 'forbidden') return json({ error: { code: 'FORBIDDEN', message: 'Operation is not permitted' } }, 403)
+      if (mode === 'expired') return json({ error: { code: 'UNAUTHENTICATED', message: 'Authentication required' } }, 401)
       if (mode === 'invalid') {
         return json({ error: { code: 'VALIDATION_ERROR', message: 'Check the highlighted fields',
           fields: { assetId: 'Use 3–40 capital letters, digits and single hyphens, for example KL-CAM-003', description: 'Enter a description (up to 1000 characters)' } } }, 400)
@@ -104,6 +106,23 @@ describe('FEAT-07 add equipment (mocked HTTP)', () => {
     await vi.waitFor(() => expect(assetIdInput.getAttribute('aria-invalid')).toBe('true'))
     expect(within(form).getByText('This Asset ID already exists')).toBeTruthy()
     expect((within(form).getByLabelText('Name') as HTMLInputElement).value).toBe('Field camera ')
+  })
+
+  it('TS-14-12 (review F-06): a 403 shows the permission message and keeps the values', async () => {
+    mode = 'forbidden'; render(<App />)
+    const form = await fillForm()
+    await userEvent.click(within(form).getByRole('button', { name: 'Add equipment' }))
+    await screen.findByText('You do not have permission for this action.')
+    expect((within(form).getByLabelText('Name') as HTMLInputElement).value).toBe('Field camera ')
+    expect(screen.queryByText(/^Added /)).toBeNull()
+  })
+
+  it('TS-14-12 (review F-06): a 401 ends the session with the session-ended notice', async () => {
+    mode = 'expired'; render(<App />)
+    const form = await fillForm()
+    await userEvent.click(within(form).getByRole('button', { name: 'Add equipment' }))
+    await screen.findByText('Your session has ended. Please sign in again.')
+    expect(screen.queryByRole('form', { name: 'Add equipment' })).toBeNull()
   })
 
   it('TS-14-13: a borrower sees no Add equipment form', async () => {
