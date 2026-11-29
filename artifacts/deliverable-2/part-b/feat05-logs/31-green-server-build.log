@@ -1,0 +1,11 @@
+# commit=ab021e448c001380e2907c6f07e9a01525f28307 start=2026-11-29T18:33:36+07:00 ICT
+# cwd=server cmd: npm run build
+
+> server@1.0.0 build
+> npm run typecheck && tsc -p tsconfig.build.json
+
+
+> server@1.0.0 typecheck
+> tsc --noEmit
+
+# exit=0

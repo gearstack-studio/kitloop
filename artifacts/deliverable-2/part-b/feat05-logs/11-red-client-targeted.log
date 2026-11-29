@@ -1,0 +1,1740 @@
+# commit=ca6a3274634b5d17802c4f88c1f816a60bd08297 start=2026-11-29T18:22:32+07:00 ICT
+# cwd=client cmd: npx vitest run --reporter=verbose tests/returned-loans.test.tsx tests/loans-workflow.test.tsx tests/readable-names.test.tsx
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-feat05/client
+
+ ✓ tests/readable-names.test.tsx > UAT-E03 loans show names > custodian Active loans: equipment, borrower and checkout custodian by name for each record 141ms
+ × tests/readable-names.test.tsx > UAT-E03 loans show names > borrower My loans: equipment name and dates, no person names or custodian ID 31ms
+   → Unable to find an element with the text: Mirrorless camera · Active. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-busy="false"
+      aria-labelledby="loans-heading"
+      class="panel"
+    >
+      <div
+        class="section-heading"
+      >
+        <h2
+          id="loans-heading"
+        >
+          My loans
+        </h2>
+        <span>
+          1
+           records
+        </span>
+      </div>
+      <div
+        class="record-list"
+      >
+        <article
+          class="record"
+        >
+          <div>
+            <strong>
+              Mirrorless camera
+               · 
+              ACTIVE
+            </strong>
+            <small>
+              CAM-01
+            </small>
+            <small>
+              Checked out 
+              3/11/2569 17 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <small>
+              Due 
+              5/11/2569 17 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <details
+              class="record-ids"
+            >
+              <summary>
+                Record IDs
+              </summary>
+              <small>
+                Loan 
+                L1
+              </small>
+              <small>
+                Request 
+                req-L1
+              </small>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+ ✓ tests/readable-names.test.tsx > UAT-E03 loans show names > keeps loan, request and person IDs as collapsed secondary metadata 16ms
+ ✓ tests/readable-names.test.tsx > UAT-E03 loans show names > falls back to the Asset ID and "Name unavailable" without inventing names or showing UUIDs as names 11ms
+ ✓ tests/readable-names.test.tsx > UAT-E03 requests show names > custodian Pending requests: equipment and borrower by name; UUIDs only in Record IDs 21ms
+ ✓ tests/readable-names.test.tsx > UAT-E03 requests show names > borrower My requests: equipment name first, status kept, request ID secondary 8ms
+ × tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-08 AC-05R-8 [RED]: two groups with counts, readable labels, return time, newest return first 388ms
+   → Unable to find an accessible element with the role "group" and name "Active loans (2)"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "My loans":
+  <h2
+    id="loans-heading"
+  />
+
+  --------------------------------------------------article:
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details
+    class="record-ids"
+  />
+
+  Name "":
+  <details
+    class="record-ids"
+  />
+
+  Name "":
+  <details
+    class="record-ids"
+  />
+
+  Name "":
+  <details
+    class="record-ids"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-busy="false"
+  aria-labelledby="loans-heading"
+  class="panel"
+>
+  <div
+    class="section-heading"
+  >
+    <h2
+      id="loans-heading"
+    >
+      My loans
+    </h2>
+    <span>
+      4
+       records
+    </span>
+  </div>
+  <div
+    class="record-list"
+  >
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Mirrorless camera
+           · 
+          ACTIVE
+        </strong>
+        <small>
+          AS-L1
+        </small>
+        <small>
+          Checked out 
+          21/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L1
+          </small>
+          <small>
+            Request 
+            req-L1
+          </small>
+        </details>
+      </div>
+    </article>
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Carbon tripod
+           · 
+          ACTIVE
+        </strong>
+        <small>
+          AS-L2
+        </small>
+        <small>
+          Checked out 
+          20/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L2
+          </small>
+          <small>
+            Request 
+            req-L2
+          </small>
+        </details>
+      </div>
+    </article>
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Portrait lens
+           · 
+          RETURNED
+        </strong>
+        <small>
+          AS-L3
+        </small>
+        <small>
+          Checked out 
+          19/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Returned 
+          19/11/2569 19 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L3
+          </small>
+          <small>
+            Request 
+            req-L3
+          </small>
+        </details>
+      </div>
+    </article>
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Field microphone
+           · 
+          RETURNED
+        </strong>
+        <small>
+          AS-L4
+        </small>
+        <small>
+          Checked out 
+          18/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Returned 
+          22/11/2569 15 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L4
+          </small>
+          <small>
+            Request 
+            req-L4
+          </small>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+ × tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-09 AC-05R-8 [RED]: each empty group shows its own message 19ms
+   → Unable to find an accessible element with the role "group" and name `/^Active loans \(0\)$/`
+
+Here are the accessible roles:
+
+  region:
+
+  Name "My loans":
+  <section
+    aria-busy="false"
+    aria-labelledby="loans-heading"
+    class="panel"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "My loans":
+  <h2
+    id="loans-heading"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="empty"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-busy="false"
+      aria-labelledby="loans-heading"
+      class="panel"
+    >
+      <div
+        class="section-heading"
+      >
+        <h2
+          id="loans-heading"
+        >
+          My loans
+        </h2>
+        <span>
+          0
+           records
+        </span>
+      </div>
+      <p
+        class="empty"
+      >
+        No loans to show yet.
+      </p>
+    </section>
+  </div>
+</body>
+ × tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-10 AC-05R-9 [RED grouped view]: no person name and no custodian ID, also in Record IDs 55ms
+   → Unable to find an accessible element with the role "group" and name "Returned loans (1)"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "My loans":
+  <section
+    aria-busy="false"
+    aria-labelledby="loans-heading"
+    class="panel"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "My loans":
+  <h2
+    id="loans-heading"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details
+    class="record-ids"
+    open=""
+  />
+
+  Name "":
+  <details
+    class="record-ids"
+    open=""
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-busy="false"
+      aria-labelledby="loans-heading"
+      class="panel"
+    >
+      <div
+        class="section-heading"
+      >
+        <h2
+          id="loans-heading"
+        >
+          My loans
+        </h2>
+        <span>
+          2
+           records
+        </span>
+      </div>
+      <div
+        class="record-list"
+      >
+        <article
+          class="record"
+        >
+          <div>
+            <strong>
+              Mirrorless camera
+               · 
+              ACTIVE
+            </strong>
+            <small>
+              AS-L1
+            </small>
+            <small>
+              Checked out 
+              21/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <small>
+              Due 
+              25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <details
+              class="record-ids"
+              open=""
+            >
+              <summary>
+                Record IDs
+              </summary>
+              <small>
+                Loan 
+                L1
+              </small>
+              <small>
+                Request 
+                req-L1
+              </small>
+            </details>
+          </div>
+        </article>
+        <article
+          class="record"
+        >
+          <div>
+            <strong>
+              Field microphone
+               · 
+              RETURNED
+            </strong>
+            <small>
+              AS-L4
+            </small>
+            <small>
+              Checked out 
+              18/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <small>
+              Due 
+              25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <small>
+              Returned 
+              22/11/2569 15 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <details
+              class="record-ids"
+              open=""
+            >
+              <summary>
+                Record IDs
+              </summary>
+              <small>
+                Loan 
+                L4
+              </small>
+              <small>
+                Request 
+                req-L4
+              </small>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+ ✓ tests/readable-names.test.tsx > UAT-E03 header shows the signed-in username > BORROWER: shows the username once, never an account UUID prefix 61ms
+ ✓ tests/readable-names.test.tsx > UAT-E03 header shows the signed-in username > CUSTODIAN: shows the username once, never an account UUID prefix 22ms
+ ✓ tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-10 AC-05R-9 [PRES]: the custodian Active loans panel is unchanged (enum label, no groups) 28ms
+ ✓ tests/readable-names.test.tsx > UAT-E03 header shows the signed-in username > uses the username from the login response 867ms
+ ✓ tests/readable-names.test.tsx > UAT-E03 header shows the signed-in username > falls back to the role, not a UUID, if the server sends no username 17ms
+ × tests/loans-workflow.test.tsx > My loans panel > shows loading before displaying a successful empty list 1337ms
+   → Unable to find an element with the text: No active loans.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-busy="false"
+  aria-labelledby="loans-heading"
+  class="panel"
+>
+  <div
+    class="section-heading"
+  >
+    <h2
+      id="loans-heading"
+    >
+      My loans
+    </h2>
+    <span>
+      0
+       records
+    </span>
+  </div>
+  <p
+    class="empty"
+  >
+    No loans to show yet.
+  </p>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-busy="false"
+  aria-labelledby="loans-heading"
+  class="panel"
+>
+  <div
+    class="section-heading"
+  >
+    <h2
+      id="loans-heading"
+    >
+      My loans
+    </h2>
+    <span>
+      0
+       records
+    </span>
+  </div>
+  <p
+    class="empty"
+  >
+    No loans to show yet.
+  </p>
+</section>
+ ✓ tests/loans-workflow.test.tsx > My loans panel > shows an in-panel error and retries the loans endpoint 158ms
+ ✓ tests/loans-workflow.test.tsx > Active loans panel > shows loading before displaying a successful empty list 34ms
+ ✓ tests/loans-workflow.test.tsx > Active loans panel > shows an in-panel error and retries the loans endpoint 93ms
+Not implemented: Window's scrollTo() method
+ × tests/returned-loans.test.tsx > FEAT-05 borrower My loans states in the app (mocked HTTP) > TS-05R-11 AC-05R-10 [PRES states, RED groups]: an error, then "Retry loans" renders both groups 1180ms
+   → Unable to find role="group" and name "Active loans (1)"
+
+Ignored nodes: comments, script, style
+<section
+  aria-busy="false"
+  aria-labelledby="loans-heading"
+  class="panel"
+>
+  <div
+    class="section-heading"
+  >
+    <h2
+      id="loans-heading"
+    >
+      My loans
+    </h2>
+    <span>
+      2
+       records
+    </span>
+  </div>
+  <div
+    class="record-list"
+  >
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Mirrorless camera
+           · 
+          ACTIVE
+        </strong>
+        <small>
+          AS-L1
+        </small>
+        <small>
+          Checked out 
+          21/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L1
+          </small>
+          <small>
+            Request 
+            req-L1
+          </small>
+        </details>
+      </div>
+    </article>
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Portrait lens
+           · 
+          RETURNED
+        </strong>
+        <small>
+          AS-L3
+        </small>
+        <small>
+          Checked out 
+          19/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Returned 
+          19/11/2569 19 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L3
+          </small>
+          <small>
+            Request 
+            req-L3
+          </small>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-busy="false"
+  aria-labelledby="loans-heading"
+  class="panel"
+>
+  <div
+    class="section-heading"
+  >
+    <h2
+      id="loans-heading"
+    >
+      My loans
+    </h2>
+    <span>
+      2
+       records
+    </span>
+  </div>
+  <div
+    class="record-list"
+  >
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Mirrorless camera
+           · 
+          ACTIVE
+        </strong>
+        <small>
+          AS-L1
+        </small>
+        <small>
+          Checked out 
+          21/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L1
+          </small>
+          <small>
+            Request 
+            req-L1
+          </small>
+        </details>
+      </div>
+    </article>
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Portrait lens
+           · 
+          RETURNED
+        </strong>
+        <small>
+          AS-L3
+        </small>
+        <small>
+          Checked out 
+          19/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Returned 
+          19/11/2569 19 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L3
+          </small>
+          <small>
+            Request 
+            req-L3
+          </small>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+ ✓ tests/returned-loans.test.tsx > FEAT-05 borrower My loans states in the app (mocked HTTP) > TS-05R-11 AC-05R-10 [PRES]: a 401 on the loans read ends the session with the existing notice 54ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/loans-workflow.test.tsx > My loans panel > shows loading before displaying a successful empty list
+TestingLibraryElementError: Unable to find an element with the text: No active loans.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-busy="false"
+  aria-labelledby="loans-heading"
+  class="panel"
+>
+  <div
+    class="section-heading"
+  >
+    <h2
+      id="loans-heading"
+    >
+      My loans
+    </h2>
+    <span>
+      0
+       records
+    </span>
+  </div>
+  <p
+    class="empty"
+  >
+    No loans to show yet.
+  </p>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-busy="false"
+  aria-labelledby="loans-heading"
+  class="panel"
+>
+  <div
+    class="section-heading"
+  >
+    <h2
+      id="loans-heading"
+    >
+      My loans
+    </h2>
+    <span>
+      0
+       records
+    </span>
+  </div>
+  <p
+    class="empty"
+  >
+    No loans to show yet.
+  </p>
+</section>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/loans-workflow.test.tsx:43:46
+     41|
+     42|     resolve(json([]))
+     43|     for (const message of empty) await panel.findByText(message)
+       |                                              ^
+     44|     expect(panel.getByText('0 records')).toBeTruthy()
+     45|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/readable-names.test.tsx > UAT-E03 loans show names > borrower My loans: equipment name and dates, no person names or custodian ID
+TestingLibraryElementError: Unable to find an element with the text: Mirrorless camera · Active. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-busy="false"
+      aria-labelledby="loans-heading"
+      class="panel"
+    >
+      <div
+        class="section-heading"
+      >
+        <h2
+          id="loans-heading"
+        >
+          My loans
+        </h2>
+        <span>
+          1
+           records
+        </span>
+      </div>
+      <div
+        class="record-list"
+      >
+        <article
+          class="record"
+        >
+          <div>
+            <strong>
+              Mirrorless camera
+               · 
+              ACTIVE
+            </strong>
+            <small>
+              CAM-01
+            </small>
+            <small>
+              Checked out 
+              3/11/2569 17 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <small>
+              Due 
+              5/11/2569 17 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <details
+              class="record-ids"
+            >
+              <summary>
+                Record IDs
+              </summary>
+              <small>
+                Loan 
+                L1
+              </small>
+              <small>
+                Request 
+                req-L1
+              </small>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ article tests/readable-names.test.tsx:20:42
+     18| const cameraLoan = loanFor('L1', alice, carol, 'CAM-01', 'Mirrorless c…
+     19| const tripodLoan = loanFor('L2', bob, dave, 'TRI-01', 'Carbon tripod')
+     20| const article = (text: string) => screen.getByText(text).closest('arti…
+       |                                          ^
+     21| /** The header identity tag by its accessible text (a visually hidden …
+     22| const findTag = (text: string) => screen.findByText((_, el) => !!el?.c…
+ ❯ tests/readable-names.test.tsx:49:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-08 AC-05R-8 [RED]: two groups with counts, readable labels, return time, newest return first
+TestingLibraryElementError: Unable to find an accessible element with the role "group" and name "Active loans (2)"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "My loans":
+  <h2
+    id="loans-heading"
+  />
+
+  --------------------------------------------------article:
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details
+    class="record-ids"
+  />
+
+  Name "":
+  <details
+    class="record-ids"
+  />
+
+  Name "":
+  <details
+    class="record-ids"
+  />
+
+  Name "":
+  <details
+    class="record-ids"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-busy="false"
+  aria-labelledby="loans-heading"
+  class="panel"
+>
+  <div
+    class="section-heading"
+  >
+    <h2
+      id="loans-heading"
+    >
+      My loans
+    </h2>
+    <span>
+      4
+       records
+    </span>
+  </div>
+  <div
+    class="record-list"
+  >
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Mirrorless camera
+           · 
+          ACTIVE
+        </strong>
+        <small>
+          AS-L1
+        </small>
+        <small>
+          Checked out 
+          21/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L1
+          </small>
+          <small>
+            Request 
+            req-L1
+          </small>
+        </details>
+      </div>
+    </article>
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Carbon tripod
+           · 
+          ACTIVE
+        </strong>
+        <small>
+          AS-L2
+        </small>
+        <small>
+          Checked out 
+          20/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L2
+          </small>
+          <small>
+            Request 
+            req-L2
+          </small>
+        </details>
+      </div>
+    </article>
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Portrait lens
+           · 
+          RETURNED
+        </strong>
+        <small>
+          AS-L3
+        </small>
+        <small>
+          Checked out 
+          19/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Returned 
+          19/11/2569 19 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L3
+          </small>
+          <small>
+            Request 
+            req-L3
+          </small>
+        </details>
+      </div>
+    </article>
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Field microphone
+           · 
+          RETURNED
+        </strong>
+        <small>
+          AS-L4
+        </small>
+        <small>
+          Checked out 
+          18/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Returned 
+          22/11/2569 15 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L4
+          </small>
+          <small>
+            Request 
+            req-L4
+          </small>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/returned-loans.test.tsx:30:33
+     28|     render(<Loans loans={[camera, tripod, lens, mic]} status="ready" o…
+     29|     const panel = within(screen.getByRole('region', { name: 'My loans'…
+     30|     const active = within(panel.getByRole('group', { name: 'Active loa…
+       |                                 ^
+     31|     const returned = within(panel.getByRole('group', { name: 'Returned…
+     32|     expect(active.getByText('Mirrorless camera · Active')).toBeTruthy()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-09 AC-05R-8 [RED]: each empty group shows its own message
+TestingLibraryElementError: Unable to find an accessible element with the role "group" and name `/^Active loans \(0\)$/`
+
+Here are the accessible roles:
+
+  region:
+
+  Name "My loans":
+  <section
+    aria-busy="false"
+    aria-labelledby="loans-heading"
+    class="panel"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "My loans":
+  <h2
+    id="loans-heading"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="empty"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-busy="false"
+      aria-labelledby="loans-heading"
+      class="panel"
+    >
+      <div
+        class="section-heading"
+      >
+        <h2
+          id="loans-heading"
+        >
+          My loans
+        </h2>
+        <span>
+          0
+           records
+        </span>
+      </div>
+      <p
+        class="empty"
+      >
+        No loans to show yet.
+      </p>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ group tests/returned-loans.test.tsx:24:40
+     22| const lens = borrowerLoan('L3', 'Portrait lens', '2026-11-19T09:00:00Z…
+     23| const mic = borrowerLoan('L4', 'Field microphone', '2026-11-18T09:00:0…
+     24| const group = (name: RegExp) => screen.getByRole('group', { name })
+       |                                        ^
+     25|
+     26| describe('FEAT-05 borrower My loans: active and returned groups', () =…
+ ❯ tests/returned-loans.test.tsx:48:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-10 AC-05R-9 [RED grouped view]: no person name and no custodian ID, also in Record IDs
+TestingLibraryElementError: Unable to find an accessible element with the role "group" and name "Returned loans (1)"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "My loans":
+  <section
+    aria-busy="false"
+    aria-labelledby="loans-heading"
+    class="panel"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "My loans":
+  <h2
+    id="loans-heading"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  Name "":
+  <article
+    class="record"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details
+    class="record-ids"
+    open=""
+  />
+
+  Name "":
+  <details
+    class="record-ids"
+    open=""
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-busy="false"
+      aria-labelledby="loans-heading"
+      class="panel"
+    >
+      <div
+        class="section-heading"
+      >
+        <h2
+          id="loans-heading"
+        >
+          My loans
+        </h2>
+        <span>
+          2
+           records
+        </span>
+      </div>
+      <div
+        class="record-list"
+      >
+        <article
+          class="record"
+        >
+          <div>
+            <strong>
+              Mirrorless camera
+               · 
+              ACTIVE
+            </strong>
+            <small>
+              AS-L1
+            </small>
+            <small>
+              Checked out 
+              21/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <small>
+              Due 
+              25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <details
+              class="record-ids"
+              open=""
+            >
+              <summary>
+                Record IDs
+              </summary>
+              <small>
+                Loan 
+                L1
+              </small>
+              <small>
+                Request 
+                req-L1
+              </small>
+            </details>
+          </div>
+        </article>
+        <article
+          class="record"
+        >
+          <div>
+            <strong>
+              Field microphone
+               · 
+              RETURNED
+            </strong>
+            <small>
+              AS-L4
+            </small>
+            <small>
+              Checked out 
+              18/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <small>
+              Due 
+              25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <small>
+              Returned 
+              22/11/2569 15 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+            </small>
+            <details
+              class="record-ids"
+              open=""
+            >
+              <summary>
+                Record IDs
+              </summary>
+              <small>
+                Loan 
+                L4
+              </small>
+              <small>
+                Request 
+                req-L4
+              </small>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/returned-loans.test.tsx:60:19
+     58|     const panel = screen.getByRole('region', { name: 'My loans' })
+     59|     for (const details of panel.querySelectorAll('details')) details.o…
+     60|     expect(screen.getByRole('group', { name: 'Returned loans (1)' })).…
+       |                   ^
+     61|     for (const id of [custodianA, custodianB]) expect(panel.textConten…
+     62|     expect(panel.textContent).not.toMatch(/Checked out by|Borrower:|Re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/returned-loans.test.tsx > FEAT-05 borrower My loans states in the app (mocked HTTP) > TS-05R-11 AC-05R-10 [PRES states, RED groups]: an error, then "Retry loans" renders both groups
+TestingLibraryElementError: Unable to find role="group" and name "Active loans (1)"
+
+Ignored nodes: comments, script, style
+<section
+  aria-busy="false"
+  aria-labelledby="loans-heading"
+  class="panel"
+>
+  <div
+    class="section-heading"
+  >
+    <h2
+      id="loans-heading"
+    >
+      My loans
+    </h2>
+    <span>
+      2
+       records
+    </span>
+  </div>
+  <div
+    class="record-list"
+  >
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Mirrorless camera
+           · 
+          ACTIVE
+        </strong>
+        <small>
+          AS-L1
+        </small>
+        <small>
+          Checked out 
+          21/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L1
+          </small>
+          <small>
+            Request 
+            req-L1
+          </small>
+        </details>
+      </div>
+    </article>
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Portrait lens
+           · 
+          RETURNED
+        </strong>
+        <small>
+          AS-L3
+        </small>
+        <small>
+          Checked out 
+          19/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Returned 
+          19/11/2569 19 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L3
+          </small>
+          <small>
+            Request 
+            req-L3
+          </small>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-busy="false"
+  aria-labelledby="loans-heading"
+  class="panel"
+>
+  <div
+    class="section-heading"
+  >
+    <h2
+      id="loans-heading"
+    >
+      My loans
+    </h2>
+    <span>
+      2
+       records
+    </span>
+  </div>
+  <div
+    class="record-list"
+  >
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Mirrorless camera
+           · 
+          ACTIVE
+        </strong>
+        <small>
+          AS-L1
+        </small>
+        <small>
+          Checked out 
+          21/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L1
+          </small>
+          <small>
+            Request 
+            req-L1
+          </small>
+        </details>
+      </div>
+    </article>
+    <article
+      class="record"
+    >
+      <div>
+        <strong>
+          Portrait lens
+           · 
+          RETURNED
+        </strong>
+        <small>
+          AS-L3
+        </small>
+        <small>
+          Checked out 
+          19/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Due 
+          25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <small>
+          Returned 
+          19/11/2569 19 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+        </small>
+        <details
+          class="record-ids"
+        >
+          <summary>
+            Record IDs
+          </summary>
+          <small>
+            Loan 
+            L3
+          </small>
+          <small>
+            Request 
+            req-L3
+          </small>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/returned-loans.test.tsx:103:24
+    101|     expect((await panel.findByRole('alert')).textContent).toContain('L…
+    102|     await userEvent.click(panel.getByRole('button', { name: 'Retry loa…
+    103|     expect(await panel.findByRole('group', { name: 'Active loans (1)' …
+       |                        ^
+    104|     expect(panel.getByRole('group', { name: 'Returned loans (1)' })).t…
+    105|     expect(panel.queryByRole('alert')).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  6 failed | 14 passed (20)
+   Start at  18:22:38
+   Duration  6.64s (environment 50%, tests 27%, transform 10%, setup 8%, import 4%)
+
+# exit=1

@@ -1,0 +1,20 @@
+# FEAT-04 return GREEN static checks — commit e2bb22c
+# Run at: 2026-11-29T05:44:00Z
+== npm ci server
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+== npm ci client
+added 226 packages in 5s
+== server build (typecheck + compile)
+> tsc --noEmit
+
+exit 0
+== client lint
+> client@0.0.0 lint
+> eslint .
+
+exit 0
+== client build
+dist/assets/index-Bzur8rBI.js          253.51 kB │ gzip: 78.30 kB
+
+✓ built in 301ms
+exit 0

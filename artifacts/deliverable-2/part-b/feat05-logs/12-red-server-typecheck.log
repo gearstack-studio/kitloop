@@ -1,0 +1,8 @@
+# commit=ca6a3274634b5d17802c4f88c1f816a60bd08297 start=2026-11-29T18:22:48+07:00 ICT
+# cwd=server cmd: npm run typecheck
+
+> server@1.0.0 typecheck
+> tsc --noEmit
+
+tests/returned-loans-unit.test.ts(4,10): error TS2724: '"../src/checkout.js"' has no exported member named 'borrowerLoanDto'. Did you mean 'borrowerLoanDetails'?
+# exit=2
