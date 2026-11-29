@@ -8,6 +8,7 @@ import { createBorrowRequest, readBorrowingQuota, requestAssetId, requestDetails
 import { borrowerLoanDetails, checkoutInput, checkoutRequest, custodianLoanDetails, loanDto } from "./checkout.js";
 import { borrowingQuota, requestLifecycleWrites } from "./config.js";
 import { cancelInput, cancelRequest, declineInput, declineRequest } from "./request-lifecycle.js";
+import { returnInput, returnLoan } from "./loan-return.js";
 
 export const domainRouter = Router();
 domainRouter.use(requireAuth);
@@ -197,6 +198,13 @@ domainRouter.get("/loans/active", requireRole(Role.CUSTODIAN), async (request, r
     include: custodianLoanDetails,
     orderBy: { checkedOutAt: "desc" },
   })).map(loanDto));
+});
+
+// FEAT-04 return (FR-12, BR-05, BR-07): custodian-only, CSRF-protected, scoped to the custodian's assets; no body fields.
+domainRouter.post("/loans/:id/return", requireRole(Role.CUSTODIAN), requireCsrf, async (request, response) => {
+  const id = recordId(request.params.id);
+  returnInput(request.body);
+  response.json(await returnLoan(request.principal!.id, id));
 });
 
 domainRouter.get("/loans/:id", async (request, response) => {

@@ -70,6 +70,8 @@ export const custodianLoanDetails = {
   ...loanAssetName,
   borrower: { select: { id: true, username: true } },
   checkoutCustodian: { select: { id: true, username: true } },
+  // FEAT-04 return (FR-12): who closed the loan; null while the loan is active. Custodian-only, like the names above.
+  returnCustodian: { select: { id: true, username: true } },
 } satisfies Prisma.LoanInclude;
 
 export async function checkoutRequest(custodianId: string, requestId: string, input: { assetId: string; dueAt: Date }, now = () => new Date()) {
