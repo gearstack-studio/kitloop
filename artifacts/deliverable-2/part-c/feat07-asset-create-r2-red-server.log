@@ -1,0 +1,195 @@
+# FEAT-07 asset create r2-red — commit 46b6ed8 (test(assets): RED for the review on #118 (F-01, F-03, F-04, F-05, F-06) (#103))
+# Run at: 2026-11-29T13:32:48Z
+$ docker compose --profile test run --build --rm test sh -c 'npm run db:deploy && npx vitest run tests/asset-create.test.ts tests/asset-create-unit.test.ts'
+ Network kitloop-103i_default Creating 
+ Network kitloop-103i_default Creating 
+ Network kitloop-103i_default Created 
+ Network kitloop-103i_default Created 
+ Container kitloop-103i-db-test-1 Creating 
+ Container kitloop-103i-db-test-1 Created 
+ Container kitloop-103i-db-test-1 Starting 
+ Container kitloop-103i-db-test-1 Started 
+ Image kitloop-103i-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 526B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.34kB 0.0s done
+#2 DONE 0.1s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.7s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 1.4s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 288B done
+#6 DONE 0.0s
+
+#7 [server-deps 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#7 resolve docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 449.58kB 0.5s done
+#8 DONE 0.6s
+
+#9 [server-deps 2/7] WORKDIR /app/server
+#9 CACHED
+
+#10 [server-deps 3/7] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [server-deps 6/7] COPY server/prisma ./prisma
+#11 CACHED
+
+#12 [server-deps 4/7] COPY server/package*.json ./
+#12 CACHED
+
+#13 [server-deps 5/7] RUN npm ci
+#13 CACHED
+
+#14 [server-deps 7/7] RUN npx prisma generate
+#14 CACHED
+
+#15 [server-test 1/2] COPY server/ ./
+#15 DONE 0.1s
+
+#16 [server-test 2/2] RUN npm run build
+#16 0.759 
+#16 0.759 > server@1.0.0 build
+#16 0.759 > npm run typecheck && tsc -p tsconfig.build.json
+#16 0.759 
+#16 0.914 
+#16 0.914 > server@1.0.0 typecheck
+#16 0.914 > tsc --noEmit
+#16 0.914 
+#16 DONE 5.6s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 0.2s done
+#17 exporting manifest sha256:773cb48320d553c8a8a65dc25792addeb2e9b07caae1c66df92b8723074d4623 0.0s done
+#17 exporting config sha256:f722421ce0115686e244e561302f032387eb41da819835cbb1eb318cfa946164 0.0s done
+#17 exporting attestation manifest sha256:c5f921a82b3360ad2e3ad5b044eba1142632cabcb0565b9881d84da8b6c8a75f 0.0s done
+#17 exporting manifest list sha256:39459dd5c150682e34baff267236d0485a862512b9d2b2189054b9773054c781 0.0s done
+#17 naming to docker.io/library/kitloop-103i-test:latest done
+#17 unpacking to docker.io/library/kitloop-103i-test:latest
+#17 unpacking to docker.io/library/kitloop-103i-test:latest 0.1s done
+#17 DONE 0.5s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image kitloop-103i-test Built 
+ Container kitloop-103i-db-test-1 Waiting 
+ Container kitloop-103i-db-test-1 Healthy 
+ Container kitloop-103i-test-run-a7584428ea1a Creating 
+ Container kitloop-103i-test-run-a7584428ea1a Created 
+◇ injected env (0) from .env.test
+
+ RUN  v5.0.5 /app/server
+
+ ❯ tests/asset-create.test.ts (28 tests | 1 failed) 654ms
+   ❯ FEAT-07 asset creation: POST /api/assets (PostgreSQL) (28)
+     ✓ TS-14-01 AC-14-1: a custodian creates an asset; 201 catalog DTO, trimmed row, one assignment to the creator 13ms
+     ✓ TS-14-02 AC-14-2: the new asset is listed as available for a borrower and a custodian 20ms
+     ✓ TS-14-03 AC-14-3: a duplicate Asset ID, also of a retired asset, is 409 ASSET_ID_TAKEN and changes nothing 26ms
+     ✓ TS-14-04 AC-14-4: missing assetId gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 9ms
+     ✓ TS-14-04 AC-14-4: missing name gets 400 VALIDATION_ERROR with fields.name and writes nothing 5ms
+     ✓ TS-14-04 AC-14-4: missing category gets 400 VALIDATION_ERROR with fields.category and writes nothing 6ms
+     ✓ TS-14-04 AC-14-4: missing description gets 400 VALIDATION_ERROR with fields.description and writes nothing 5ms
+     ✓ TS-14-04 AC-14-4: blank name gets 400 VALIDATION_ERROR with fields.name and writes nothing 5ms
+     ✓ TS-14-04 AC-14-4: name over 200 gets 400 VALIDATION_ERROR with fields.name and writes nothing 5ms
+     ✓ TS-14-04 AC-14-4: category over 100 gets 400 VALIDATION_ERROR with fields.category and writes nothing 6ms
+     ✓ TS-14-04 AC-14-4: description over 1000 gets 400 VALIDATION_ERROR with fields.description and writes nothing 5ms
+     ✓ TS-14-04 AC-14-4: non-string name gets 400 VALIDATION_ERROR with fields.name and writes nothing 6ms
+     ✓ TS-14-04 AC-14-4: lower-case Asset ID gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 6ms
+     ✓ TS-14-04 AC-14-4: Asset ID with a space gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 7ms
+     ✓ TS-14-04 AC-14-4: Asset ID with an underscore gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 6ms
+     ✓ TS-14-04 AC-14-4: Asset ID with a double hyphen gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 6ms
+     ✓ TS-14-04 AC-14-4: Asset ID with a trailing hyphen gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 8ms
+     ✓ TS-14-04 AC-14-4: Asset ID under 3 gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 7ms
+     ✓ TS-14-04 AC-14-4: Asset ID over 40 gets 400 VALIDATION_ERROR with fields.assetId and writes nothing 6ms
+     ✓ TS-14-04 AC-14-4: unknown key gets 400 VALIDATION_ERROR with fields.retiredAt and writes nothing 5ms
+     × TS-14-04 AC-14-4 (review F-01): an own "__proto__" key sent as raw JSON is rejected as unknown and writes nothing 10ms
+     ✓ TS-14-04 AC-14-4: an array body gets 400 VALIDATION_ERROR and writes nothing 6ms
+     ✓ TS-14-05 AC-14-4: every invalid field is reported at once 4ms
+     ✓ TS-14-06 AC-14-1/4: boundary lengths are accepted (Asset ID 3 and 40; name 200, category 100, description 1000) 12ms
+     ✓ TS-14-06 AC-14-1/4 (r1.1): the length is checked after trimming, so a padded 200-character name is accepted and stored trimmed 6ms
+     ✓ TS-14-07 AC-14-5: borrower 403, anonymous 401, bad Origin 403, missing CSRF 403; nothing written 27ms
+     ✓ TS-14-08 AC-14-6: two simultaneous creates of one Asset ID: one 201, one 409, one row, the winner's assignment only 22ms
+     ✓ TS-14-09 AC-14-7: the new asset can be requested and checked out by its creator; an unassigned custodian cannot 70ms
+ ❯ tests/asset-create-unit.test.ts (23 tests | 1 failed) 12ms
+   ❯ TS-14-10 assetInput() (23)
+     ✓ accepts a valid body and trims every value 2ms
+     ✓ checks lengths after trimming (r1.1): a 200-character name with surrounding spaces is valid 1ms
+     ✓ accepts the Asset ID KL-CAM-003 0ms
+     ✓ accepts the Asset ID ABC 0ms
+     ✓ accepts the Asset ID A1-B2-C3 0ms
+     ✓ accepts the Asset ID AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 0ms
+     ✓ rejects the Asset ID "kl-cam-003" 1ms
+     ✓ rejects the Asset ID "KL CAM" 0ms
+     ✓ rejects the Asset ID "KL_CAM" 0ms
+     ✓ rejects the Asset ID "KL--CAM" 0ms
+     ✓ rejects the Asset ID "-KL" 0ms
+     ✓ rejects the Asset ID "KL-" 0ms
+     ✓ rejects the Asset ID "AB" 0ms
+     ✓ rejects the Asset ID "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" 0ms
+     ✓ rejects the Asset ID "KL/CAM" 0ms
+     ✓ rejects the Asset ID "" 0ms
+     ✓ reports every invalid field at once with its message 0ms
+     × reports an own "__proto__" key from parsed JSON as unknown (review F-01 on #118) 3ms
+     ✓ reports an unknown key and a missing key 0ms
+     ✓ rejects a non-object body [{"assetId":"KL-CAM-003","name":"Camera","category":"Camera","description":"Mirrorless camera"}] without field messages 0ms
+     ✓ rejects a non-object body undefined without field messages 0ms
+     ✓ rejects a non-object body null without field messages 0ms
+     ✓ rejects a non-object body "KL-CAM-003" without field messages 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/asset-create-unit.test.ts > TS-14-10 assetInput() > reports an own "__proto__" key from parsed JSON as unknown (review F-01 on #118)
+Error: expected a validation error
+ ❯ fieldsOf tests/asset-create-unit.test.ts:14:9
+     12|     return (error as ApiError).fields ?? {};
+     13|   }
+     14|   throw new Error("expected a validation error");
+       |         ^
+     15| }
+     16|
+ ❯ tests/asset-create-unit.test.ts:44:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/asset-create.test.ts > FEAT-07 asset creation: POST /api/assets (PostgreSQL) > TS-14-04 AC-14-4 (review F-01): an own "__proto__" key sent as raw JSON is rejected as unknown and writes nothing
+AssertionError: expected 201 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 201
+
+ ❯ tests/asset-create.test.ts:140:29
+    138|     const response = await request(app).post("/api/assets").set("Origi…
+    139|       .set("X-CSRF-Token", custodian.csrf).set("Content-Type", "applic…
+    140|     expect(response.status).toBe(400);
+       |                             ^
+    141|     expect(response.body.error.code).toBe("VALIDATION_ERROR");
+    142|     expect(Object.prototype.hasOwnProperty.call(response.body.error.fi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 49 passed (51)
+   Start at  13:33:13
+   Duration  1.41s (tests 56%, import 24%, transform 19%, worker 1%)
+
+
+exit 1

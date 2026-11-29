@@ -23,7 +23,9 @@ const invalid = (fields?: Record<string, string>) =>
 export function assetInput(body: unknown): AssetDraft {
   if (!body || typeof body !== "object" || Array.isArray(body)) throw invalid();
   const record = body as Record<string, unknown>;
-  const fields: Record<string, string> = {};
+  // Null-prototype accumulator (review F-01 on #118): an own "__proto__" key from parsed JSON must become a reported
+  // field, not a prototype assignment that leaves the object looking empty.
+  const fields: Record<string, string> = Object.create(null);
   const draft = {} as AssetDraft;
   for (const key of keys) {
     const rule = rules[key];
@@ -34,7 +36,9 @@ export function assetInput(body: unknown): AssetDraft {
       draft[key] = value;
     }
   }
-  for (const key of Object.keys(record)) if (!(keys as string[]).includes(key)) fields[key] = "Not an asset field";
+  for (const key of Object.keys(record)) {
+    if (!(keys as string[]).includes(key)) Object.defineProperty(fields, key, { value: "Not an asset field", enumerable: true });
+  }
   if (Object.keys(fields).length > 0) throw invalid(fields);
   return draft;
 }
