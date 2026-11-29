@@ -5,7 +5,7 @@ name: E2E quota (spec 09)
 # release controls are unchanged. Uses no repository secrets; the database is a throwaway service container.
 on:
   pull_request:
-    branches: [sprint-1-staging, main]
+    branches: [sprint-1-staging, sprint-2-staging, main]
     paths:
       - "client/**"
       - "server/**"
