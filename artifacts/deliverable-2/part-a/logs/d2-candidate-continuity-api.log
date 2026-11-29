@@ -1,0 +1,96 @@
+# Part A re-run on d2-candidate — commit e7c84019cfed2c13413d8644d6e61975c502249f (d2-candidate) — 2026-11-29T15:00:19Z
+      
+All migrations have been successfully applied.
+server build exit 0
+
+Seeded synthetic KitLoop demo accounts and assets
+API started (pid 850)
+API version: {"commit":null}
+
+PASS  C-01  Anonymous user reads borrower requests (FR-03, BR-03)
+      expected: 401
+      actual:   401 UNAUTHENTICATED
+PASS  C-02  Login with a wrong password (FR-01)
+      expected: 401 INVALID_CREDENTIALS
+      actual:   401 INVALID_CREDENTIALS
+PASS  C-03  Borrower signs in (FR-01)
+      expected: 200 BORROWER + session cookie
+      actual:   200 BORROWER
+PASS  C-04  Catalog lists KL-CAM-001 as available (FR-04, FR-05)
+      expected: available=true
+      actual:   available=true
+PASS  C-05  Borrower submits a borrow request (FR-06)
+      expected: 201 PENDING
+      actual:   201 PENDING
+PASS  C-06  Second pending request for the same asset (BR-10)
+      expected: 409 DUPLICATE_REQUEST
+      actual:   409 DUPLICATE_REQUEST
+PASS  C-07  Borrower retrieves the saved request (FR-07)
+      expected: request present, PENDING
+      actual:   present, PENDING
+PASS  C-08  A request does not reserve the asset (BR-10)
+      expected: available=true
+      actual:   available=true
+PASS  C-09  Another borrower reads this request by ID (BR-04 ownership)
+      expected: 404 NOT_FOUND
+      actual:   404 NOT_FOUND
+PASS  C-10  Borrower calls the custodian checkout API (FR-03 role)
+      expected: 403 FORBIDDEN
+      actual:   403 FORBIDDEN
+PASS  C-11  Unassigned custodian queue excludes the request (BR-05)
+      expected: request absent
+      actual:   absent
+PASS  C-12  Unassigned custodian checks the request out (BR-05)
+      expected: 404 NOT_FOUND, no loan
+      actual:   404 NOT_FOUND
+PASS  C-13  Assigned custodian sees the request in the queue (FR-08)
+      expected: request present
+      actual:   present
+PASS  C-14  Checkout with a past due date (FR-09 validation)
+      expected: 400 VALIDATION_ERROR
+      actual:   400 VALIDATION_ERROR
+PASS  C-15  Assigned custodian checks out the asset (FR-09, FR-10)
+      expected: 201 loan ACTIVE
+      actual:   201 ACTIVE
+PASS  C-16  Second checkout of the same request/asset (BR-01, BR-02)
+      expected: 409, no second loan
+      actual:   409 REQUEST_NOT_PENDING
+PASS  C-17  Asset becomes unavailable after checkout (BR-08)
+      expected: available=false
+      actual:   available=false
+PASS  C-18  Another borrower requests the checked-out asset (BR-01)
+      expected: 409 ASSET_UNAVAILABLE
+      actual:   409 ASSET_UNAVAILABLE
+PASS  C-19  Borrower retrieves own active loan (FR-11)
+      expected: loan present, not returned
+      actual:   present, returnedAt=null
+PASS  C-20  Another borrower reads this loan by ID (BR-04 ownership)
+      expected: 404 NOT_FOUND
+      actual:   404 NOT_FOUND
+
+20 passed, 0 failed (journey)
+API stopped
+API restarted (pid 856)
+API version after restart: {"commit":null}
+
+PASS  R-01  After API restart: borrower still sees the active loan (NFR-04 persistence)
+      expected: loan present, not returned
+      actual:   present, returnedAt=null
+PASS  R-02  After API restart: request status persisted
+      expected: CHECKED_OUT
+      actual:   CHECKED_OUT
+PASS  R-03  After API restart: asset still unavailable
+      expected: available=false
+      actual:   available=false
+
+3 passed, 0 failed (readback)
+--- PostgreSQL readback
+ERROR:  column a.id does not exist
+LINE 1: ...urnedAt" FROM "BorrowRequest" r JOIN "Asset" a ON a.id=r."as...
+                                                             ^
+HINT:  Perhaps you meant to reference the column "r.id".
+PART-A RERUN DONE
+
+# Note (2026-11-29, DEV4952): the SQL readback query above used a wrong column name (a.id; the Asset key is "assetId")
+# and printed an error. The persistence evidence of this run is the API readback after the process restart (R-01..R-03).
+# Runner: a local wrapper that performs Part A §7 steps 1, 4 and 5 on the d2-candidate checkout (e7c8401).

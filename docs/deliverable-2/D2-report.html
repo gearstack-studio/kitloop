@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KitLoop Deliverable 2 Report</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --head:#f3f5f7; --accent:#0b5cad; --ok:#116329; --warn:#9a6700; --bad:#b42318; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background:#fff; font-size: 9.6pt; line-height: 1.38; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 4pt; }
+  h2 { font-size: 14pt; margin: 0 0 6pt; padding-bottom: 3pt; border-bottom: 2px solid var(--accent); color: var(--accent); }
+  h3 { font-size: 11pt; margin: 10pt 0 4pt; }
+  p { margin: 3pt 0 6pt; }
+  ul { margin: 2pt 0 6pt 14pt; padding: 0; } li { margin: 1pt 0; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 8.6pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 2.5pt 4pt; vertical-align: top; text-align: left; }
+  th { background: var(--head); font-weight: 600; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.4pt; background:#f6f8fa; padding: 0 2px; border-radius: 2px; }
+  pre { font-family: Consolas, monospace; font-size: 7.8pt; background:#f6f8fa; border:1px solid var(--line); padding: 5pt; white-space: pre-wrap; margin: 3pt 0 8pt; page-break-inside: avoid; }
+  a { color: var(--accent); text-decoration: none; }
+  .part { page-break-before: always; }
+  .muted { color: var(--muted); }
+  .pass { color: var(--ok); font-weight: 600; } .warn { color: var(--warn); font-weight: 600; } .fail { color: var(--bad); font-weight: 600; }
+  .box { border:1px solid var(--line); border-left: 4px solid var(--warn); background:#fffbf0; padding: 5pt 7pt; margin: 6pt 0; }
+  .box.ok { border-left-color: var(--ok); background:#f3fbf4; }
+  .cover td:first-child { width: 28%; font-weight: 600; background: var(--head); }
+  .small { font-size: 8pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section id="cover">
+  <p class="muted">CPE 334 Software Engineering · Project Deliverable 2 · submitted 29 November 2026</p>
+  <h1>KitLoop: Deliverable 2 Report</h1>
+  <p>Sprint 1 continuity, Sprint 2 completion, Sprint 3 contracts and progress, baseline documents, and the integrated release candidate.</p>
+
+  <table class="cover">
+    <tr><td>Students</td><td>Phurithip Paisanworajit, 67070503437 (GitHub <code>yiiipunn</code>)<br>Sorawit Chaithong, 67070503442 (GitHub <code>DEV4952</code>)</td></tr>
+    <tr><td>Project theme</td><td>KitLoop: equipment lending for a shared lab inventory, with Borrower and Custodian roles (Theme 2).</td></tr>
+    <tr><td>Repository</td><td><a href="https://github.com/gearstack-studio/kitloop">https://github.com/gearstack-studio/kitloop</a></td></tr>
+    <tr><td>Submitted tag / commit</td><td><b><code>d2-candidate</code></b> (annotated tag object <code>943c20c</code>) → <code>main</code> commit <b><code>e7c84019cfed2c13413d8644d6e61975c502249f</code></b>, the merge of release PR <a href="https://github.com/gearstack-studio/kitloop/pull/122">#122</a> (2026-11-29 21:37 ICT).<br>Earlier release: <code>sprint-2</code> → <code>7028470</code> (#117).</td></tr>
+    <tr><td>CI on the submitted commit</td><td>PR CI on the reviewed head <code>a05dd6b</code> (same tree): "Build, test and Docker smoke" run <a href="https://github.com/gearstack-studio/kitloop/actions/runs/46271721679">46271721679</a> ✔, "Spec 09 quota journeys" run <a href="https://github.com/gearstack-studio/kitloop/actions/runs/46271720197">46271720197</a> ✔. Push-to-<code>main</code> run <a href="https://github.com/gearstack-studio/kitloop/actions/runs/46273899299">46273899299</a>: build and test ✔, Cloud Run release job <b>skipped</b> (gate off).</td></tr>
+    <tr><td>Deployed URL and version</td><td><a href="https://kitloop-610347790049.asia-southeast1.run.app">https://kitloop-610347790049.asia-southeast1.run.app</a><br><code>GET /api/version</code> at 2026-11-29 22:01 ICT = <code>69d4963</code> (Sprint 1 + Lab 7 CR-01 release, revision <code>kitloop-69d4963d21a6-20261128171609</code>).<br><span class="warn">The D2 candidate <code>e7c8401</code> is not deployed yet</span>; see Part E §E.3.</td></tr>
+    <tr><td>Planning and evidence hub</td><td>Issues <a href="https://github.com/gearstack-studio/kitloop/issues/100">#100</a> (Part A), #101 (B), #102/#103 (C), #104 (D), <a href="https://github.com/gearstack-studio/kitloop/issues/105">#105</a> (E: release records and authorizations).</td></tr>
+  </table>
+
+  <h3>Navigation</h3>
+  <table>
+    <tr><th>Part</th><th>Points</th><th>Page</th><th>What it contains</th><th>Main IDs and repository files</th></tr>
+    <tr><td><a href="#partA">A. Sprint 1 continuity and change status</a></td><td>5</td><td>{{P_A}}</td><td>Release identification, Sprint 1 journey re-run on <code>d2-candidate</code>, change/defect register, baseline revisions</td><td>#100; C-01–C-20, R-01–R-03; UAT-F01–F06, UAT-E01–E05, CR-01, LAB5/LAB7 IDs; BC-01–BC-07; <code>docs/deliverable-2/part-a-sprint1-continuity.md</code></td></tr>
+    <tr><td><a href="#partB">B. Sprint 2 contracts and completion</a></td><td>25</td><td>{{P_B}}</td><td>FEAT-04 return (FR-12) and FEAT-05 returned-loan readback (FR-11) contracts, TDD history, AC→test, completion table, program evidence, one traceable chain</td><td>#84, #101; AC-04R-1–13, TS-04R-01–21; AC-05R-1–11, TS-05R-01–12; <code>docs/sprints/sprint-2/</code>, <code>artifacts/deliverable-2/part-b/</code></td></tr>
+    <tr><td><a href="#partC">C. Sprint 3 contracts and progress</a></td><td>15</td><td>{{P_C}}</td><td>Contracts for FR-13–FR-17, the implemented FR-14 workflow with tests, feature status, remaining-work plan to 13 Dec</td><td>#102, #103; AC-14-1–8, TS-14-01–15; TS-13/15/16/17; <code>docs/sprints/sprint-3/</code>, <code>artifacts/deliverable-2/part-c/</code></td></tr>
+    <tr><td><a href="#partD">D. Baseline documents and traceability</a></td><td>10</td><td>{{P_D}}</td><td>SRS, feature inventory, SDS as built, RTM with honest status, coverage gaps</td><td>#104 (PR #116, #119); <code>docs/srs.md</code>, <code>docs/feature-inventory.md</code>, <code>docs/sds-system-level.md</code>, <code>docs/traceability-matrix.md</code></td></tr>
+    <tr><td><a href="#partE">E. Integrated release candidate</a></td><td>15</td><td>{{P_E}}</td><td>Release and tag, build/test counts, cross-feature regression, deployment status, setup summary, two test excerpts, readiness review, plan to 13 Dec</td><td>#105; PR #117, #122; tags <code>sprint-2</code>, <code>d2-candidate</code>; CI runs above</td></tr>
+  </table>
+
+  <div class="box"><b>Read first: open items, stated honestly.</b>
+    <ul>
+      <li><b>Not deployed.</b> The D2 candidate is released and tagged on <code>main</code>, but production still serves <code>69d4963</code>. The deploy, the post-deploy journey and the persistence checks (AC-E1 deployment match, AC-E3) need both members' step 3 authorization on #105 and are <b>not done</b> in this submission.</li>
+      <li><b>Sprint 3:</b> FR-14 is implemented and tested. FR-13, FR-15, FR-16 and FR-17 are contracted only, and are planned for 3–9 December. That is a stated deviation from the plan's exam-period mitigation (Part C).</li>
+      <li><b>Process deviations:</b> the Sprint 2 (#117) and D2 (#122) releases were each merged before one member's written release authorization existed on #105. Both cases are disclosed there, with the times (Part E §E.1).</li>
+    </ul>
+  </div>
+  <p class="small muted">AI assistance: both members worked with an AI assistant (Claude Code) to write code, tests and documents, run checks and draft reviews, under their direction. Every result in this report comes from a linked log, CI run or GitHub record. All test data is synthetic.</p>
+</section>
+
+<!-- ============ PART A ============ -->
+<section id="partA" class="part">
+  <h2>Part A. Sprint 1 continuity and change status (5 pts)</h2>
+  <p>Full record: <code>docs/deliverable-2/part-a-sprint1-continuity.md</code> (issue #100). Logs: <code>artifacts/deliverable-2/part-a/logs/</code>.</p>
+
+  <h3>A.1 Release identification</h3>
+  <table>
+    <tr><th>Role</th><th>Commit / tag</th><th>Release PR</th><th>Date (ICT)</th></tr>
+    <tr><td>Original Sprint 1 release (Deliverable 1)</td><td><code>49cb6e3</code></td><td>#23</td><td>2026-11-04</td></tr>
+    <tr><td>Lab 5 deployment releases</td><td><code>284f419</code>, <code>be72f87</code></td><td>#42, #46</td><td>2026-11-15</td></tr>
+    <tr><td><b>Accepted Sprint 1 baseline</b>, after the Lab 6 UAT fixes</td><td><code>e5ed70d</code></td><td>#77</td><td>2026-11-22</td></tr>
+    <tr><td>Lab 7 CR-01 maintenance release, now in production</td><td><code>69d4963</code></td><td>#97</td><td>2026-11-28</td></tr>
+    <tr><td><b>Sprint 2 release</b></td><td><code>7028470</code>, tag <code>sprint-2</code></td><td>#117</td><td>2026-11-29 20:22</td></tr>
+    <tr><td><b>D2 candidate</b> (Sprint 1 + Sprint 2 + FR-14)</td><td><code>e7c8401</code>, tag <code>d2-candidate</code></td><td>#122</td><td>2026-11-29 21:37</td></tr>
+  </table>
+  <p><code>49cb6e3</code> and <code>e5ed70d</code> are ancestors of <code>e7c8401</code>, so the candidate contains the accepted Sprint 1 slice. <b>REL-01:</b> the repository had no tags before D2. <code>sprint-2</code> and <code>d2-candidate</code> now exist. The Sprint 1 tags (<code>sprint-1</code> → <code>49cb6e3</code>, <code>sprint-1-accepted</code> → <code>e5ed70d</code>) are proposed but still need team agreement (OPEN-2).</p>
+
+  <h3>A.2 Sprint 1 critical journey re-run on the D2 candidate (closes OPEN-1)</h3>
+  <p><b>Version:</b> <code>e7c84019</code> (<code>d2-candidate</code>), run on 2026-11-29 at 15:00 UTC. <b>Start state:</b> a fresh PostgreSQL 17 database in Docker, <code>prisma migrate deploy</code>, <code>npm run db:seed</code> (synthetic accounts), and the API from <code>node dist/index.js</code>. <b>Script:</b> <code>artifacts/deliverable-2/part-a/sprint1-continuity-journey.mjs</code>. <b>Log:</b> <code>artifacts/deliverable-2/part-a/logs/d2-candidate-continuity-api.log</code>.</p>
+  <table>
+    <tr><th>ID</th><th>Role</th><th>Step</th><th>Expected</th><th>Actual</th></tr>
+    <tr><td>C-01/02</td><td>anonymous</td><td>read own requests; log in with a wrong password</td><td>401; 401</td><td class="pass">401 UNAUTHENTICATED; 401 INVALID_CREDENTIALS</td></tr>
+    <tr><td>C-03/04</td><td>Borrower</td><td>log in; catalog lists <code>KL-CAM-001</code></td><td>200 BORROWER; available</td><td class="pass">200; available=true</td></tr>
+    <tr><td>C-05–C-08</td><td>Borrower</td><td>request; duplicate request; read it back; no reservation</td><td>201 PENDING; 409; present; still available</td><td class="pass">201; 409 DUPLICATE_REQUEST; present; available=true</td></tr>
+    <tr><td>C-09/10</td><td>other Borrower / Borrower</td><td>read the request by ID; call the checkout API</td><td>404; 403</td><td class="pass">404 NOT_FOUND; 403 FORBIDDEN</td></tr>
+    <tr><td>C-11/12</td><td>unassigned Custodian</td><td>queue; checkout</td><td>absent; 404, no loan</td><td class="pass">absent; 404</td></tr>
+    <tr><td>C-13–C-15</td><td>assigned Custodian</td><td>queue; past due date; checkout due in 3 days</td><td>present; 400; 201 ACTIVE</td><td class="pass">present; 400 VALIDATION_ERROR; 201 ACTIVE</td></tr>
+    <tr><td>C-16–C-18</td><td>Custodian / Borrower</td><td>second checkout; catalog; other borrower requests</td><td>409; unavailable; 409</td><td class="pass">409 REQUEST_NOT_PENDING; available=false; 409 ASSET_UNAVAILABLE</td></tr>
+    <tr><td>C-19/20</td><td>Borrower / other</td><td>own active loan; foreign loan by ID</td><td>present; 404</td><td class="pass">returnedAt=null; 404</td></tr>
+    <tr><td>R-01–R-03</td><td>Borrower</td><td><b>after the API process is stopped and restarted</b>: loan, request, catalog</td><td>active; CHECKED_OUT; unavailable</td><td class="pass">present; CHECKED_OUT; available=false</td></tr>
+  </table>
+  <p><b>Result: journey 20/20 PASS, restart readback 3/3 PASS</b> on the candidate. The same journey also passes in the browser: Playwright specs 01–03, inside the 102-passed run in Part E. <span class="muted">Disclosure: the SQL readback query added to this re-run used a wrong column name and printed an error. The persistence evidence for this run is therefore the API readback after a restart. A direct SQL readback exists for the earlier run on <code>69d4963</code> (Part A record §2.1). Locally, <code>/api/version</code> returns <code>null</code> because no build metadata is injected; the commit comes from the log header.</span></p>
+
+  <h3>A.3 Change and defect register (summary; 26 entries in the record, §4)</h3>
+  <table>
+    <tr><th>IDs</th><th>Source</th><th>Decision</th><th>Status</th><th>Fix release</th><th>Re-test</th></tr>
+    <tr><td>UAT-F01–F06 (#55–#60)</td><td>Lab 6 UAT</td><td>Fix all 6 (413 limit, loading/error states, pending state, timezone, mobile nav, <code>/api/version</code> + headers)</td><td class="pass">Resolved</td><td>PRs #66–#71 → <code>e5ed70d</code></td><td>PASS: named server/client/e2e tests</td></tr>
+    <tr><td>UAT-E01–E05 (#61–#65)</td><td>Lab 6 UAT</td><td>Lifecycle (BC-03), max loan period (BC-04), readable names (BC-05), nav, animation</td><td>Resolved. UAT-E01 is in production, and Team 7's re-test is planned. UAT-E02's policy value is open (OQ-01).</td><td>PRs #72–#76 → <code>e5ed70d</code></td><td>PASS: named tests; RG-01 6/6 in production</td></tr>
+    <tr><td>CR-01 (#78, #80–#83, #85, #91)</td><td>Lab 7</td><td>BR-14 quota, r4 (BC-06)</td><td class="pass">Resolved, in production since 2026-11-29 00:17</td><td>#87/#88/#89/#92 → <code>69d4963</code></td><td>RG-01, RG-03, RG-04, RG-05 PASS (E1–E11, 149 assertions)</td></tr>
+    <tr><td>LAB5-D01</td><td>Lab 5</td><td>A concurrent checkout returned 500 → 409</td><td class="pass">Resolved</td><td>#43 → <code>284f419</code></td><td>PASS <code>checkout.test.ts</code></td></tr>
+    <tr><td>LAB5-C02, C04/C05, S7, R09, E5</td><td>Lab 5</td><td>Evidence gaps: accepted as disclosed, or recapture with the Part E deploy</td><td class="warn">Remaining → #105</td><td>—</td><td>Recapture after the D2 deploy</td></tr>
+    <tr><td>LAB7-OD13, LAB7-O5, CR-01-DOC</td><td>Lab 7</td><td>Manual same-SHA deploy disclosed; environment variable synced; documentation addenda</td><td class="pass">Accepted / resolved</td><td>#116</td><td>API read of the variables</td></tr>
+    <tr><td>REL-01, ENV-01</td><td>D2</td><td>Add tags; document the Playwright <code>ffmpeg</code> setup step</td><td class="warn">Partly resolved / remaining</td><td>#117, #122</td><td><code>sprint-2</code> and <code>d2-candidate</code> exist</td></tr>
+  </table>
+
+  <h3>A.4 Baseline revisions and rationale</h3>
+  <table>
+    <tr><th>ID</th><th>Revision</th><th>Rationale</th><th>Approval</th></tr>
+    <tr><td>BC-01</td><td>FR-08–FR-11 (active part) delivered in Sprint 1, not Sprint 2</td><td>Theme 2 and Deliverable 1 required checkout and an active loan in Sprint 1</td><td>#23; approved in Part D #116</td></tr>
+    <tr><td>BC-02</td><td>NFR-08 Docker/CI/CD/GCP verified in Lab 5, not Sprint 3</td><td>Lab 5 checkpoint</td><td>#42, #46; #116</td></tr>
+    <tr><td>BC-03</td><td>Request lifecycle: cancel, decline, auto-decline</td><td>UAT-E01: requests could never close</td><td>#72, runbook #90</td></tr>
+    <tr><td>BC-04</td><td>Optional <code>LOAN_MAX_DAYS</code></td><td>UAT-E02; the value waits for OQ-01</td><td>#73</td></tr>
+    <tr><td>BC-05</td><td>Readable names with role-based allowlists</td><td>UAT-E03, keeping BR-04 privacy</td><td>#74</td></tr>
+    <tr><td>BC-06</td><td>CR-01 r4: BR-14 quota; FR-06, FR-07, BR-10 amended; baseline 17 FR / 14 BR / 9 NFR</td><td>Lab 7 change request</td><td>#79 (<code>7519274</code>)</td></tr>
+    <tr><td>BC-07</td><td><code>FULFILLED</code> renamed <code>CHECKED_OUT</code></td><td>Terminology</td><td>#18</td></tr>
+  </table>
+  <p><b>AC-A1</b> met: the Sprint 1 commit is named, and the journey passes on <code>d2-candidate</code>. The Sprint 1 tag is still to be agreed (OPEN-2). <b>AC-A2</b> met: every finding has a status, a fix release and a re-test. <b>AC-A3</b> met: BC-01–BC-07, each with a rationale and an approving PR.</p>
+</section>
+
+<!-- ============ PART B ============ -->
+<section id="partB" class="part">
+  <h2>Part B. Sprint 2 contracts and completion (25 pts)</h2>
+  <p>Sprint 2 scope (<code>docs/sprints/plan.md</code> §3): <b>FEAT-04 return (FR-12; BR-07; the return parts of BR-08 and NFR-06)</b> and <b>FEAT-05 returned-loan readback (FR-11, returned portion)</b>. Neither feature was moved to Sprint 3.</p>
+
+  <h3>B.1 Contracts (versioned, committed before implementation)</h3>
+  <table>
+    <tr><th>Feature</th><th>Contract</th><th>Content</th><th>Review / merge</th></tr>
+    <tr><td>FEAT-04 return, FR-12</td><td><code>docs/sprints/sprint-2/FEAT-04-return.md</code> r1 → <b>r2</b></td><td>Linked FR/BR/NFR; SDS workflow (§5.5 lock order: Asset, then Loan, re-checked under the lock; injectable clock); API <code>POST /api/loans/:id/return</code>, UI Return control, "no change" for the schema; errors 401/403/404/409/400/413; AC-04R-1–13; STS TS-04R-01–21; DoD</td><td>r2 approved by yiiipunn, #107 → <code>e05d40a</code></td></tr>
+    <tr><td>FEAT-05 readback, FR-11</td><td><code>docs/sprints/sprint-2/FEAT-05-returned-loans.md</code> r1</td><td>Borrower DTO allowlist (§4 key set), grouped "My loans" view, privacy rules, AC-05R-1–11, STS TS-05R-01–12, DoD</td><td>Approved by DEV4952, #109 → <code>04f8056</code>, before RED</td></tr>
+  </table>
+  <div class="box"><b>Disclosed deviation (FEAT-04 r1, review M-5 on #107):</b> the r1 RED and GREEN commits came minutes after the r1 contract, before any review. So "contract reviewed before RED" was not met for r1. After review, the contract was revised to r2, and every r2 change got its own test-first RED (<code>708dc2b</code>) and GREEN (<code>c00479c</code>) commits after r2 was approved. History was not rewritten. FEAT-05 followed contract → RED → GREEN from the start.</div>
+
+  <h3>B.2 TDD history (RED / GREEN with commit IDs)</h3>
+  <table>
+    <tr><th>Feature</th><th>Step</th><th>Commit</th><th>Result</th></tr>
+    <tr><td rowspan="4">FEAT-04</td><td>RED r1 (tests only)</td><td><code>f1d8bc8</code></td><td>Server 10 failed / 1 passed; client 4 failed / 1 passed</td></tr>
+    <tr><td>GREEN r1</td><td><code>e2bb22c</code></td><td>Server 174/174, client 110/110</td></tr>
+    <tr><td>RED r2</td><td><code>708dc2b</code></td><td>Server 3 failed (TS-04R-19 lock wait, <code>assetState</code>) / 20 passed; client 9 failed</td></tr>
+    <tr><td>GREEN r2</td><td><code>c00479c</code></td><td>Server 181/181, client 115/115, E2E 93 passed / 2 skipped</td></tr>
+    <tr><td rowspan="3">FEAT-05</td><td>RED</td><td><code>ca6a327</code></td><td>Server 3 RED / 5 PRES; client 6 RED / 14 passing; typecheck fails on the missing export</td></tr>
+    <tr><td>GREEN</td><td><code>ab021e4</code></td><td>Server 166/166, client 111/111, TS-05R-07 restart PASS, spec 09 7/7</td></tr>
+    <tr><td>E2E fix</td><td><code>b44f168</code></td><td>Spec 03 heading matched exactly (a gap missed in RED, disclosed): 93 passed / 2 skipped</td></tr>
+  </table>
+  <p>Return rules covered: valid return (TS-04R-01), repeated return 409 (TS-04R-04), concurrent returns, exactly one winner (TS-04R-05), wrong role 403/401 (TS-04R-06), wrong scope 404 (TS-04R-07, and TS-04R-19 under the lock), rollback on a forced database failure (TS-04R-09). Logs: <code>artifacts/deliverable-2/part-b/feat04-return-*.log</code>, <code>feat05-logs/</code>.</p>
+
+  <h3>B.3 Sprint 2 completion table</h3>
+  <table>
+    <tr><th>Feature</th><th>AC</th><th>Implementation</th><th>Executed tests (level)</th><th>Result</th><th>Accepted release</th></tr>
+    <tr><td>FEAT-04 return (FR-12)</td><td>AC-04R-1–13</td><td>#108 (<code>loan-return.ts</code>, route, <code>Loans.tsx</code> Return control)</td><td><code>loan-return.test.ts</code>, <code>loan-return-unit.test.ts</code>, <code>loan-return-clock.test.ts</code> (API/DB, unit); <code>client/tests/loan-return.test.tsx</code>; e2e spec 10 TS-04R-15</td><td class="pass">All AC PASS</td><td><code>sprint-2</code> <code>7028470</code>; in <code>d2-candidate</code></td></tr>
+    <tr><td>FEAT-05 readback (FR-11, returned)</td><td>AC-05R-1–11</td><td>#112 (<code>borrowerLoanDto</code>, grouped My loans)</td><td><code>returned-loans.test.ts</code>, <code>returned-loans-unit.test.ts</code>; client <code>returned-loans.test.tsx</code>; restart script TS-05R-07; e2e spec 10 TS-05R-12</td><td class="pass">All AC PASS</td><td><code>sprint-2</code>; in <code>d2-candidate</code></td></tr>
+    <tr><td>Shared journey</td><td>TS-04R-15 = TS-05R-12</td><td>#114 (<code>e2e/tests/10-return-journey.spec.ts</code>)</td><td>E2E: return, then read back after a reload; other borrower 404; repeated return 409</td><td class="pass">6/6 (both members' runs; 6/6 again inside the 102-passed run at the candidate)</td><td><code>sprint-2</code></td></tr>
+  </table>
+  <p>Production verification of Sprint 2 (FEAT-04 contract §7, FEAT-05 §9) is <span class="warn">not done</span>. It waits for the deploy (Part E §E.3).</p>
+
+  <h3>B.4 Program evidence (2 features)</h3>
+  <table>
+    <tr><th>Evidence</th><th>FEAT-04 return</th><th>FEAT-05 readback</th></tr>
+    <tr><td>Saved-data readback</td><td>TS-04R-10: after a return, the active list, the borrower's RETURNED loan and the request CHECKED_OUT are read back from PostgreSQL</td><td>TS-05R-07: restart the API process, then read the same returned loan back with values equal to the stored rows (log 36)</td></tr>
+    <tr><td>Rule rejection</td><td>TS-04R-04/05 (BR-07): a second or concurrent return gets 409 and the state is unchanged</td><td>TS-05R-06: before, at and after <code>dueAt</code>, a returned loan is never reported overdue</td></tr>
+    <tr><td>API forbidden role / ownership</td><td>TS-04R-06: borrower 403, anonymous 401. TS-04R-07/19: an out-of-scope custodian gets 404, re-checked under the asset lock</td><td>TS-05R-04: another borrower's active or returned loan is absent from lists, and 404 ×4 by ID. TS-05R-05: custodian 403</td></tr>
+  </table>
+
+  <h3>B.5 One traceable chain: FEAT-05 (FR-11 returned)</h3>
+  <table>
+    <tr><th>Step</th><th>ID</th><th>Date (ICT)</th></tr>
+    <tr><td>Issue</td><td>#101 (Part B), parent #84</td><td>2026-11-28</td></tr>
+    <tr><td>Contract PR, reviewed</td><td>#109, approved by DEV4952, merged <code>04f8056</code></td><td>2026-11-29 16:50</td></tr>
+    <tr><td>Feature branch</td><td><code>feature/101-fr11-returned-loans</code> from <code>sprint-2-staging</code></td><td>2026-11-29</td></tr>
+    <tr><td>RED → GREEN</td><td><code>ca6a327</code> → <code>ab021e4</code> → <code>b44f168</code>; review follow-up <code>36acdfa</code> → <code>0eab379</code></td><td>2026-11-29</td></tr>
+    <tr><td>Implementation PR and review</td><td>#112, DEV4952 APPROVE on <code>72ade40</code>, merged at <code>7b14e3f</code></td><td>2026-11-29</td></tr>
+    <tr><td>Staging</td><td><code>sprint-2-staging</code> (CI #110 runs there)</td><td>2026-11-29</td></tr>
+    <tr><td>Release to <code>main</code></td><td>#117 → <code>7028470</code>, tag <code>sprint-2</code></td><td>2026-11-29 20:22</td></tr>
+  </table>
+  <p><b>AC-B1</b> met: both contracts precede their implementation, with the FEAT-04 r1 deviation disclosed and corrected in r2. <b>AC-B2</b> met: every AC maps to an executed test. <b>AC-B3</b> met: <code>sprint-2</code> is tagged on <code>main</code>, and no feature moved silently.</p>
+</section>
+
+<!-- ============ PART C ============ -->
+<section id="partC" class="part">
+  <h2>Part C. Sprint 3 contracts and progress (15 pts)</h2>
+  <p>Remaining baseline (plan.md §4): FR-13 overdue (BR-12), FR-14 create and FR-15 edit/retire (BR-13), FR-16 search/filter, FR-17 inventory summary. Contracts: <code>docs/sprints/sprint-3/FEAT-07-asset-create.md</code> r1.1 (#111) and <code>docs/sprints/sprint-3/sprint-3-contracts.md</code> r1.1 (#115, then #120). Revisions were added as new versions, and history was kept.</p>
+
+  <h3>C.1 Contracts and status</h3>
+  <table>
+    <tr><th>Feature</th><th>FR / BR</th><th>Contract</th><th>AC</th><th>STS</th><th>Status</th></tr>
+    <tr><td>FEAT-07 create</td><td>FR-14, BR-03, BR-05, NFR-03</td><td>FEAT-07 r1.1 (#111, approved by yiiipunn)</td><td>AC-14-1–8</td><td>TS-14-01–15</td><td class="pass">Tested and accepted on <code>d2-candidate</code> (#118); production check pending</td></tr>
+    <tr><td>FEAT-05 overdue</td><td>FR-13, BR-12</td><td>§1 r1.1</td><td>AC-13-1–4</td><td>TS-13-01–05</td><td>Planned</td></tr>
+    <tr><td>FEAT-07 edit/retire</td><td>FR-15, BR-13, BR-05</td><td>§2 r1.1 (retire with Asset → Loan lock; new enum value with a migration)</td><td>AC-15-1–6</td><td>TS-15-01–08</td><td>Planned (the <code>PATCH</code> edit baseline exists, with no UI or tests)</td></tr>
+    <tr><td>FEAT-02 search</td><td>FR-16</td><td>§3 r1.1</td><td>AC-16-1–4</td><td>TS-16-01–05</td><td>Planned</td></tr>
+    <tr><td>FEAT-06 summary</td><td>FR-17, BR-05</td><td>§4 r1.1 (two endpoints: <code>/inventory/summary</code>, <code>/inventory/assets</code>)</td><td>AC-17-1–4</td><td>TS-17-01–05</td><td>Planned</td></tr>
+  </table>
+
+  <h3>C.2 The implemented Sprint 3 workflow: FR-14 asset creation (#103, PR #118)</h3>
+  <p><b>Design:</b> <code>POST /api/assets</code>, Custodian only, with Origin and CSRF checks. It reports every invalid field at once (Asset ID 3–40 characters, pattern <code>A-Z0-9</code> with single hyphens; name 1–200; category 1–100; description 1–1000, each checked after trimming; unknown keys rejected). A duplicate gets 409 <code>ASSET_ID_TAKEN</code>, also for the ID of a retired asset. The create and the creator's custodian assignment are one nested write. The response is the catalog DTO. The UI is an "Add equipment" form with per-field messages. There is no schema change.</p>
+  <table>
+    <tr><th>Step</th><th>Commit</th><th>Result</th></tr>
+    <tr><td>Contract r1.1, merged before any test</td><td><code>3397fca</code> → <code>b392452</code></td><td>Approved by yiiipunn (#111)</td></tr>
+    <tr><td>RED (tests only)</td><td><code>166804a</code></td><td>Server 13 failed / 14 PRES passed; client 4 failed / 1 passed</td></tr>
+    <tr><td>GREEN</td><td><code>95efa1e</code>, <code>9941aad</code></td><td>Server 238/238, client 127/127, E2E 96 passed / 2 skipped (spec 11 3/3)</td></tr>
+    <tr><td>Review: REQUEST CHANGES (yiiipunn, F-01 to F-06)</td><td>on <code>e381ad8</code></td><td>F-01: an own <code>"__proto__"</code> key was accepted (a real defect); F-02/F-03: the restart script was not portable and could not fail</td></tr>
+    <tr><td>RED → GREEN for the review</td><td><code>46b6ed8</code> → <code>6ded3df</code>, <code>22abb66</code></td><td>RED 2 failed (F-01) / 49 passed; GREEN server <b>240/240</b>, client <b>129/129</b>; TS-14-14 restart PASS with every step asserted</td></tr>
+    <tr><td>Approved and merged</td><td>yiiipunn APPROVE <code>22abb66</code>; merged <code>00f5508</code></td><td>Released in <code>d2-candidate</code> <code>e7c8401</code></td></tr>
+  </table>
+  <table>
+    <tr><th>AC</th><th>Executed test</th><th>Result on the candidate</th></tr>
+    <tr><td>AC-14-1/2 create, DTO, listed as available, survives restart</td><td>TS-14-01, 02, 06 (API/DB); TS-14-14 (system: fresh PostgreSQL 17, real API process restarted)</td><td class="pass">PASS</td></tr>
+    <tr><td>AC-14-3/4 duplicate 409; every invalid field reported, nothing written</td><td>TS-14-03, 04, 05, 10 (API/DB, unit)</td><td class="pass">PASS</td></tr>
+    <tr><td>AC-14-5 borrower 403, anonymous 401, Origin and CSRF 403</td><td>TS-14-07</td><td class="pass">PASS</td></tr>
+    <tr><td>AC-14-6 concurrent same ID: one 201, one 409, winner's assignment only</td><td>TS-14-08</td><td class="pass">PASS</td></tr>
+    <tr><td>AC-14-7/8 request → checkout by the creator; UI form; borrower sees no form</td><td>TS-14-09, 11–13, 15 (e2e spec 11)</td><td class="pass">PASS</td></tr>
+  </table>
+  <p>Evidence: <code>artifacts/deliverable-2/part-c/feat07-asset-create-evidence.md</code> and its logs. Open: OQ-02 (who is assigned to a created asset). The contract implements the proposed treatment, "the creator".</p>
+
+  <h3>C.3 Remaining work to 13 December</h3>
+  <table>
+    <tr><th>ID</th><th>Missing AC / verification</th><th>Achieved now (tested commit)</th><th>Owner</th><th>Dependency</th><th>Target</th></tr>
+    <tr><td>FR-14</td><td>Production verification</td><td>AC-14-1–8 PASS at <code>e7c8401</code></td><td>DEV4952</td><td>Step 3 deploy (#105)</td><td>with the deploy</td></tr>
+    <tr><td>FR-13</td><td>AC-13-1–4; TS-13-01–05</td><td>Contract r1.1</td><td>yiiipunn</td><td>FEAT-05 key-set revision</td><td>3 Dec</td></tr>
+    <tr><td>FR-15</td><td>AC-15-1–6; TS-15-01–08; enum migration review</td><td>Contract r1.1; <code>PATCH</code> baseline</td><td>DEV4952 (edit), yiiipunn (retire)</td><td>FR-14 (done); migration review</td><td>6 Dec</td></tr>
+    <tr><td>FR-16</td><td>AC-16-1–4; TS-16-01–05</td><td>Contract r1.1</td><td>yiiipunn</td><td>none</td><td>7 Dec</td></tr>
+    <tr><td>FR-17</td><td>AC-17-1–4; TS-17-01–05</td><td>Contract r1.1</td><td>DEV4952</td><td>FR-15 retire</td><td>9 Dec</td></tr>
+    <tr><td>UAT re-tests</td><td>Team 7 re-test of UAT-E01 and the Sprint 2/3 journeys</td><td>Part A register</td><td>both</td><td>Sprint 3 candidate</td><td>11 Dec</td></tr>
+    <tr><td>Release</td><td>Sprint 3 release PR, tag, pipeline deploy, post-deploy and persistence checks, video</td><td><code>d2-candidate</code></td><td>both, jointly authorized</td><td>all of the above</td><td>12 Dec</td></tr>
+    <tr><td>Final</td><td>Final report and video submission</td><td>—</td><td>both</td><td>release</td><td>13 Dec</td></tr>
+  </table>
+  <div class="box"><b>Exam period (1–11 Dec), stated as a deviation:</b> plan.md's risk register says to finish meaningful Sprint 3 progress by 29 Nov and leave only bounded work for later. FR-14 met that. FR-13 and FR-15–FR-17 fall on 3–9 Dec, because the Sprint 2 rework after the #107/#108 reviews used the time planned for them. <b>Control:</b> each feature is bounded, with its contract and STS already written. If a date slips, the API and tests come first and the UI after. Anything not accepted by 12 Dec is reported as unfinished.</div>
+  <p><b>AC-C1</b> met: FR-13–FR-17 each have a contract with AC and STS IDs. <b>AC-C2</b> met: FR-14 is implemented, and its tests ran and passed on the candidate. <b>AC-C3</b> met: the table above names the AC, owners, dependencies and dates, ending 13 Dec.</p>
+</section>
+
+<!-- ============ PART D ============ -->
+<section id="partD" class="part">
+  <h2>Part D. Baseline documents and traceability (10 pts)</h2>
+  <p>Updated in PR <b>#116</b> (yiiipunn; reviewed and approved by DEV4952; merged <code>bceceb5</code>), and refreshed after the releases in PR <b>#119</b> (DEV4952; reviewed by yiiipunn, who requested changes and then approved; merged <code>76894d7</code>). Both are part of <code>d2-candidate</code>.</p>
+  <table>
+    <tr><th>Document</th><th>What changed for D2</th></tr>
+    <tr><td><code>docs/srs.md</code></td><td>D2 baseline-update record: BR-14 (CR-01 r4), the Sprint 1 reallocation (BC-01), NFR-08 verified in Lab 5 (BC-02). The mixed IDs (FR-11, BR-01, BR-05, BR-08, NFR-06) are split into sprint portions.</td></tr>
+    <tr><td><code>docs/feature-inventory.md</code></td><td>Current sprint allocation and review gates with real PR and reviewer evidence: FEAT-04 #107/#108, FEAT-05 #109/#112/#114, FEAT-07 #111/#118, FEAT-06 #115/#120.</td></tr>
+    <tr><td><code>docs/sds-system-level.md</code></td><td>As-built deployment: Cloud Run, Cloud SQL PostgreSQL, GitHub Actions with Workload Identity Federation, the <code>LAB5_DEPLOY_ENABLED</code> gate, and production flags (<code>KITLOOP_BORROWING_QUOTA</code> and <code>KITLOOP_REQUEST_LIFECYCLE_WRITES</code> = enabled). Sprint 2 design addenda (return lock order).</td></tr>
+    <tr><td><code>docs/traceability-matrix.md</code></td><td>"Deliverable 2 verification status": requirement → feature → sprint → executed test files → result → version, for FR-01–FR-17, BR-01–BR-14 and NFR-01–NFR-09, plus coverage gaps.</td></tr>
+  </table>
+
+  <h3>D.1 RTM status at the candidate</h3>
+  <table>
+    <tr><th>Requirement</th><th>Feature / sprint</th><th>Executed tests (files)</th><th>Result</th></tr>
+    <tr><td>FR-01–FR-07</td><td>FEAT-01–03 / 1 (+CR-01)</td><td><code>auth</code>, <code>catalog</code>, <code>availability</code>, <code>borrow-requests</code>, <code>borrowing-quota*</code>, <code>request-lifecycle</code>; e2e 01–04, 09</td><td class="pass">PASS</td></tr>
+    <tr><td>FR-08–FR-10, FR-11 active</td><td>FEAT-03/04/05 / 1 (BC-01)</td><td><code>checkout*</code>, <code>loan-duration</code>, <code>loans-workflow</code>; e2e 02, 05, 06</td><td class="pass">PASS</td></tr>
+    <tr><td>FR-11 returned, FR-12</td><td>FEAT-05, FEAT-04 / 2</td><td><code>returned-loans*</code>, <code>loan-return*</code>; e2e 10</td><td class="pass">PASS</td></tr>
+    <tr><td>FR-14</td><td>FEAT-07 / 3</td><td><code>asset-create*.test.ts</code>, client <code>asset-create.test.tsx</code>, e2e 11, TS-14-14 script</td><td class="pass">PASS (production: planned)</td></tr>
+    <tr><td>FR-13, FR-16, FR-17</td><td>FEAT-05/02/06 / 3</td><td>—</td><td class="warn">PLANNED (contracted)</td></tr>
+    <tr><td>FR-15</td><td>FEAT-07 / 3</td><td>— (the <code>PATCH</code> edit has no tests; no retire endpoint)</td><td class="warn">UNCOVERED (contracted)</td></tr>
+    <tr><td>BR-01–BR-11, BR-14</td><td>—</td><td>Named per rule in the RTM (e.g. BR-07: TS-04R-04/05; BR-14: quota suites and production RG-05)</td><td class="pass">PASS</td></tr>
+    <tr><td>BR-05 edit/report, BR-12, BR-13 retire operation</td><td>—</td><td>—</td><td class="warn">PLANNED (FR-15, FR-13, FR-17)</td></tr>
+    <tr><td>NFR-01–NFR-07, NFR-09</td><td>—</td><td>Security, validation, safe errors, persistence (restart readbacks), atomicity, reproducibility</td><td class="pass">PASS</td></tr>
+    <tr><td>NFR-08 delivery</td><td>—</td><td>Lab 5 pipeline; production <code>/api/version</code> = <code>69d4963</code></td><td class="warn">PASS for the Sprint 1/CR-01 release; the D2 candidate deploy is planned</td></tr>
+  </table>
+  <p><b>Coverage gaps (RTM §"Coverage gaps"):</b> FR-13, FR-15–FR-17 and BR-12 have no executed tests. Sprint 2 and FR-14 are released but not production-verified. CI does not run the default Playwright suite, so the E2E evidence is from local runs. The final verification on the Sprint 3 candidate runs every suite, the cross-feature regression and the post-deploy checks by 12 Dec.</p>
+  <p><b>AC-D1</b> met: the documents match the candidate and were each reviewed by the teammate (#116, #119). <b>AC-D2</b> met: every FR, BR and important NFR appears, with a test file and version or "uncovered". <b>AC-D3</b> met: nothing is marked PASS without an executed test.</p>
+</section>
+
+<!-- ============ PART E ============ -->
+<section id="partE" class="part">
+  <h2>Part E. Integrated release candidate (15 pts)</h2>
+
+  <h3>E.1 Release and tag</h3>
+  <table>
+    <tr><th>Item</th><th>Value</th></tr>
+    <tr><td>Release PR</td><td><a href="https://github.com/gearstack-studio/kitloop/pull/122">#122</a> <code>sprint-3-staging</code> → <code>main</code>. Reviewed head <code>a05dd6b</code> (DEV4952 APPROVE); merged 2026-11-29 21:37:57 ICT</td></tr>
+    <tr><td>Merge commit and tag</td><td><code>e7c84019cfed2c13413d8644d6e61975c502249f</code>; annotated tag <code>d2-candidate</code> (<code>943c20c</code>). Its tree is identical to the reviewed head</td></tr>
+    <tr><td>Contents</td><td>Sprint 1 + Lab 5–7 (<code>69d4963</code>) + Sprint 2 (<code>sprint-2</code>, #117) + FR-14 (#118) + Sprint 3 contracts r1.1 (#120) + spec 10 sync (#121) + D2 docs (#119). <b>No schema, dependency, Docker or workflow change</b> since <code>69d4963</code>, other than the CI trigger lists (#110)</td></tr>
+    <tr><td>Authorization record</td><td>#105: yiiipunn's step 2 authorization (21:32 ICT) and release record (21:46 ICT). <span class="warn">Deviation:</span> DEV4952 approved the PR and merged it, but had not posted the written step 2 record before the merge (yiiipunn's record discloses this). The Sprint 2 release (#117) had the mirror case: yiiipunn confirmed it retrospectively at 20:42 ICT.</td></tr>
+  </table>
+
+  <h3>E.2 Build and test results on the candidate (real counts)</h3>
+  <table>
+    <tr><th>Check</th><th>Command</th><th>Commit</th><th>Result</th><th>By</th></tr>
+    <tr><td>CI: build, test, Docker smoke</td><td><code>pull-request-ci.yml</code></td><td><code>a05dd6b</code> (= tree of <code>e7c8401</code>)</td><td class="pass">success, run 46271721679</td><td>GitHub</td></tr>
+    <tr><td>CI: spec 09 quota journeys</td><td><code>e2e-quota.yml</code></td><td><code>a05dd6b</code></td><td class="pass">success, run 46271720197</td><td>GitHub</td></tr>
+    <tr><td>CI on <code>main</code> push</td><td><code>deploy.yml</code></td><td><code>e7c8401</code></td><td>build/test success; release job <b>skipped</b></td><td>GitHub run 46273899299</td></tr>
+    <tr><td>Server unit + API/PostgreSQL</td><td><code>npm test</code> (server)</td><td><code>00f5508</code> (same code as the candidate)</td><td class="pass">240 passed, 0 failed</td><td>yiiipunn</td></tr>
+    <tr><td>Server build, client lint and build</td><td><code>npm run build</code>, <code>npm run lint</code></td><td><code>00f5508</code></td><td class="pass">exit 0</td><td>yiiipunn</td></tr>
+    <tr><td>Client unit/workflow</td><td><code>npm test</code> (client)</td><td><code>00f5508</code></td><td class="pass">129 passed, 0 failed</td><td>yiiipunn</td></tr>
+    <tr><td>Default Playwright, specs 00–08, 10, 11 (Edge, fresh database)</td><td><code>E2E_BROWSER_CHANNEL=msedge npx playwright test</code></td><td><code>00f5508</code></td><td class="pass">102 passed, 0 failed, 2 skipped</td><td>both, independently</td></tr>
+    <tr><td>Spec 09 quota config</td><td><code>npm run test:e2e:quota</code></td><td><code>00f5508</code></td><td class="pass">7/7</td><td>yiiipunn (the first attempt hit a local <code>ECONNRESET</code> in global setup before any test; the retry passed, and both logs are kept)</td></tr>
+    <tr><td>Sprint 1 API journey + restart</td><td><code>sprint1-continuity-journey.mjs</code></td><td><code>e7c8401</code></td><td class="pass">20/20, 3/3</td><td>DEV4952</td></tr>
+    <tr><td>FR-14 restart readback TS-14-14</td><td><code>feat07-restart-readback.sh</code></td><td><code>22abb66</code></td><td class="pass">PASS</td><td>DEV4952</td></tr>
+  </table>
+  <p><b>Skipped (2):</b> the spec 08 video recordings, which are evidence-only and run only when <code>UAT_EVIDENCE_EXPORT</code> is set. <b>Flaky (disclosed):</b> FEAT-04 TS-04R-12 failed once on a cold first render (1 of 127, at <code>95efa1e</code>). Its first lookup was given 5 s in <code>9941aad</code>, with no assertion changed. <b>Open defects:</b> none known in the released features. The open items are the planned features and the evidence gaps listed in Part A.</p>
+
+  <h3>E.3 Cross-feature regression and deployment</h3>
+  <table>
+    <tr><th>Interaction</th><th>Executed test</th><th>Result</th></tr>
+    <tr><td>Return ↔ availability</td><td>TS-04R-02/03 (available again; a retired asset stays retired); spec 10</td><td class="pass">PASS</td></tr>
+    <tr><td>Return ↔ CR-01 quota</td><td>Spec 09 7/7 (quota enabled) and the <code>borrowing-quota</code> suites, run on the same tree that includes the return feature</td><td class="pass">PASS</td></tr>
+    <tr><td>New assets ↔ request → checkout</td><td>TS-14-09 (API/DB) and spec 11 (E2E): a created asset is requested, checked out by its creator, and then unavailable. An unassigned custodian gets 404</td><td class="pass">PASS</td></tr>
+    <tr><td>Roles and ownership</td><td>TS-14-07, TS-04R-06/07/19, TS-05R-04/05, e2e 03, spec 10 test 6</td><td class="pass">PASS</td></tr>
+  </table>
+  <div class="box"><b>Deployment: not done.</b> <code>LAB5_DEPLOY_ENABLED=false</code>, so the push-to-<code>main</code> run built and tested <code>e7c8401</code> but skipped the Cloud Run release job. Production still serves <code>69d4963</code> (checked at 22:01 ICT). A step 3 plan is posted on #105: enable the gate, deploy <code>d2-candidate</code> through the pipeline, check that <code>/api/version</code> equals <code>e7c8401</code> and that the revision matches the run ID, then run the critical journey and persistence checks with synthetic fixtures. It needs both members' explicit authorization, because it writes synthetic records to the shared production database. It has not been authorized or run. So <b>AC-E1 is partly met</b> (the tag and CI match the commit; no deployed revision yet), and <b>AC-E3 is not met</b> in this submission. Rollback target: revision <code>kitloop-69d4963d21a6-20261128171609</code>. No migration is involved.</div>
+
+  <h3>E.4 Setup summary (no secrets)</h3>
+  <ul>
+    <li><b>Local:</b> Node.js 24, Docker. From <code>server/</code>: <code>npm ci</code>, copy <code>.env.example</code> → <code>.env</code> (<code>DATABASE_URL</code>, <code>SESSION_CSRF_SECRET</code> ≥ 32 characters, demo passwords), then <code>npx prisma generate</code>, <code>npm run db:deploy</code>, <code>npm run db:seed</code>, <code>npm run dev</code>. From <code>client/</code>: <code>npm ci</code>, <code>npm run dev</code>.</li>
+    <li><b>Tests:</b> <code>server/.env.test.example</code> → <code>.env.test</code>, pointing at a database whose name contains <code>test</code>. Run <code>npm test</code> in server and client. E2E: <code>npm ci</code>, <code>npm run install:browsers</code> (plus <code>npx playwright install ffmpeg</code>, ENV-01), <code>npm run test:e2e</code>. Or use Docker compose <code>--profile test</code>.</li>
+    <li><b>Deploy:</b> a <code>Dockerfile</code> builds client and server into one image. <code>deploy.yml</code> on <code>main</code> → Cloud Run with Cloud SQL, through WIF, gated by <code>LAB5_DEPLOY_ENABLED</code>. Runtime flags are in the <code>lab5-production</code> environment. See <code>infra/gcp/README.md</code> and <code>server/.env.production.example</code>.</li>
+    <li><b>README:</b> still describes the Sprint 1 increment in its first paragraph. Update it for Sprint 2/3 in the 12 Dec release.</li>
+  </ul>
+
+  <h3>E.5 Test excerpt 1: cross-feature rule (TS-14-09, <code>server/tests/asset-create.test.ts</code>)</h3>
+  <p><b>Setup:</b> an isolated PostgreSQL test database; synthetic borrower, creator custodian and other custodian with sessions and CSRF tokens. <b>Rule:</b> a newly created asset joins the Sprint 1 request → checkout flow, and only its assigned custodian (the creator, BR-05) can check it out. <b>Result:</b> PASS (240/240 run).</p>
+<pre>expect((await create(custodian, validBody(assetId))).status).toBe(201);
+const requested = await request(app).post("/api/requests").set("Origin", origin)
+  .set("Cookie", borrower.cookie).set("X-CSRF-Token", borrower.csrf).send({ assetId });
+expect(requested.status).toBe(201);
+expect((await queue(custodian)).some(item =&gt; item.id === requested.body.id)).toBe(true);
+expect((await queue(otherCustodian)).some(item =&gt; item.id === requested.body.id)).toBe(false);
+expect((await checkout(otherCustodian)).status).toBe(404);    // unassigned custodian: no disclosure
+expect((await checkout(custodian)).status).toBe(201);         // creator checks it out
+expect((await catalog(borrower)).find(item =&gt; item.assetId === assetId)).toMatchObject({ available: false });</pre>
+
+  <h3>E.6 Test excerpt 2: access restriction (TS-14-07, same file)</h3>
+  <p><b>Setup:</b> the same fixtures. <b>Rule:</b> only an authenticated Custodian, from the configured Origin and with the session's CSRF token, can create assets. Every other caller is rejected by the backend, and nothing is written. <b>Result:</b> PASS.</p>
+<pre>expect((await create(borrower, validBody(id))).status).toBe(403);           // wrong role
+expect((await create(null, validBody(id))).status).toBe(401);               // anonymous
+const badOrigin = await create(custodian, validBody(id), { Origin: "https://evil.example" });
+expect(badOrigin.body.error.code).toBe("FORBIDDEN_ORIGIN");
+const wrongCsrf = await create(custodian, validBody(id), { "X-CSRF-Token": "not-the-session-token" });
+expect(wrongCsrf.body.error.code).toBe("INVALID_CSRF");
+expect(await rowCount(id)).toBe(0);                                         // no record created</pre>
+
+  <h3>E.7 Readiness review and plan to 13 December</h3>
+  <table>
+    <tr><th>Area</th><th>Ready now</th><th>Not ready / risk</th></tr>
+    <tr><td>Code and tests</td><td>Sprint 1, Sprint 2 and FR-14 released and tagged; all suites green with real counts</td><td>FR-13 and FR-15–FR-17 not started (exam period)</td></tr>
+    <tr><td>Delivery</td><td>CI green on the release; the pipeline is unchanged; no migration; rollback known</td><td>Candidate not deployed; post-deploy checks not run</td></tr>
+    <tr><td>Process</td><td>Every feature PR independently reviewed, with request-changes cycles recorded (#107, #108, #118, #119)</td><td>Two release merges preceded one member's written authorization (disclosed)</td></tr>
+  </table>
+  <table>
+    <tr><th>Date</th><th>Work</th><th>Owner</th></tr>
+    <tr><td>after joint authorization</td><td>Step 3: deploy <code>d2-candidate</code>; version and revision match; post-deploy journey and persistence checks; Sprint 2 and FR-14 production verification; Lab 5 recaptures</td><td>both</td></tr>
+    <tr><td>3 Dec</td><td>FR-13 overdue (TS-13-01–05)</td><td>yiiipunn</td></tr>
+    <tr><td>6 Dec</td><td>FR-15 edit (DEV4952) and retire (yiiipunn), with the enum migration review</td><td>both</td></tr>
+    <tr><td>7 Dec / 9 Dec</td><td>FR-16 search (yiiipunn) / FR-17 summary (DEV4952)</td><td>—</td></tr>
+    <tr><td>11 Dec</td><td>Team 7 UAT re-tests (UAT-E01, Sprint 2/3 journeys); full regression on the Sprint 3 candidate</td><td>both</td></tr>
+    <tr><td>12 Dec</td><td>Sprint 3 release PR, tag, pipeline deploy, post-deploy checks, README update, video</td><td>both</td></tr>
+    <tr><td>13 Dec</td><td>Final report and video submission</td><td>both</td></tr>
+  </table>
+  <p><b>AC-E1</b> partly met (tag and CI match; no deployment). <b>AC-E2</b> met: real counts, with the skipped, flaky and open items disclosed. <b>AC-E3</b> not met: the deploy is not done. <b>AC-E4</b>: this PDF, covering Parts A–E, with navigation.</p>
+</section>
+</body>
+</html>
