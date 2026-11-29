@@ -2,7 +2,7 @@
 
 Status: **Contract r1, 2026-11-29**, proposed for review by yiiipunn. It is written before any FR-14 test or code change, and **no RED test is committed until this contract is reviewed and approved** (the lesson from review M-5 on #107). Issue: #103 (Sprint 3 early workflow for Deliverable 2 Part C). Owner: DEV4952. Reviewer: yiiipunn.
 
-Baseline: `sprint-2-staging` at `69d4963`. There is no `sprint-3-staging` branch, so the D2 candidate integrates Sprint 3 work through `sprint-2-staging` (Part E #105). Plan §4 (plan.md:67) names FEAT-07 asset creation as the proposed early Sprint 3 workflow, and this contract confirms that choice. FR-15 (edit and retire) and the rest of FEAT-07 belong to the Part C contracts (#102, yiiipunn) and are out of scope here.
+Baseline: application code at `69d4963`; inspected there. Branch: `sprint-3-staging`, created on 2026-11-29 from `sprint-2-staging` `517cdf2` (`69d4963` plus the FEAT-05 contract, docs only), because plan.md §7 (L95) requires features to branch from, and merge into, the current sprint's staging branch. Sprint 3 reaches `main` in its own reviewed release PR after the Sprint 2 release, and that release is the D2 candidate (Part E #105). So the `sprint-2` tag contains no Sprint 3 code. Plan §4 (plan.md:67) names FEAT-07 asset creation as the proposed early Sprint 3 workflow, and this contract confirms that choice. FR-15 (edit and retire) and the rest of FEAT-07 belong to the Part C contracts (#102, yiiipunn) and are out of scope here.
 
 | Rev | Date | Change |
 | --- | --- | --- |
@@ -182,8 +182,8 @@ Tests run with the existing `server/vitest.config.ts` flags (lifecycle writes an
 
   TS-14-14 restart evidence is saved.
 - [ ] No schema change, migration or flag (§3.3).
-- [ ] CI: with #110 merged, the Pull Request CI checks run on the implementation PR and are green. Until then, the evidence is the local logs.
-- [ ] Implementation PR into `sprint-2-staging`, reviewed and approved by yiiipunn. It is included in the D2 candidate release on `main` (Part E #105).
+- [ ] CI: with #110 merged (it adds `sprint-2-staging` and `sprint-3-staging` to the triggers), the Pull Request CI checks run on the implementation PR and are green. Until then, the evidence is the local logs.
+- [ ] Implementation PR into `sprint-3-staging`, reviewed and approved by yiiipunn. It is released to `main` through the reviewed Sprint 3 release PR, after the Sprint 2 release, as the D2 candidate (Part E #105).
 - [ ] **Production verification** on the release revision. It needs an approved plan in #105, because a created asset can't be deleted through the product. It records:
   - one synthetic asset, `KL-TEST-<date>` or similar;
   - the release SHA, Cloud Run revision, role and ICT time;
