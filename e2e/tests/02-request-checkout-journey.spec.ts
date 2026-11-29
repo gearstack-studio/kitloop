@@ -120,7 +120,8 @@ test.describe("FEAT-03 request -> BR-05 custodian queue -> FEAT-04 checkout -> a
     await expect(card(page, "KL-CAM-001").getByRole("button", { name: /is checked out and cannot be requested/ })).toBeDisabled();
     await expect(myRequests(page).getByRole("article").filter({ hasText: "KL-CAM-001 · CHECKED_OUT" })).toHaveCount(1);
     await expect(myRequests(page).getByRole("article").filter({ hasText: "KL-LAP-001 · PENDING" })).toHaveCount(1);
-    await expect(myLoans(page).getByRole("article")).toContainText("Mirrorless camera · ACTIVE");
+    // FEAT-05 (AC-05R-8): the borrower view shows a readable status label.
+    await expect(myLoans(page).getByRole("article")).toContainText("Mirrorless camera · Active");
     await expect(myLoans(page).getByRole("article")).toContainText("KL-CAM-001");
     await evidence(page, testInfo, "borrower-a-after-checkout");
 

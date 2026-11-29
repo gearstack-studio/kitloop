@@ -87,7 +87,7 @@ test.describe("UAT-E03 (#63) readable user and equipment names in the browser", 
   test("3. Borrower My loans shows the equipment by name and no custodian identity", async ({ page }, testInfo) => {
     await login(page, "borrowerA");
     const record = myLoans(page).getByRole("article").filter({ hasText: LOANED.name });
-    await expect(record).toContainText(`${LOANED.name} · ACTIVE`);
+    await expect(record).toContainText(`${LOANED.name} · Active`);   // FEAT-05 (AC-05R-8): readable borrower label
     await expect(record).toContainText("Due ");
     // Final privacy audit (FR-11): neither the page nor the borrower's loan API carries a custodian username.
     await expect(record).not.toContainText("Checked out by");

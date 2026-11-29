@@ -15,6 +15,7 @@ import { AmbientButton, AmbientLink } from './components/Ambient'
 import { AuthButton, AuthCard, Field } from './components/Auth'
 import { navigate, usePath } from './navigation'
 import { borrowEligibility, type QuotaState } from './borrowEligibility'
+import { formatLocalTimestamp } from './localDateTime'
 import './App.css'
 import './Login.css'
 
@@ -243,14 +244,14 @@ function App() {
     } finally { setBusy(false) }
   }
 
-  async function act(path: string, body: object, message: string) {
+  async function act<T = unknown>(path: string, body: object, message: string | ((result: T) => string)) {
     if (!identity) return
     const epoch = sessionEpoch.current
     setBusy(true); setError(''); setNotice('')
     try {
-      await api(path, { method: 'POST', body: JSON.stringify(body) }, csrf)
+      const { data } = await api<T>(path, { method: 'POST', body: JSON.stringify(body) }, csrf)
       if (epoch !== sessionEpoch.current) return
-      setNotice(message)
+      setNotice(typeof message === 'function' ? message(data) : message)
       setSelectedAsset('')
       // CR-01 (#82): re-read the quota with the existing refresh. A failed quota read never repeats the mutation; it
       // reports the success and the failed refresh separately, and new submissions stay disabled until a reload succeeds.
@@ -371,8 +372,14 @@ function App() {
         </div> : lifecycleActions && <CancelRequest request={item} busy={busy}
           onCancel={entry => { void act(`/requests/${entry.id}/cancel`, {}, 'Request cancelled.') }} />}
       </Requests>
-      <Loans loans={loans} status={loanStatus} custodian={identity.role === 'CUSTODIAN'}
-        onRetry={() => { setLoanStatus('loading'); void loadLoans(identity.role) }} />
+      <Loans loans={loans} status={loanStatus} custodian={identity.role === 'CUSTODIAN'} busy={busy}
+        onRetry={() => { setLoanStatus('loading'); void loadLoans(identity.role) }}
+        onReturn={identity.role === 'CUSTODIAN' ? loan => {
+          // FEAT-04 return (FR-12): server assigns time and actor; the notice reports the committed return time and the
+          // asset state the server recomputed in the same transaction (contract r2 section 3.4).
+          void act<Loan & { assetState?: 'AVAILABLE' | 'RETIRED' }>(`/loans/${loan.id}/return`, {}, returned =>
+            `Return recorded: ${loan.asset?.name ?? loan.assetId} returned${returned.returnedAt ? ` ${formatLocalTimestamp(returned.returnedAt)}` : ''}${returned.assetState === 'RETIRED' ? '; the asset stays retired.' : ' and available again.'}`)
+        } : undefined} />
     </main>}
   </div>
 }
