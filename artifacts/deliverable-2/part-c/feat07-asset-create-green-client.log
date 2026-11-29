@@ -1,0 +1,168 @@
+# FEAT-07 asset create green — commit 9941aad (test(return): longer first-render wait in TS-04R-12 (flaky cold start) (#103))
+# Run at: 2026-11-29T12:49:23Z
+$ docker compose --profile test run --build --rm client-test npx vitest run 
+ Image kitloop-103i-client-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 554B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.34kB 0.0s done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.3s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 1.1s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 288B done
+#6 DONE 0.0s
+
+#7 [client-test 1/6] FROM docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#7 resolve docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 412.59kB 0.4s done
+#8 DONE 0.4s
+
+#9 [client-test 2/6] WORKDIR /app/client
+#9 CACHED
+
+#10 [client-test 3/6] COPY client/package*.json ./
+#10 CACHED
+
+#11 [client-test 4/6] RUN npm ci
+#11 CACHED
+
+#12 [client-test 5/6] COPY client/ ./
+#12 DONE 0.1s
+
+#13 [client-test 6/6] RUN npm run build && npm run lint
+#13 0.996 
+#13 0.996 > client@0.0.0 build
+#13 0.996 > tsc -b && vite build
+#13 0.996 
+#13 3.965 vite v8.3.5 building client environment for production...
+#13 3.998 transforming...
+#13 4.135 ✓ 44 modules transformed.
+#13 4.269 rendering chunks...
+#13 4.386 computing gzip size...
+#13 4.398 dist/index.html                          0.54 kB │ gzip:  0.34 kB
+#13 4.398 dist/assets/light-trails-Wu1C7WPy.svg    4.48 kB │ gzip:  1.25 kB
+#13 4.398 dist/assets/index-De_qfkE_.css          33.67 kB │ gzip:  7.38 kB
+#13 4.398 dist/assets/index-CjqRqrr1.js          257.35 kB │ gzip: 79.39 kB
+#13 4.398 
+#13 4.398 ✓ built in 431ms
+#13 4.514 
+#13 4.514 > client@0.0.0 lint
+#13 4.514 > eslint .
+#13 4.514 
+#13 DONE 8.0s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.5s done
+#14 exporting manifest sha256:0db4701b3043184eb17bd28612744a30d0da3123a8921c54b35e81f28fcc5fac 0.0s done
+#14 exporting config sha256:8aab55e47fb0fdbdea6b7762e1b9ca525bb0acc7ba5797c4af3e55f1445bbf24 0.0s done
+#14 exporting attestation manifest sha256:f9a9b469aca3f17b3809365dc1c28db9892c291b0d9d577b7286c93625522707 0.0s done
+#14 exporting manifest list sha256:2f1a6b81f073d8e655b7da5c54120b2d469a61f43a84fa4bc6498d446facd9a9 0.0s done
+#14 naming to docker.io/library/kitloop-103i-client-test:latest done
+#14 unpacking to docker.io/library/kitloop-103i-client-test:latest
+#14 unpacking to docker.io/library/kitloop-103i-client-test:latest 0.3s done
+#14 DONE 1.0s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image kitloop-103i-client-test Built 
+ Container kitloop-103i-client-test-run-08acbc18a429 Creating 
+ Container kitloop-103i-client-test-run-08acbc18a429 Created 
+
+ RUN  v5.1.0 /app/client
+
+ ✓ tests/checkout.test.tsx (5 tests) 1426ms
+   ✓ Custodian checkout form (5)
+     ✓ requires a due date and submits only the selected request with its local date converted to UTC 734ms
+Not implemented: Window's scrollTo() method
+ ✓ tests/returned-loans.test.tsx (7 tests) 2098ms
+   ✓ FEAT-05 borrower My loans: active and returned groups (5)
+     ✓ TS-05R-08 AC-05R-8 [RED]: two groups with counts, readable labels, return time, newest return first 1098ms
+   ✓ FEAT-05 borrower My loans states in the app (mocked HTTP) (2)
+     ✓ TS-05R-11 AC-05R-10 [PRES states, RED groups]: an error, then "Retry loans" renders both groups 506ms
+ ✓ tests/readable-names.test.tsx (10 tests) 2338ms
+   ✓ UAT-E03 header shows the signed-in username (4)
+     ✓ uses the username from the login response 1410ms
+ ✓ tests/request-lifecycle.test.tsx (7 tests) 2764ms
+   ✓ Borrower cancel (mocked HTTP) (2)
+     ✓ offers Cancel only for PENDING requests, posts with CSRF, and refreshes history 1225ms
+   ✓ Custodian decline (mocked HTTP) (3)
+     ✓ requires a reason, posts it with CSRF, and removes the request from the refreshed queue 577ms
+     ✓ offers only custodian-selectable reasons 309ms
+ ✓ tests/loan-duration.test.tsx (15 tests) 3011ms
+   ✓ UAT-E02 checkout due-date maximum (component) (6)
+     ✓ accepts a due date at the maximum and submits it as a UTC ISO timestamp 998ms
+   ✓ UAT-E02 checkout due-date maximum (app, mocked HTTP) (1)
+     ✓ passes the server maximum to the picker and shows a server-side rejection without claiming success 516ms
+ ✓ tests/borrower-navigation.test.tsx (10 tests) 3553ms
+   ✓ UAT-E04 persistent borrower navigation (10)
+     ✓ /dashboard shows both links and marks only its own page as current 1089ms
+     ✓ clicking each link navigates to its route and moves the current marker; both stay visible 613ms
+     ✓ clicking the current page link does not add a history entry 437ms
+     ✓ is keyboard operable: both links are in the tab order in reading order and Enter navigates 657ms
+ ✓ tests/checkout-workflow.test.tsx (7 tests) 3609ms
+   ✓ Custodian checkout app workflow (mocked HTTP) (7)
+     ✓ submits the selected request and refreshes queue, availability and the ACTIVE loan 1483ms
+     ✓ prevents duplicate clicks while a checkout is in flight 493ms
+     ✓ refreshes after a 409, disables checkout of the now unavailable item, and shows the conflict 534ms
+     ✓ keeps the session after a 403 and reports lack of permission 585ms
+ ✓ tests/borrow-workflow.test.tsx (9 tests) 4057ms
+   ✓ Borrower workflow integration in the React app (mocked HTTP) (9)
+     ✓ explains why an available asset with the current borrower’s pending request cannot be requested 1273ms
+     ✓ lets a different borrower select the same available asset when their own history has no pending request 327ms
+     ✓ keeps the newest request history when overlapping retries resolve out of order 340ms
+     ✓ submits from My Requests, refreshes persisted history, and prevents a second selection 539ms
+     ✓ refreshes stale history after a 409 without displaying success 590ms
+     ✓ ignores a delayed history retry after logout and a different borrower signs in 463ms
+ ✓ tests/loan-return.test.tsx (10 tests) 4274ms
+   ✓ FEAT-04 custodian return (mocked HTTP) (10)
+     ✓ TS-04R-12: asks for confirmation, posts with CSRF, reports the return time, and refreshes loans and catalog 1793ms
+     ✓ TS-04R-12 (r2): a return on a retired asset says the asset stays retired 404ms
+     ✓ TS-04R-20 (r2): keeps the loan when the custodian backs out of the confirmation 584ms
+     ✓ TS-04R-20 (review F-4): focus moves to Confirm return, Escape cancels, and focus returns to Return 459ms
+     ✓ TS-04R-12: disables the return control while the request is in flight (no duplicate returns) 435ms
+ ✓ tests/asset-create.test.tsx (5 tests) 4413ms
+   ✓ FEAT-07 add equipment (mocked HTTP) (5)
+     ✓ TS-14-11: posts exactly the four trimmed fields with CSRF, then notifies, clears the form and refreshes the catalog 2388ms
+     ✓ TS-14-11: disables the form controls while the create is in flight 1279ms
+     ✓ TS-14-12: a 400 shows each field message under its input and keeps the typed values 365ms
+     ✓ TS-14-12: a 409 shows the duplicate message under Asset ID and keeps the values 356ms
+ ✓ tests/requests.test.tsx (5 tests) 424ms
+   ✓ Borrow Request UI (5)
+     ✓ offers only available equipment without an existing pending request 306ms
+ ✓ tests/landing-animation.test.tsx (3 tests) 186ms
+ ✓ tests/loans-workflow.test.tsx (4 tests) 618ms
+ ✓ tests/navigation.test.tsx (5 tests) 552ms
+   ✓ Signed-out navigation (5)
+     ✓ renders a not-found view at /unknown 390ms
+ ✓ tests/borrowing-quota.test.tsx (25 tests) 5496ms
+   ✓ CR-01 pending-request quota UI (AC11 / TC11) (17)
+     ✓ Q01 AC11-S1: shows available pending capacity (active loans not counted) and allows submission 1747ms
+     ✓ Q03 AC11-S3: historical over-limit usage is shown unclamped and blocks submission 415ms
+     ✓ Q09 AC11-S9: a late quota response from a previous session is ignored after another borrower signs in 424ms
+
+ Test Files  15 passed (15)
+      Tests  127 passed (127)
+   Start at  12:49:38
+   Duration  8.94s (tests 49%, environment 40%, transform 6%, setup 3%, import 2%)
+
+Environment  jsdom was created 15 times · 31.63s total, 40% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+exit 0

@@ -62,7 +62,9 @@ async function startReturn() {
 describe('FEAT-04 custodian return (mocked HTTP)', () => {
   it('TS-04R-12: asks for confirmation, posts with CSRF, reports the return time, and refreshes loans and catalog', async () => {
     render(<App />)
-    const button = await screen.findByRole('button', { name: 'Return Camera, CAM-01' })
+    // First test in the file: allow for the cold first render of the whole dashboard (it failed once at the 1 s default in a
+    // full-suite run on 95efa1e and passed on every rerun; see feat07-asset-create-green-client*.log).
+    const button = await screen.findByRole('button', { name: 'Return Camera, CAM-01' }, { timeout: 5000 })
     await userEvent.click(button)
     expect(posts).toBe(0)
     const loansBefore = loanReads, catalogBefore = catalogReads
