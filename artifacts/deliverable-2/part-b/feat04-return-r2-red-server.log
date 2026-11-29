@@ -1,0 +1,176 @@
+# FEAT-04 return r2-red — commit 708dc2b (test(return): r2 RED tests for FEAT-04 contract r2 and review on #108 (#84))
+# Run at: 2026-11-29T11:18:21Z
+$ docker compose --profile test run --rm test sh -c 'npm run db:deploy && npx vitest run tests/loan-return.test.ts tests/loan-return-clock.test.ts tests/loan-return-unit.test.ts'
+ Network kitloop-101a_default Creating 
+ Network kitloop-101a_default Creating 
+ Network kitloop-101a_default Created 
+ Network kitloop-101a_default Created 
+ Container kitloop-101a-db-test-1 Creating 
+ Container kitloop-101a-db-test-1 Created 
+ Container kitloop-101a-db-test-1 Starting 
+ Container kitloop-101a-db-test-1 Started 
+ Image kitloop-101a-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 526B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.34kB 0.0s done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.6s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 1.4s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 288B done
+#6 DONE 0.0s
+
+#7 [server-deps 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#7 resolve docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 414.79kB 0.6s done
+#8 DONE 0.6s
+
+#9 [server-deps 2/7] WORKDIR /app/server
+#9 CACHED
+
+#10 [server-deps 3/7] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [server-deps 4/7] COPY server/package*.json ./
+#11 CACHED
+
+#12 [server-deps 5/7] RUN npm ci
+#12 CACHED
+
+#13 [server-deps 6/7] COPY server/prisma ./prisma
+#13 CACHED
+
+#14 [server-deps 7/7] RUN npx prisma generate
+#14 CACHED
+
+#15 [server-test 1/2] COPY server/ ./
+#15 DONE 0.1s
+
+#16 [server-test 2/2] RUN npm run build
+#16 0.518 
+#16 0.518 > server@1.0.0 build
+#16 0.518 > npm run typecheck && tsc -p tsconfig.build.json
+#16 0.518 
+#16 0.602 
+#16 0.602 > server@1.0.0 typecheck
+#16 0.602 > tsc --noEmit
+#16 0.602 
+#16 DONE 3.8s
+
+#17 exporting to image
+#17 exporting layers 0.1s done
+#17 exporting manifest sha256:7e92477cfbb58d514b2484d0587fadbea7dc19b8e31acd6ccf513aeabd187ab3 0.0s done
+#17 exporting config sha256:e8bcda4ac16957df3851ecca86aed313589155002bbdd7742de281a09957de94 0.0s done
+#17 exporting attestation manifest sha256:85fa325fa5c57450d5341c676b854cac99c69c22cc20994dcc0b7557aad5cbf2 0.0s done
+#17 exporting manifest list sha256:45a535825197c2283ea85c7d44032f7218c405a3b79f2e4150ab7eb7afb093d6 0.0s done
+#17 naming to docker.io/library/kitloop-101a-test:latest done
+#17 unpacking to docker.io/library/kitloop-101a-test:latest 0.1s done
+#17 DONE 0.3s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image kitloop-101a-test Built 
+ Container kitloop-101a-db-test-1 Waiting 
+ Container kitloop-101a-db-test-1 Healthy 
+ Container kitloop-101a-test-run-657e27afb021 Creating 
+ Container kitloop-101a-test-run-657e27afb021 Created 
+◇ injected env (0) from .env.test
+
+ RUN  v5.0.5 /app/server
+
+ ❯ tests/loan-return.test.ts (14 tests | 3 failed) 4184ms
+   ❯ FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) (14)
+     × TS-04R-01 AC-04R-1: the assigned custodian returns an active loan; one server return time and the actor persist 65ms
+     ✓ TS-04R-01 AC-04R-1: another custodian assigned to the asset may return a loan checked out by a colleague 46ms
+     ✓ TS-04R-02 AC-04R-2: the returned asset is available again and a new request for it is accepted 62ms
+     × TS-04R-03 AC-04R-2: returning a loan on a retired asset closes the loan but the asset stays unavailable 42ms
+     ✓ TS-04R-04 AC-04R-3: a repeated return is 409 LOAN_ALREADY_RETURNED and keeps the first return time and actor 54ms
+     ✓ TS-04R-05 AC-04R-4: two different assigned custodians return at once: one success, one 409, the winner's values persist 60ms
+     ✓ TS-04R-06 AC-04R-5: a borrower gets 403 and an anonymous caller 401; the loan stays active 54ms
+     ✓ TS-04R-07 AC-04R-6: an unassigned custodian, an unknown ID and a malformed ID all get 404 without disclosure 52ms
+     ✓ TS-04R-08 AC-04R-7: Origin, CSRF, JSON, body-key and size rejections use their codes and change nothing 52ms
+     ✓ TS-04R-09 AC-04R-8: a database failure during return rolls back, keeps the loan active, and a retry succeeds 59ms
+     ✓ TS-04R-10 AC-04R-9: after return the loan leaves the active list, the borrower reads it RETURNED, the request stays CHECKED_OUT 55ms
+     ✓ TS-04R-16 AC-04R-11: custodian views carry returnCustodian: null while active and the actor once returned 36ms
+     ✓ TS-04R-17 AC-04R-12: after a return the borrower DTO keeps exactly the FEAT-05 section 4 key set 37ms
+     × TS-04R-19 AC-04R-6: the return waits on the asset lock and re-checks authority under it (assignment removed: 404) 3024ms
+ ✓ tests/loan-return-clock.test.ts (4 tests) 88ms
+ ✓ tests/loan-return-unit.test.ts (5 tests) 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-01 AC-04R-1: the assigned custodian returns an active loan; one server return time and the actor persist
+AssertionError: expected undefined to be 'AVAILABLE' // Object.is equality
+
+- Expected:
+"AVAILABLE"
+
++ Received:
+undefined
+
+ ❯ tests/loan-return.test.ts:90:38
+     88|       returnCustodian: { id: custodian.id, username: custodian.usernam…
+     89|     // r2 (SDS 5.5, L97): the response carries the asset state recompu…
+     90|     expect(response.body.assetState).toBe("AVAILABLE");
+       |                                      ^
+     91|     const row = await loanRow(loanId);
+     92|     expect(row.returnedAt).not.toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-03 AC-04R-2: returning a loan on a retired asset closes the loan but the asset stays unavailable
+AssertionError: expected undefined to be 'RETIRED' // Object.is equality
+
+- Expected:
+"RETIRED"
+
++ Received:
+undefined
+
+ ❯ tests/loan-return.test.ts:122:38
+    120|     const response = await returnLoan(custodian, loanId);
+    121|     expect(response.status).toBe(200);
+    122|     expect(response.body.assetState).toBe("RETIRED");
+       |                                      ^
+    123|     expect((await loanRow(loanId)).returnedAt).not.toBeNull();
+    124|     const asset = await prisma.asset.findUniqueOrThrow({ where: { asse…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-19 AC-04R-6: the return waits on the asset lock and re-checks authority under it (assignment removed: 404)
+Error: the return never waited on the asset row lock
+ ❯ prisma.$transaction.timeout tests/loan-return.test.ts:286:42
+    284|           WHERE datname = current_database() AND wait_event_type = 'Lo…
+    285|         if (waiting > 0) break;
+    286|         if (Date.now() > deadline) throw new Error("the return never w…
+       |                                          ^
+    287|         await new Promise(resolve => setTimeout(resolve, 50));
+    288|       }
+ ❯ Proxy._transactionWithCallback node_modules/@prisma/client/src/runtime/getPrismaClient.ts:722:18
+ ❯ tests/loan-return.test.ts:276:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 20 passed (23)
+   Start at  11:18:42
+   Duration  5.19s (tests 88%, import 7%, transform 5%)
+
+
+exit 1

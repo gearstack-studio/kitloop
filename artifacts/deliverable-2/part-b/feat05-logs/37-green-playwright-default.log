@@ -1,0 +1,12 @@
+# commit=ab021e448c001380e2907c6f07e9a01525f28307 start=2026-11-29T18:34:30+07:00 ICT
+# cmd: npm run test:e2e:guarded
+
+> kitloop-e2e@0.0.0 test:e2e:guarded
+> node scripts/check-evidence-integrity.mjs
+
+evidence guard: 84 files under artifacts/sprint-1/uat hashed before the run
+Error: read ECONNRESET
+
+evidence guard: 84 files after the run; added 0, modified 0, removed 0
+evidence guard: PASS, UAT evidence unchanged (hashes and git status identical)
+# exit=1

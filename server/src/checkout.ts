@@ -56,6 +56,24 @@ export function loanDto<T extends Loan>(loan: T) {
   return { ...loan, status: loan.returnedAt === null ? "ACTIVE" as const : "RETURNED" as const };
 }
 
+type BorrowerLoanRow = Pick<Loan, "id" | "requestId" | "assetId" | "borrowerId" | "checkoutCustodianId" | "checkedOutAt"
+  | "dueAt" | "returnedAt" | "returnCustodianId"> & { asset: { assetId: string; name: string } };
+
+/**
+ * FEAT-05 (FR-11, BR-04, contract §4): the borrower loan DTO, built from an explicit allowlist instead of the column
+ * spread, so a future Loan column or a joined person relation can never reach borrowers unnoticed. Custodian identity is
+ * only the opaque checkoutCustodianId / returnCustodianId (accepted UAT-E03 field list); never a name or username.
+ */
+export function borrowerLoanDto(loan: BorrowerLoanRow) {
+  return {
+    id: loan.id, requestId: loan.requestId, assetId: loan.assetId, borrowerId: loan.borrowerId,
+    checkoutCustodianId: loan.checkoutCustodianId, checkedOutAt: loan.checkedOutAt, dueAt: loan.dueAt,
+    returnedAt: loan.returnedAt, returnCustodianId: loan.returnCustodianId,
+    status: loan.returnedAt === null ? "ACTIVE" as const : "RETURNED" as const,
+    asset: { assetId: loan.asset.assetId, name: loan.asset.name },
+  };
+}
+
 /**
  * UAT-E03 (#63): readable names for loan views, explicit allowlists per role (least privilege). Every existing FEAT-04
  * ID field stays; Prisma loads each relation with one batched query per list, so there is no per-loan query.
@@ -70,6 +88,8 @@ export const custodianLoanDetails = {
   ...loanAssetName,
   borrower: { select: { id: true, username: true } },
   checkoutCustodian: { select: { id: true, username: true } },
+  // FEAT-04 return (FR-12): who closed the loan; null while the loan is active. Custodian-only, like the names above.
+  returnCustodian: { select: { id: true, username: true } },
 } satisfies Prisma.LoanInclude;
 
 export async function checkoutRequest(custodianId: string, requestId: string, input: { assetId: string; dueAt: Date }, now = () => new Date()) {

@@ -1,0 +1,671 @@
+# merge-in-progress of origin/sprint-2-staging 552e0c6 into 72ade40 start=2026-11-29T19:01:00+07:00 ICT
+# cwd=client cmd: npm test
+
+> client@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-feat05/client
+
+Not implemented: Window's scrollTo() method
+ ❯ tests/loan-return.test.tsx (10 tests | 1 failed) 4627ms
+   ❯ FEAT-04 custodian return (mocked HTTP) (10)
+     × TS-04R-14: a borrower sees their loan but no return control 1026ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/loan-return.test.tsx > FEAT-04 custodian return (mocked HTTP) > TS-04R-14: a borrower sees their loan but no return control
+TestingLibraryElementError: Unable to find an element with the text: Camera · ACTIVE. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell shell--authenticated"
+    >
+      <header
+        class="topbar"
+      >
+        <a
+          aria-label="KitLoop home"
+          class="brand"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="kitloop-logo"
+            fill="none"
+            focusable="false"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-opacity="0.65"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="27.02"
+              cy="9.11"
+              fill="#38BDF8"
+              r="2.15"
+            >
+              <animatemotion
+                calcMode="paced"
+                dur="14s"
+                path="M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span
+            class="brand-name"
+          >
+            KitLoop
+          </span>
+        </a>
+        <div
+          class="topbar-controls"
+        >
+          <span
+            class="identity-tag"
+          >
+            <span
+              class="visually-hidden"
+            >
+              Signed in as 
+            </span>
+            Borrower account
+          </span>
+          <button
+            class="btn btn--secondary"
+          >
+            <span
+              class="btn-label"
+            >
+              Sign out
+            </span>
+          </button>
+        </div>
+      </header>
+      <main
+        class="dashboard"
+      >
+        <div
+          class="page-heading"
+        >
+          <div>
+            <span
+              class="eyebrow"
+            >
+              BORROWER
+               WORKSPACE
+            </span>
+            <h1>
+              Find your next tool.
+            </h1>
+            <p>
+              Browse equipment and follow your requests and loans.
+            </p>
+          </div>
+        </div>
+        <nav
+          aria-label="Borrower pages"
+          class="borrower-nav"
+        >
+          <ul>
+            <li>
+              <a
+                aria-current="page"
+                class="btn btn--primary"
+                href="/dashboard"
+              >
+                <span
+                  class="btn-label"
+                >
+                  Equipment dashboard
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="btn btn--secondary"
+                href="/requests"
+              >
+                <span
+                  class="btn-label"
+                >
+                  My requests
+                </span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <section
+          aria-busy="false"
+          aria-labelledby="catalog-heading"
+          class="panel catalog"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="catalog-heading"
+            >
+              Equipment catalog
+            </h2>
+            <span
+              class="catalog-count"
+            >
+              1
+               
+              asset
+            </span>
+          </div>
+          <ul
+            class="asset-grid"
+          >
+            <li>
+              <article
+                class="asset-card asset-card--unavailable"
+              >
+                <div
+                  class="asset-meta"
+                >
+                  <span>
+                    Camera
+                  </span>
+                  <span
+                    class="unavailable"
+                  >
+                    Checked out
+                  </span>
+                </div>
+                <h3>
+                  Camera
+                </h3>
+                <p>
+                  Synthetic
+                </p>
+                <div
+                  class="asset-footer"
+                >
+                  <code>
+                    CAM-01
+                  </code>
+                  <button
+                    aria-label="Camera, CAM-01 is checked out and cannot be requested"
+                    disabled=""
+                    type="button"
+                  >
+                    Request to borrow
+                  </button>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="requests-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="requests-heading"
+            >
+              My requests
+            </h2>
+            <span>
+              0
+               records
+            </span>
+          </div>
+          <p
+            class="empty"
+          >
+            No requests to show yet.
+          </p>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="loans-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="loans-heading"
+            >
+              My loans
+            </h2>
+            <span>
+              1
+               records
+            </span>
+          </div>
+          <div
+            aria-labelledby="active-loans-heading"
+            class="loan-group"
+            role="group"
+          >
+            <h3
+              id="active-loans-heading"
+            >
+              Active loans
+               (
+              1
+              )
+            </h3>
+            <div
+              class="record-list"
+            >
+              <article
+                class="record"
+              >
+                <div>
+                  <strong>
+                    Camera
+                     · 
+                    Active
+                  </strong>
+                  <small>
+                    CAM-01
+                  </small>
+                  <small>
+                    Checked out 
+                    28/11/2569 17 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+                  </small>
+                  <small>
+                    Due 
+                    1/12/2569 17 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+                  </small>
+                  <details
+                    class="record-ids"
+                  >
+                    <summary>
+                      Record IDs
+                    </summary>
+                    <small>
+                      Loan 
+                      L1
+                    </small>
+                    <small>
+                      Request 
+                      R1
+                    </small>
+                  </details>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div
+            aria-labelledby="returned-loans-heading"
+            class="loan-group"
+            role="group"
+          >
+            <h3
+              id="returned-loans-heading"
+            >
+              Returned loans
+               (
+              0
+              )
+            </h3>
+            <p
+              class="empty"
+            >
+              No returned loans yet.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="shell shell--authenticated"
+    >
+      <header
+        class="topbar"
+      >
+        <a
+          aria-label="KitLoop home"
+          class="brand"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            class="kitloop-logo"
+            fill="none"
+            focusable="false"
+            viewBox="0 0 32 32"
+          >
+            <path
+              d="M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.7"
+            />
+            <path
+              d="M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-opacity="0.65"
+              stroke-width="1.4"
+            />
+            <circle
+              cx="27.02"
+              cy="9.11"
+              fill="#38BDF8"
+              r="2.15"
+            >
+              <animatemotion
+                calcMode="paced"
+                dur="14s"
+                path="M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+          <span
+            class="brand-name"
+          >
+            KitLoop
+          </span>
+        </a>
+        <div
+          class="topbar-controls"
+        >
+          <span
+            class="identity-tag"
+          >
+            <span
+              class="visually-hidden"
+            >
+              Signed in as 
+            </span>
+            Borrower account
+          </span>
+          <button
+            class="btn btn--secondary"
+          >
+            <span
+              class="btn-label"
+            >
+              Sign out
+            </span>
+          </button>
+        </div>
+      </header>
+      <main
+        class="dashboard"
+      >
+        <div
+          class="page-heading"
+        >
+          <div>
+            <span
+              class="eyebrow"
+            >
+              BORROWER
+               WORKSPACE
+            </span>
+            <h1>
+              Find your next tool.
+            </h1>
+            <p>
+              Browse equipment and follow your requests and loans.
+            </p>
+          </div>
+        </div>
+        <nav
+          aria-label="Borrower pages"
+          class="borrower-nav"
+        >
+          <ul>
+            <li>
+              <a
+                aria-current="page"
+                class="btn btn--primary"
+                href="/dashboard"
+              >
+                <span
+                  class="btn-label"
+                >
+                  Equipment dashboard
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="btn btn--secondary"
+                href="/requests"
+              >
+                <span
+                  class="btn-label"
+                >
+                  My requests
+                </span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <section
+          aria-busy="false"
+          aria-labelledby="catalog-heading"
+          class="panel catalog"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="catalog-heading"
+            >
+              Equipment catalog
+            </h2>
+            <span
+              class="catalog-count"
+            >
+              1
+               
+              asset
+            </span>
+          </div>
+          <ul
+            class="asset-grid"
+          >
+            <li>
+              <article
+                class="asset-card asset-card--unavailable"
+              >
+                <div
+                  class="asset-meta"
+                >
+                  <span>
+                    Camera
+                  </span>
+                  <span
+                    class="unavailable"
+                  >
+                    Checked out
+                  </span>
+                </div>
+                <h3>
+                  Camera
+                </h3>
+                <p>
+                  Synthetic
+                </p>
+                <div
+                  class="asset-footer"
+                >
+                  <code>
+                    CAM-01
+                  </code>
+                  <button
+                    aria-label="Camera, CAM-01 is checked out and cannot be requested"
+                    disabled=""
+                    type="button"
+                  >
+                    Request to borrow
+                  </button>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="requests-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="requests-heading"
+            >
+              My requests
+            </h2>
+            <span>
+              0
+               records
+            </span>
+          </div>
+          <p
+            class="empty"
+          >
+            No requests to show yet.
+          </p>
+        </section>
+        <section
+          aria-busy="false"
+          aria-labelledby="loans-heading"
+          class="panel"
+        >
+          <div
+            class="section-heading"
+          >
+            <h2
+              id="loans-heading"
+            >
+              My loans
+            </h2>
+            <span>
+              1
+               records
+            </span>
+          </div>
+          <div
+            aria-labelledby="active-loans-heading"
+            class="loan-group"
+            role="group"
+          >
+            <h3
+              id="active-loans-heading"
+            >
+              Active loans
+               (
+              1
+              )
+            </h3>
+            <div
+              class="record-list"
+            >
+              <article
+                class="record"
+              >
+                <div>
+                  <strong>
+                    Camera
+                     · 
+                    Active
+                  </strong>
+                  <small>
+                    CAM-01
+                  </small>
+                  <small>
+                    Checked out 
+                    28/11/2569 17 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+                  </small>
+                  <small>
+                    Due 
+                    1/12/2569 17 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)
+                  </small>
+                  <details
+                    class="record-ids"
+                  >
+                    <summary>
+                      Record IDs
+                    </summary>
+                    <small>
+                      Loan 
+                      L1
+                    </small>
+                    <small>
+                      Request 
+                      R1
+                    </small>
+                  </details>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div
+            aria-labelledby="returned-loans-heading"
+            class="loan-group"
+            role="group"
+          >
+            <h3
+              id="returned-loans-heading"
+            >
+              Returned loans
+               (
+              0
+              )
+            </h3>
+            <p
+              class="empty"
+            >
+              No returned loans yet.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/loan-return.test.tsx:161:18
+    159|   it('TS-04R-14: a borrower sees their loan but no return control', as…
+    160|     role = 'BORROWER'; render(<App />)
+    161|     await screen.findByText('Camera · ACTIVE')
+       |                  ^
+    162|     expect(screen.queryByRole('button', { name: /^Return/ })).toBeNull…
+    163|     expect(screen.queryByRole('button', { name: /Confirm return/ })).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 120 passed (121)
+   Start at  19:01:01
+   Duration  15.91s (environment 57%, tests 24%, setup 10%, import 5%, transform 4%)
+
+# exit=1

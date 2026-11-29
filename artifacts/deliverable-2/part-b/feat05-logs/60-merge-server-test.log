@@ -1,0 +1,20 @@
+# merge-in-progress of origin/sprint-2-staging 552e0c6 into 72ade40 start=2026-11-29T19:01:00+07:00 ICT
+# cwd=server cmd: npm test
+
+> server@1.0.0 test
+> vitest run
+
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 D:/SWE_Project/kitloop-feat05/server
+
+
+ Test Files  23 passed (23)
+      Tests  189 passed (189)
+   Start at  19:01:01
+   Duration  63.20s (tests 92%, import 7%, transform 1%)
+
+    Isolate  23 workers spawned · ~160ms startup each (spawn + environment, per file)
+             at least ~3.52s faster with isolate: false — reuses workers across files instead of one per file
+
+# exit=0

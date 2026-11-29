@@ -5,9 +5,10 @@ import { activeLoanWhere, assetState } from "./availability.js";
 import { requireAuth, requireCsrf, requireRole } from "./auth.js";
 import { prisma } from "./db.js";
 import { createBorrowRequest, readBorrowingQuota, requestAssetId, requestDetails } from "./borrow-requests.js";
-import { borrowerLoanDetails, checkoutInput, checkoutRequest, custodianLoanDetails, loanDto } from "./checkout.js";
+import { borrowerLoanDetails, borrowerLoanDto, checkoutInput, checkoutRequest, custodianLoanDetails, loanDto } from "./checkout.js";
 import { borrowingQuota, requestLifecycleWrites } from "./config.js";
 import { cancelInput, cancelRequest, declineInput, declineRequest } from "./request-lifecycle.js";
+import { returnInput, returnLoan } from "./loan-return.js";
 
 export const domainRouter = Router();
 domainRouter.use(requireAuth);
@@ -185,7 +186,7 @@ domainRouter.get("/loans/mine", requireRole(Role.BORROWER), async (request, resp
     where: { borrowerId: request.principal!.id },
     include: borrowerLoanDetails,
     orderBy: { checkedOutAt: "desc" },
-  })).map(loanDto));
+  })).map(borrowerLoanDto));
 });
 
 domainRouter.get("/loans/active", requireRole(Role.CUSTODIAN), async (request, response) => {
@@ -199,14 +200,26 @@ domainRouter.get("/loans/active", requireRole(Role.CUSTODIAN), async (request, r
   })).map(loanDto));
 });
 
+// FEAT-04 return (FR-12, BR-05, BR-07): custodian-only, CSRF-protected, scoped to the custodian's assets; no body fields.
+domainRouter.post("/loans/:id/return", requireRole(Role.CUSTODIAN), requireCsrf, async (request, response) => {
+  const id = recordId(request.params.id);
+  returnInput(request.body);
+  response.json(await returnLoan(request.principal!.id, id));
+});
+
 domainRouter.get("/loans/:id", async (request, response) => {
   const principal = request.principal!;
   const id = recordId(request.params.id);
   // Each role reads its own allowlist (UAT-E03 final privacy audit): borrowers never receive person names.
-  const record = principal.role === Role.BORROWER
-    ? await prisma.loan.findFirst({ include: borrowerLoanDetails, where: { id, borrowerId: principal.id } })
-    : await prisma.loan.findFirst({ include: custodianLoanDetails,
-      where: { id, asset: { custodianAssets: { some: { custodianId: principal.id } } } } });
+  // FEAT-05 (contract §4): the borrower response is the explicit borrowerLoanDto allowlist.
+  if (principal.role === Role.BORROWER) {
+    const own = await prisma.loan.findFirst({ include: borrowerLoanDetails, where: { id, borrowerId: principal.id } });
+    if (!own) throw notFound();
+    response.json(borrowerLoanDto(own));
+    return;
+  }
+  const record = await prisma.loan.findFirst({ include: custodianLoanDetails,
+    where: { id, asset: { custodianAssets: { some: { custodianId: principal.id } } } } });
   if (!record) throw notFound();
   response.json(loanDto(record));
 });

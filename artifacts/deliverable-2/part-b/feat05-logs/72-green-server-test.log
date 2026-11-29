@@ -1,0 +1,38 @@
+# commit=0eab3790f7a14b79f5b90b9cb80404da1d9b8775 start=2026-11-29T19:09:43+07:00 ICT
+# cwd=server cmd: npm test
+
+> server@1.0.0 test
+> vitest run
+
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 D:/SWE_Project/kitloop-feat05/server
+
+ ❯ tests/borrowing-quota.test.ts (23 tests | 1 failed) 24255ms
+   × TC01–TC03: accepts the first two requests and rejects repeated attempts at capacity without writes 5042ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/borrowing-quota.test.ts > TC01–TC03: accepts the first two requests and rejects repeated attempts at capacity without writes
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/borrowing-quota.test.ts:91:1
+     89| });
+     90|
+     91| it("TC01–TC03: accepts the first two requests and rejects repeated att…
+       | ^
+     92|   const borrower = await session();
+     93|   const a1 = await asset(), a2 = await asset(), a3 = await asset();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 22 passed (23)
+      Tests  1 failed | 188 passed (189)
+   Start at  19:09:44
+   Duration  61.99s (tests 93%, import 7%, transform 1%)
+
+    Isolate  23 workers spawned · ~168ms startup each (spawn + environment, per file)
+             at least ~3.69s faster with isolate: false — reuses workers across files instead of one per file
+
+# exit=1

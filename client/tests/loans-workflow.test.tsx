@@ -13,9 +13,10 @@ function json(body: unknown, status = 200) {
 }
 
 describe.each([
-  { role: 'BORROWER', heading: 'My loans', endpoint: 'mine' },
-  { role: 'CUSTODIAN', heading: 'Active loans', endpoint: 'active' },
-])('$heading panel', ({ role, heading, endpoint }) => {
+  // FEAT-05 (AC-05R-8): the borrower panel shows one empty message per group; the custodian panel is unchanged.
+  { role: 'BORROWER', heading: 'My loans', endpoint: 'mine', empty: ['No active loans.', 'No returned loans yet.'] },
+  { role: 'CUSTODIAN', heading: 'Active loans', endpoint: 'active', empty: ['No loans to show yet.'] },
+])('$heading panel', ({ role, heading, endpoint, empty }) => {
   function mockDashboard(readLoans: () => Promise<Response>) {
     vi.stubGlobal('fetch', vi.fn(async (input: string) => {
       const path = new URL(input).pathname
@@ -35,11 +36,11 @@ describe.each([
 
     const panel = within(await screen.findByRole('region', { name: heading }))
     expect(panel.getByRole('status').textContent).toBe('Loading loans…')
-    expect(panel.queryByText('No loans to show yet.')).toBeNull()
+    for (const message of empty) expect(panel.queryByText(message)).toBeNull()
     expect(panel.queryByText('0 records')).toBeNull()
 
     resolve(json([]))
-    await panel.findByText('No loans to show yet.')
+    for (const message of empty) await panel.findByText(message)
     expect(panel.getByText('0 records')).toBeTruthy()
   })
 
@@ -53,7 +54,7 @@ describe.each([
 
     const panel = within(await screen.findByRole('region', { name: heading }))
     expect((await panel.findByRole('alert')).textContent).toContain('Loans could not be loaded.')
-    expect(panel.queryByText('No loans to show yet.')).toBeNull()
+    for (const message of empty) expect(panel.queryByText(message)).toBeNull()
     expect(panel.queryByText('0 records')).toBeNull()
 
     await userEvent.click(panel.getByRole('button', { name: 'Retry loans' }))
