@@ -341,3 +341,17 @@ In particular, test simultaneous checkout of different pending requests for one 
 | CR-01 r4 design review (§3, §4, §5.3.1, §5.4, §6, §8) | **Done.** DEV4952 approved PR #79 (2026-11-26 21:22 ICT; merge `7519274`); remaining decisions confirmed at 21:48 ICT (impact analysis §16). | PR #79 review; Issue #78 comment 7195363924 |
 
 Both team members should review component boundaries, SRS/feature coverage, scope/ownership enforcement, transaction failure and concurrency behavior, proposed HTTP/session contracts, and provisional policy decisions. Record actual reviews in the PR before marking these gates complete. This draft does not substitute an automated check for teammate review. If a decision changes, update this SDS and the affected SRS, feature inventory, RTM, and implementation plan together.
+
+## Deployed architecture (as built, recorded 2026-11-29 for Deliverable 2)
+
+This section records what Lab 5 built and Lab 7 used. It doesn't change the design sections above.
+
+| Element | As built |
+| --- | --- |
+| Runtime | One Cloud Run service `kitloop` (project `lab-5-cloud-deployment-514310`, region `asia-southeast1`) serving the API and the built client. Each release is an immutable revision named `kitloop-<sha12>-<timestamp>`. `/api/version` reports the release commit. |
+| Database | Cloud SQL PostgreSQL 17, private IP only, reached through the same VPC attachment by the service and by the migration and bootstrap jobs. Credentials are in Secret Manager. Migrations are only the checked-in Prisma migrations (`release.sh migrate`). |
+| Images | Built by Cloud Build from the tested source and pushed to Artifact Registry. The service runs an image pinned by digest. |
+| CI | `pull-request-ci.yml` ("Build, test and Docker smoke") and `e2e-quota.yml` (spec 09) on PRs into `sprint-1/2/3-staging` and `main` (#110). |
+| CD | `deploy.yml` on push to `main`: it re-runs the required build and test, then deploys only when `LAB5_DEPLOY_ENABLED == 'true'` in the `lab5-production` environment. It authenticates by GitHub OIDC Workload Identity Federation to `kitloop-wif-deploy`, with no stored key. It records the serving revision, migrates, deploys the candidate without traffic, checks readiness, routes traffic, verifies health, and rolls traffic back on failure. |
+| Feature flags | `lab5-production` variables `KITLOOP_REQUEST_LIFECYCLE_WRITES=enabled` (RG-01) and `KITLOOP_BORROWING_QUOTA=enabled` (CR-01, RG-05). As of 2026-11-29, `LAB5_DEPLOY_ENABLED=false`, so a merge to `main` doesn't deploy until the team enables it for the D2 release (#105). |
+| Serving now | `69d4963` (Sprint 1 + CR-01), revision `kitloop-69d4963d21a6-20261128171609` (Part A §3, #85). |

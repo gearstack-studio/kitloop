@@ -360,3 +360,12 @@ Every case: **Actual result: NOT EXECUTED. Verdict: NOT RUN.** The "Predicted RE
 | RG-05.E1–E11 | DEV4952 deploys; yiiipunn verifies | Production activation and behavior ([impact analysis §20.4](CR-01-impact-analysis.md#204-rg-05-evidence-specification)) | PENDING |
 
 Release evidence is recorded in dated records and never counted in CR01 pass, fail or skip totals. A deployment with the quota disabled is **not** verification of the changed behavior.
+
+## Execution status addendum (2026-11-29, Deliverable 2 Part D)
+
+The "NOT EXECUTED / NOT RUN" records above are the **historical** pre-implementation specification, and are kept unchanged. They have since been executed:
+- server `borrowing-quota.test.ts` and `borrowing-quota-unit.test.ts` (TC01–TC03 and the TC01 capacity grid, #95);
+- client `borrowing-quota.test.tsx`;
+- Playwright spec 09 (TC10–TC12, TC18; 7/7, #96).
+
+They pass in CI on the release PR #97 (`69d4963`), and again on `sprint-2-staging` `25565f5` (CI run 46261644394 spec 09 success, run 46261644406 suites success). Production verification is RG-05 E1–E11: PASS, 149 assertions (#85, DEV4952, 2026-11-29 00:32–00:47 ICT).
