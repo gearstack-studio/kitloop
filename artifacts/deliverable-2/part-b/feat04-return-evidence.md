@@ -4,6 +4,8 @@ Contract: [`docs/sprints/sprint-2/FEAT-04-return.md`](../../../docs/sprints/spri
 
 ## History: contract, then RED, then GREEN
 
+**Sequencing deviation (review M-5 on #107):** these r1 commits came within minutes of the r1 contract, and #107 and #108 were opened together, before any review. So the r1 rule "contract reviewed before RED" was **not met**. The contract was revised to r2 (`30cc636`) after review. The r2 changes get their own test-first RED and GREEN commits on this branch after r2 is approved. The r1 commits below are kept unchanged.
+
 | Step | Commit | What | Result |
 | --- | --- | --- | --- |
 | Contract | `518fa89` | FEAT-04 return contract r1: AC-04R-1..10, STS TS-04R-01..15, DoD | Written before any test or code |
@@ -44,5 +46,6 @@ How RED was run: the server-test image typechecks while it builds, so the missin
 
 ## Not run in this change
 
-- The existing Playwright E2E specs 01–09 were not re-run locally for this change. CI "Build, test and Docker smoke" runs on the PR.
+- The existing Playwright E2E specs 01–09 were not re-run locally for this change.
+- **Correction (2026-11-29):** an earlier version of this file said CI "Build, test and Docker smoke" runs on this PR. That was wrong. `pull-request-ci.yml` and `e2e-quota.yml` trigger only for PRs into `sprint-1-staging` and `main`, so #108 has **no CI checks** (review M-4 on #107). #110 adds `sprint-2-staging` to the triggers. Until then, the evidence for this PR is the local logs listed above.
 - No production deployment. That comes with the Sprint 2 release in Part E (#105).
