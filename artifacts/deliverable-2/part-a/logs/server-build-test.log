@@ -1,0 +1,31 @@
+$ git rev-parse HEAD
+69d4963d21a613b37eacd1174049aa4995d07e1c
+$ npm run build
+
+> server@1.0.0 build
+> npm run typecheck && tsc -p tsconfig.build.json
+
+
+> server@1.0.0 typecheck
+> tsc --noEmit
+
+exit=0
+$ npm test
+
+> server@1.0.0 test
+> vitest run
+
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 C:/SE/kitloop-100/server
+
+
+ Test Files  18 passed (18)
+      Tests  158 passed (158)
+   Start at  23:15:30
+   Duration  113.57s (tests 90%, import 8%, transform 1%)
+
+    Isolate  18 workers spawned · ~751ms startup each (spawn + environment, per file)
+             at least ~12.77s faster with isolate: false — reuses workers across files instead of one per file
+
+exit=0
