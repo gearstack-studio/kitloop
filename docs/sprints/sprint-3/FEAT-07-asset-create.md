@@ -1,12 +1,13 @@
 # FEAT-07 Asset creation: Custodian adds a uniquely identified asset (FR-14)
 
-Status: **Contract r1, 2026-11-29**, proposed for review by yiiipunn. It is written before any FR-14 test or code change, and **no RED test is committed until this contract is reviewed and approved** (the lesson from review M-5 on #107). Issue: #103 (Sprint 3 early workflow for Deliverable 2 Part C). Owner: DEV4952. Reviewer: yiiipunn.
+Status: **Contract r1.1, 2026-11-29**. r1 was approved by yiiipunn (#111) with five corrections, which r1.1 applies. It is written before any FR-14 test or code change, and **no RED test is committed until this contract is reviewed and approved** (the lesson from review M-5 on #107). Issue: #103 (Sprint 3 early workflow for Deliverable 2 Part C). Owner: DEV4952. Reviewer: yiiipunn.
 
 Baseline: application code at `69d4963`; inspected there. Branch: `sprint-3-staging`, created on 2026-11-29 from `sprint-2-staging` `517cdf2` (`69d4963` plus the FEAT-05 contract, docs only), because plan.md §7 (L95) requires features to branch from, and merge into, the current sprint's staging branch. Sprint 3 reaches `main` in its own reviewed release PR after the Sprint 2 release, and that release is the D2 candidate (Part E #105). So the `sprint-2` tag contains no Sprint 3 code. Plan §4 (plan.md:67) names FEAT-07 asset creation as the proposed early Sprint 3 workflow, and this contract confirms that choice. FR-15 (edit and retire) and the rest of FEAT-07 belong to the Part C contracts (#102, yiiipunn) and are out of scope here.
 
 | Rev | Date | Change |
 | --- | --- | --- |
 | r1 | 2026-11-29 | First contract |
+| r1.1 | 2026-11-29 | Review on #111: trim-before-length is a tested behaviour change (TS-14-06, TS-14-10); the conforming-ID assumption (G2); the CI dependency on the staging sync PR; BR-13 mapped; OQ-02 recorded as an open dependency |
 
 ## 1. Scope and requirement alignment
 
@@ -15,6 +16,7 @@ Baseline: application code at `69d4963`; inspected there. Branch: `sprint-3-stag
 | FR-14 | srs.md:68. An authorized Custodian shall be able to add an asset with a unique Asset ID and required catalog details; the new asset shall appear in the catalog. | `POST /api/assets` validates and creates the asset and its creator assignment in one write. The asset appears in `GET /api/assets` as available, and the custodian dashboard gets an "Add equipment" form. |
 | BR-03 | srs.md:81. Authentication and role. | Custodian only: a borrower gets 403 and an anonymous caller 401, with no row written. |
 | BR-05 | A custodian acts only on authorized inventory. | The creator is assigned to the new asset in the same transaction (SDS §5.6, the proposed demo treatment of OQ-02). Other custodians are not assigned, so they can't check it out. |
+| BR-13 | srs.md:91. A retired asset is excluded from borrowable availability. | A new asset is created **non-retired** (`retiredAt` null, AC-14-1), and a retired asset's ID is never reused (AC-14-3). Retirement itself is FR-15 (#102). |
 | NFR-01 | srs.md:100. Unauthenticated → 401, wrong role → 403. | AC-14-5. |
 | NFR-03 | srs.md:102. Invalid input gives a client error with a usable field or rule message. | 400 `VALIDATION_ERROR` with a `fields` message for **every** invalid field, not only the first. |
 | NFR-04 | srs.md:103. Sanitized errors. | Duplicate and database errors never expose SQL or Prisma text. |
@@ -23,6 +25,8 @@ Baseline: application code at `69d4963`; inspected there. Branch: `sprint-3-stag
 RTM: **TC-14** (traceability-matrix.md:32: "Authorized create with unique Asset ID and required details appears in catalog; duplicate/missing details and unauthorized create fail without writes"), plus TC-25 (restart readback, duplicate Asset IDs) and TC-18 (unauthorized calls without mutation).
 
 Issue #103 acceptance criteria map to: AC-14.1 → AC-14-1, AC-14-2; AC-14.2 → AC-14-3, AC-14-4; AC-14.3 → AC-14-5; AC-14.4 → AC-14-7.
+
+**Open dependency: OQ-02.** The creator assignment is the SDS "proposed demo treatment of OQ-02" (SDS §5.6 and L308). OQ-02 (the custodian authority model) is still open with the department owner and project team. FR-14 implements the proposed treatment. The Part C report (#102) must present it as **proposed, pending OQ-02**, not as decided. If OQ-02 is decided differently, the assignment step in §3.1 changes, and TS-14-01 and TS-14-09 change with it.
 
 **Out of scope:**
 - FR-15 edit and retirement. `PATCH /api/assets/:assetId` exists and is not changed.
@@ -36,7 +40,7 @@ Issue #103 acceptance criteria map to: AC-14.1 → AC-14-1, AC-14-2; AC-14.2 →
 | # | Baseline | Gap and contract decision |
 | --- | --- | --- |
 | G1 | `requiredText` throws on the **first** invalid field only | NFR-03: report every invalid field in `fields` (§4) |
-| G2 | Asset ID accepts any trimmed text up to 80 characters, including spaces, lower case and symbols | Fixed format (§4). This makes case-only duplicates such as `kl-cam-001` impossible, with no migration. |
+| G2 | Asset ID accepts any trimmed text up to 80 characters, including spaces, lower case and symbols | Fixed format (§4). Two IDs that both conform can never differ only by case, so the primary key is enough and no migration is needed. **Assumption:** every existing Asset ID already conforms. The seeds `KL-CAM-001`, `KL-CAM-002` and `KL-LAP-001` and the e2e fixtures do. A legacy non-conforming ID (for example lower case) could still collide by case with a new one. Production IDs are checked against the format in the #105 production plan before release; any non-conforming ID found there is reported as a defect, not silently accepted. |
 | G3 | Unknown body keys are ignored | 400 `VALIDATION_ERROR` |
 | G4 | Duplicate gives 409 `CONFLICT` | 409 `ASSET_ID_TAKEN` with `fields.assetId`. This also covers the ID of a retired asset, because IDs are never reused. |
 | G5 | 201 returns the raw database row (includes `retiredAt`) | 201 returns the catalog DTO (§3), the same allowlist as `GET /api/assets` |
@@ -124,7 +128,7 @@ No schema change and no migration. `Asset.assetId` is the primary key and enforc
 | Two simultaneous creates with one Asset ID | one 201, one 409 | 1 + 1 (the winner's assignment only) |
 | Borrower / anonymous / bad Origin / bad CSRF | 403 / 401 / 403 / 403 | none |
 
-Boundaries: 3 and 40 characters for the Asset ID, and 200, 100 and 1000 for name, category and description, are accepted. One character more is rejected. Surrounding whitespace is trimmed before the length check.
+Boundaries: 3 and 40 characters for the Asset ID, and 200, 100 and 1000 for name, category and description, are accepted. One character more is rejected. Surrounding whitespace is trimmed before the length check. **This is a behaviour change:** the baseline checks the length *before* trimming (`domain.ts:20`), so a 200-character name with surrounding spaces is rejected today and accepted after FR-14. TS-14-06 and TS-14-10 test it, and it is RED.
 
 ## 5. Acceptance criteria
 
@@ -153,7 +157,7 @@ PRES = should already pass at `69d4963`, so it is not counted as RED. RED = expe
 | TS-14-03 | API/DB | Same Asset ID again, with different details; the ID of a retired asset | 409 `ASSET_ID_TAKEN`, `fields.assetId`; existing row and assignment count unchanged | 3 | RED (code) | same |
 | TS-14-04 | API/DB | Table of invalid bodies (§4): each missing or blank field, over-length by one, bad Asset ID formats, a number instead of a string, an unknown key, an array | 400 `VALIDATION_ERROR` with the matching `fields` key; no row for any | 4 | RED for format, unknown key and array; PRES for missing and blank | same |
 | TS-14-05 | API/DB | Body with all four fields invalid | `fields` has all four keys | 4 | RED | same |
-| TS-14-06 | API/DB | Boundary lengths: Asset ID of 3 and 40 characters; name, category and description at their maximum | 201 for each | 1, 4 | PRES (the baseline allows up to 80 characters; recorded to lock the new limits) | same |
+| TS-14-06 | API/DB | Boundary lengths: Asset ID of 3 and 40 characters; name, category and description at their maximum; and a 200-character name with surrounding spaces | 201 for each; the padded name is stored trimmed | 1, 4 | PRES for the plain boundaries (the baseline allows up to 80 characters); **RED** for the padded 200-character name (the baseline checks the length before trimming) | `server/tests/asset-create.test.ts` |
 | TS-14-07 | API/DB | Borrower; anonymous; disallowed Origin; no CSRF | 403; 401; 403 `FORBIDDEN_ORIGIN`; 403 `INVALID_CSRF`; no row | 5 | PRES | same |
 | TS-14-08 | API/DB | Two custodians create the same Asset ID concurrently (`Promise.all`) | statuses {201, 409 `ASSET_ID_TAKEN`}; one row; one assignment, to the winner | 6 | RED (code) | same |
 | TS-14-09 | API/DB | Cross-feature: create, borrower requests it, creator's pending queue, creator checks out, catalog; an unassigned custodian's queue and checkout | 201, request listed, 201, unavailable; absent, 404 | 7 | PRES (the existing create already assigns the creator) | same |
@@ -182,7 +186,7 @@ Tests run with the existing `server/vitest.config.ts` flags (lifecycle writes an
 
   TS-14-14 restart evidence is saved.
 - [ ] No schema change, migration or flag (§3.3).
-- [ ] CI: with #110 merged (it adds `sprint-2-staging` and `sprint-3-staging` to the triggers), the Pull Request CI checks run on the implementation PR and are green. Until then, the evidence is the local logs.
+- [ ] **CI:** `sprint-3-staging` was cut at `517cdf2`, before #110, so on that branch `pull-request-ci.yml` still triggers only for `sprint-1-staging` and `main`. PRs into `sprint-3-staging` get no checks until the **sync PR `sprint-2-staging` → `sprint-3-staging`** merges. That sync is a CI dependency of the implementation PR, which must show green checks after it. `sprint-3-staging` has no branch protection either; that is an admin setting, as for `sprint-2-staging`.
 - [ ] Implementation PR into `sprint-3-staging`, reviewed and approved by yiiipunn. It is released to `main` through the reviewed Sprint 3 release PR, after the Sprint 2 release, as the D2 candidate (Part E #105).
 - [ ] **Production verification** on the release revision. It needs an approved plan in #105, because a created asset can't be deleted through the product. It records:
   - one synthetic asset, `KL-TEST-<date>` or similar;
