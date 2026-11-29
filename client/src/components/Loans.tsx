@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { formatLocalTimestamp } from '../localDateTime'
 import RecordIds from './RecordIds'
 import { personName, type PersonName } from '../personName'
@@ -12,12 +13,43 @@ export type Loan = {
   asset?: { assetId: string; name: string }
   borrower?: PersonName
   checkoutCustodian?: PersonName
+  returnCustodian?: PersonName | null
 }
 
 export type LoanStatus = 'loading' | 'ready' | 'error'
 
+/**
+ * FEAT-04 return (FR-12, AC-04R-10): custodian-only, two-step so a single misclick never closes a loan.
+ * Review on #108: names carry the Asset ID so copies with the same name are distinguishable (F-7); focus moves to
+ * "Confirm return" when the step opens, and Escape or "Keep loan" cancels and returns focus to Return (F-4).
+ */
+function ReturnLoan({ loan, busy, onReturn }: { loan: Loan; busy: boolean; onReturn: (loan: Loan) => void }) {
+  const [confirming, setConfirming] = useState(false)
+  const returnButton = useRef<HTMLButtonElement>(null)
+  const confirmButton = useRef<HTMLButtonElement>(null)
+  const restoreFocus = useRef(false)
+  useEffect(() => {
+    if (confirming) confirmButton.current?.focus()
+    else if (restoreFocus.current) { restoreFocus.current = false; returnButton.current?.focus() }
+  }, [confirming])
+  if (loan.status !== 'ACTIVE') return null
+  const name = loan.asset?.name ?? loan.assetId
+  const label = loan.asset?.name ? `${name}, ${loan.assetId}` : name
+  const cancel = () => { restoreFocus.current = true; setConfirming(false) }
+  if (!confirming) {
+    return <button type="button" ref={returnButton} disabled={busy} aria-label={`Return ${label}`} onClick={() => setConfirming(true)}>Return</button>
+  }
+  return <div className="request-actions" role="group" aria-label={`Return confirmation for ${label}`}
+    onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); cancel() } }}>
+    <small>Record that {name} ({loan.assetId}) is back with you now?</small>
+    <button type="button" ref={confirmButton} disabled={busy} aria-label={`Confirm return of ${label}`}
+      onClick={() => { if (!busy) { setConfirming(false); onReturn(loan) } }}>Confirm return</button>
+    <button type="button" disabled={busy} onClick={cancel}>Keep loan</button>
+  </div>
+}
+
 /** One loan record. The custodian view keeps the enum label; the borrower view uses a readable one (FEAT-05 AC-05R-8). */
-function LoanRecord({ loan, custodian }: { loan: Loan; custodian: boolean }) {
+function LoanRecord({ loan, custodian, action }: { loan: Loan; custodian: boolean; action?: ReactNode }) {
   // FEAT-05: returnedAt is the source of truth for the borrower label (contract §5).
   const label = custodian ? loan.status : loan.returnedAt ? 'Returned' : 'Active'
   return <article className="record">
@@ -35,6 +67,7 @@ function LoanRecord({ loan, custodian }: { loan: Loan; custodian: boolean }) {
         {custodian && <small>Custodian ID {loan.checkoutCustodianId}</small>}
       </RecordIds>
     </div>
+    {action}
   </article>
 }
 
@@ -54,8 +87,9 @@ function BorrowerLoanGroups({ loans }: { loans: Loan[] }) {
   </div>)}</>
 }
 
-export default function Loans({ loans, status, onRetry, custodian }: {
+export default function Loans({ loans, status, onRetry, custodian, busy = false, onReturn }: {
   loans: Loan[]; status: LoanStatus; onRetry: () => void; custodian: boolean
+  busy?: boolean; onReturn?: (loan: Loan) => void
 }) {
   return <section className="panel" aria-labelledby="loans-heading" aria-busy={status === 'loading'}>
     <div className="section-heading"><h2 id="loans-heading">{custodian ? 'Active loans' : 'My loans'}</h2>
@@ -64,6 +98,7 @@ export default function Loans({ loans, status, onRetry, custodian }: {
     {status === 'error' && <div role="alert"><p>Loans could not be loaded.</p><button type="button" onClick={onRetry}>Retry loans</button></div>}
     {status === 'ready' && !custodian && <BorrowerLoanGroups loans={loans} />}
     {status === 'ready' && custodian && (loans.length === 0 ? <p className="empty">No loans to show yet.</p> :
-      <div className="record-list">{loans.map(loan => <LoanRecord loan={loan} custodian key={loan.id} />)}</div>)}
+      <div className="record-list">{loans.map(loan => <LoanRecord loan={loan} custodian key={loan.id}
+        action={onReturn && <ReturnLoan loan={loan} busy={busy} onReturn={onReturn} />} />)}</div>)}
   </section>
 }
