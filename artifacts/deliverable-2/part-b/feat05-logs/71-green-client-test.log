@@ -1,0 +1,17 @@
+# commit=0eab3790f7a14b79f5b90b9cb80404da1d9b8775 start=2026-11-29T19:09:42+07:00 ICT
+# cwd=client cmd: npm test
+
+> client@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-feat05/client
+
+Not implemented: Window's scrollTo() method
+
+ Test Files  14 passed (14)
+      Tests  122 passed (122)
+   Start at  19:09:43
+   Duration  13.72s (environment 46%, tests 34%, setup 11%, import 5%, transform 2%)
+
+# exit=0

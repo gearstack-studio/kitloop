@@ -1,0 +1,19 @@
+# RERUN alone (72-… timed out while running concurrently with the client suite) commit=0eab3790f7a14b79f5b90b9cb80404da1d9b8775 start=2026-11-29T19:11:09+07:00 ICT
+
+> server@1.0.0 test
+> vitest run
+
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 D:/SWE_Project/kitloop-feat05/server
+
+
+ Test Files  23 passed (23)
+      Tests  189 passed (189)
+   Start at  19:11:09
+   Duration  51.89s (tests 93%, import 7%)
+
+    Isolate  23 workers spawned · ~156ms startup each (spawn + environment, per file)
+             at least ~3.44s faster with isolate: false — reuses workers across files instead of one per file
+
+# exit=0

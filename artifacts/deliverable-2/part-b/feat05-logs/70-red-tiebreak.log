@@ -1,0 +1,45 @@
+# commit=36acdfacc2b03d950af483d7840c432bb6dfe923 start=2026-11-29T19:09:29+07:00 ICT
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-feat05/client
+
+ ✓ tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-08 AC-05R-8 [RED]: two groups with counts, readable labels, return time, newest return first 199ms
+ × tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-08 AC-05R-8 (review on #112): equal return times are ordered by loan ID, not by API order 24ms
+   → expected [ 'Light stand · Returned', …(1) ] to deeply equal [ 'Boom arm · Returned', …(1) ]
+ ✓ tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-09 AC-05R-8 [RED]: each empty group shows its own message 27ms
+ ✓ tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-10 AC-05R-9 [RED grouped view]: no person name and no custodian ID, also in Record IDs 14ms
+ ✓ tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-10 AC-05R-9 [PRES]: the custodian Active loans panel is unchanged (enum label, no groups) 8ms
+Not implemented: Window's scrollTo() method
+ ✓ tests/returned-loans.test.tsx > FEAT-05 borrower My loans states in the app (mocked HTTP) > TS-05R-11 AC-05R-10 [PRES states, RED groups]: an error, then "Retry loans" renders both groups 105ms
+ ✓ tests/returned-loans.test.tsx > FEAT-05 borrower My loans states in the app (mocked HTTP) > TS-05R-11 AC-05R-10 [PRES]: a 401 on the loans read ends the session with the existing notice 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/returned-loans.test.tsx > FEAT-05 borrower My loans: active and returned groups > TS-05R-08 AC-05R-8 (review on #112): equal return times are ordered by loan ID, not by API order
+AssertionError: expected [ 'Light stand · Returned', …(1) ] to deeply equal [ 'Boom arm · Returned', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "Boom arm · Returned",
+    "Light stand · Returned",
++   "Boom arm · Returned",
+  ]
+
+ ❯ tests/returned-loans.test.tsx:52:74
+     50|     render(<Loans loans={[later, earlier]} status="ready" onRetry={vi.…
+     51|     const items = within(screen.getByRole('group', { name: 'Returned l…
+     52|     expect(items.map(item => item.querySelector('strong')?.textContent…
+       |                                                                          ^
+     53|   })
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  19:09:31
+   Duration  2.07s (environment 55%, tests 22%, setup 10%, transform 6%, import 6%)
+
+# exit=1

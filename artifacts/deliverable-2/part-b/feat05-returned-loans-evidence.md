@@ -72,6 +72,18 @@ Counts match the base: `sprint-2-staging` has 158 server and 105 client tests. F
 | [65b](feat05-logs/65b-merge-e2e-spec08-rerun.log) | merged | spec 08 alone: 12 passed, 2 skipped |
 | [66](feat05-logs/66-merge-e2e-quota.log) | merged | spec 09 **7/7** |
 
+## Review follow-up on #112: tie-break for equal return times
+
+DEV4952's review (minor 1) asked for an explicit `id` tie-break when two loans have the same `returnedAt`.
+
+The branch also has a reconciliation merge, `45d4ec7`: DEV4952 merged `sprint-2-staging` in parallel (`56ffc96`) with the same D-6 resolution. DEV4952's version of `Loans.tsx` and `loan-return.test.tsx` was kept.
+
+| Step | Commit | Result |
+| --- | --- | --- |
+| RED | `36acdfa` | new TS-05R-08 tie-break case fails: [70](feat05-logs/70-red-tiebreak.log) (1 failed, 6 passed) |
+| GREEN | `0eab379` | client **122/122** [71](feat05-logs/71-green-client-test.log); lint/build exit 0 [73](feat05-logs/73-client-lint.log), [74](feat05-logs/74-client-build.log) |
+| Server | `0eab379` | [72](feat05-logs/72-green-server-test.log): 1 **timeout** (5 s) in `borrowing-quota` TC01–03 while running concurrently with the client suite. No server code changed. Re-run alone: **189/189** [72b](feat05-logs/72b-green-server-test-alone.log) |
+
 ## AC to executed test
 
 | AC | Test | Level | Result |
