@@ -133,7 +133,7 @@ This section was added for Deliverable 2 Part D (#104). It does **not** rewrite 
 - CI: Pull Request CI [run 46261644406](https://github.com/gearstack-studio/kitloop/actions/runs/46261644406) ("Build, test and Docker smoke") and E2E quota [run 46261644394](https://github.com/gearstack-studio/kitloop/actions/runs/46261644394), both **success**.
 - Local isolated runs on the same tree: server 189/189 and client 122/122 (`artifacts/deliverable-2/part-b/feat05-logs/71`, `72b`), spec 09 7/7, default Playwright 99 passed / 2 skipped with spec 10 (PR #114).
 
-**Production:** `69d4963` (the Sprint 1 + CR-01 release). Sprint 2 is **not yet released**; that is Part E (#105).
+**Release and production (updated 2026-11-29 21:05 ICT):** Sprint 2 is **released to `main`** as `7028470`, tagged `sprint-2` (#117, merged at the verified head `0f8f1c0` = `25565f5` + spec 10). It is **not deployed**: `LAB5_DEPLOY_ENABLED=false`, so production still serves `69d4963` (the Sprint 1 + CR-01 release). The deploy and the production verification are Part E (#105).
 
 **Result values:**
 - **PASS:** an executed test exists and passed on the version above.
@@ -150,10 +150,10 @@ This section was added for Deliverable 2 Part D (#104). It does **not** rewrite 
 | FR-08 | FEAT-03 | 1 (BC-01) | `server/tests/checkout.test.ts` (scoped queue), `request-lifecycle.test.ts`; e2e 02 | PASS | `25565f5` |
 | FR-09, FR-10 | FEAT-04 | 1 (BC-01) | `server/tests/checkout.test.ts`, `checkout-unit.test.ts`, `loan-duration.test.ts`; client `checkout*`; e2e 02, 05 | PASS | `25565f5` |
 | FR-11 (active) | FEAT-05 | 1 (BC-01) | `client/tests/loans-workflow.test.tsx`; e2e 02, 06 | PASS (pre-D2) | `25565f5` |
-| **FR-11 (returned)** | FEAT-05 | **2** | `server/tests/returned-loans.test.ts` TS-05R-01/02/04/05/06, `returned-loans-unit.test.ts` TS-05R-03; `client/tests/returned-loans.test.tsx` TS-05R-08–11; restart script TS-05R-07; e2e spec 10 TS-05R-12 (PR #114) | PASS (TS-05R-12 on PR #114, pending merge) | `25565f5` |
-| **FR-12** | FEAT-04 | **2** | `server/tests/loan-return.test.ts` TS-04R-01–10, 16, 17, 19; `loan-return-clock.test.ts` TS-04R-18; `loan-return-unit.test.ts` TS-04R-11; `client/tests/loan-return.test.tsx` TS-04R-12–14, 20, 21; e2e spec 10 TS-04R-15 (PR #114) | PASS (TS-04R-15 on PR #114, pending merge); production verification PLANNED (#105) | `25565f5` |
+| **FR-11 (returned)** | FEAT-05 | **2** | `server/tests/returned-loans.test.ts` TS-05R-01/02/04/05/06, `returned-loans-unit.test.ts` TS-05R-03; `client/tests/returned-loans.test.tsx` TS-05R-08–11; restart script TS-05R-07; e2e spec 10 TS-05R-12 (PR #114) | PASS (TS-05R-12: spec 10 merged by #114, `0f8f1c0`; 6/6 locally, run independently by DEV4952) | `25565f5`; `0f8f1c0` for spec 10 |
+| **FR-12** | FEAT-04 | **2** | `server/tests/loan-return.test.ts` TS-04R-01–10, 16, 17, 19; `loan-return-clock.test.ts` TS-04R-18; `loan-return-unit.test.ts` TS-04R-11; `client/tests/loan-return.test.tsx` TS-04R-12–14, 20, 21; e2e spec 10 TS-04R-15 (PR #114) | PASS (TS-04R-15: spec 10 merged by #114, `0f8f1c0`; 6/6 locally); released in `sprint-2` (`7028470`); production verification PLANNED (#105) | `25565f5`; `0f8f1c0` for spec 10 |
 | FR-13 | FEAT-05 overdue | 3 | — | PLANNED: contract `sprint-3-contracts.md` §1 (PR #115), TS-13-01–05 | — |
-| FR-14 | FEAT-07 create | 3 | — at `25565f5`. The existing `POST /api/assets` has only the borrower 403 in `auth.test.ts`. | PLANNED: contract FEAT-07 r1.1 (#111), TS-14-01–15; implementation in progress (#103) | — |
+| FR-14 | FEAT-07 create | 3 | `server/tests/asset-create.test.ts`, `server/tests/asset-create-unit.test.ts`, `client/tests/asset-create.test.tsx`, `e2e/tests/11-asset-create.spec.ts`; TS-14-14 restart readback `artifacts/deliverable-2/part-c/feat07-restart-readback.sh` | **PASS** on `sprint-3-staging` `00f5508` (#118): contract FEAT-07 r1.1 (#111), TS-14-01–15, evidence `artifacts/deliverable-2/part-c/feat07-asset-create-evidence.md`. Production verification: PLANNED (#105) | — |
 | FR-15 | FEAT-07 edit/retire | 3 | — (`PATCH` edit exists without UI or tests; no retire endpoint) | UNCOVERED: contract §2 (PR #115) | — |
 | FR-16 | FEAT-02 search | 3 | — | PLANNED: contract §3 (PR #115) | — |
 | FR-17 | FEAT-06 summary | 3 | — | PLANNED: contract §4 (PR #115) | — |
@@ -183,9 +183,9 @@ This section was added for Deliverable 2 Part D (#104). It does **not** rewrite 
 | --- | --- | --- |
 | NFR-01 | `auth.test.ts` and the role/anonymous cases in each feature suite; e2e 03 | PASS |
 | NFR-02 | `seed-policy.test.ts`, `bootstrap.test.ts`; hashed passwords | PASS |
-| NFR-03 | field/JSON/body cases in `loan-return.test.ts` TS-04R-08, `checkout.test.ts`, `borrow-requests.test.ts` | PASS (FR-14 all-fields: PLANNED) |
+| NFR-03 | field/JSON/body cases in `loan-return.test.ts` TS-04R-08, `checkout.test.ts`, `borrow-requests.test.ts` | PASS (FR-14 all-fields: TS-14-04/05, #118) |
 | NFR-04 | forced-failure TS-04R-09 (sanitized 500), `health.test.ts` | PASS |
-| NFR-05 | restart readback: Part A R-01–R-03, TS-05R-07; DB constraints `Loan_one_active_per_asset`, `Loan_return_*` | PASS (duplicate Asset ID API path: PLANNED with FR-14) |
+| NFR-05 | restart readback: Part A R-01–R-03, TS-05R-07; DB constraints `Loan_one_active_per_asset`, `Loan_return_*` | PASS (duplicate Asset ID API path: TS-14-03, and after restart TS-14-14, #118) |
 | NFR-06 | `checkout.test.ts` (atomic, concurrent); `loan-return.test.ts` TS-04R-05/09 | PASS |
 | NFR-07 | Part A §7 reproduction from a clean checkout | PASS (Part A, `69d4963`) |
 | NFR-08 | Lab 5 pipeline releases; production `/api/version` = `69d4963` | PASS for the Sprint 1/CR-01 release. The Sprint 2/3 release is PLANNED (#105). |
@@ -193,7 +193,7 @@ This section was added for Deliverable 2 Part D (#104). It does **not** rewrite 
 
 ### Coverage gaps and planned final verification
 
-1. FR-13 to FR-17, BR-12, and the BR-05/BR-13 edit, report and retirement paths have **no executed tests** in this version. They are contracted (#111, #115). FR-14 is targeted for 29 Nov (PR #118). FR-13 and FR-15–FR-17 are targeted for 3–9 Dec, a stated deviation from plan.md's exam-period mitigation (`sprint-3-contracts.md` r1.1 §7).
-2. Sprint 2 (FR-11 returned, FR-12) is verified on staging but **not yet released or production-verified**. #105 holds the release PR, the pipeline deploy, and synthetic production verification.
-3. Spec 10 (TS-04R-15 = TS-05R-12) passed locally (6/6) and is on PR #114, awaiting independent review.
+1. FR-13, FR-15 to FR-17, BR-12, and the BR-05/BR-13 edit, report and retirement paths have **no executed tests** in this version. They are contracted (#111, #115, r1.1 #120). FR-14 met its 29 Nov target: it is merged into `sprint-3-staging` (#118, `00f5508`) with its tests (see the FR-14 row). FR-13 and FR-15–FR-17 are targeted for 3–9 Dec, a stated deviation from plan.md's exam-period mitigation (`sprint-3-contracts.md` r1.1 §7).
+2. Sprint 2 (FR-11 returned, FR-12) is **released to `main`** (`7028470`, tag `sprint-2`, #117) but **not yet deployed or production-verified**. #105 holds the pipeline deploy and the synthetic production verification.
+3. Spec 10 (TS-04R-15 = TS-05R-12) is merged (#114, `0f8f1c0`) and is part of the `sprint-2` release. It passed 6/6 locally for its author and again in an independent run by the reviewer. CI does not run the default Playwright suite, so this evidence is local.
 4. Final verification on the Sprint 3 release candidate: the full server, client and Playwright suites (including specs 09–11), the cross-feature regression (return ↔ availability ↔ quota ↔ new assets), and the post-deploy journey and persistence checks (#105, by 12 Dec).

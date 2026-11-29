@@ -64,7 +64,7 @@ How RED was run: the server-test image typechecks while it builds, so the missin
 | AC-04R-8 DB failure rolls back; retry succeeds | TS-04R-09 (trigger on `UPDATE "Loan"`) | API/DB | PASS |
 | AC-04R-9 readback: active list, borrower RETURNED, request CHECKED_OUT | TS-04R-10 | API/DB | PASS |
 | AC-04R-10 custodian Return UI, 409 handling, no borrower control | TS-04R-12, TS-04R-13, TS-04R-14 | Client (jsdom, mocked HTTP) | PASS |
-| Browser journey | TS-04R-15 `e2e/tests/10-return-journey.spec.ts` | E2E | **Not run yet.** It belongs to FEAT-05 (yiiipunn) and runs after this PR merges. |
+| Browser journey | TS-04R-15 `e2e/tests/10-return-journey.spec.ts` (= FEAT-05 TS-05R-12) | E2E | **PASS** (added 2026-11-29): written by yiiipunn after #108 and #112 merged, merged by #114 (`0f8f1c0`). 6/6 locally, and 6/6 in DEV4952's independent run at `eec1670`. |
 
 **r2 additions (all PASS at `c00479c`):**
 
@@ -83,4 +83,4 @@ How RED was run: the server-test image typechecks while it builds, so the missin
 
 - The existing Playwright E2E specs 01–09 were not re-run locally for this change.
 - **Correction (2026-11-29):** an earlier version of this file said CI "Build, test and Docker smoke" runs on this PR. That was wrong. `pull-request-ci.yml` and `e2e-quota.yml` trigger only for PRs into `sprint-1-staging` and `main`, so #108 has **no CI checks** (review M-4 on #107). #110 adds `sprint-2-staging` to the triggers. Until then, the evidence for this PR is the local logs listed above.
-- No production deployment. That comes with the Sprint 2 release in Part E (#105).
+- **Release (added 2026-11-29):** FEAT-04 is released to `main` in `7028470`, tag `sprint-2` (#117). Production deployment and the #84 production verification (contract r2 §7) are **not done yet**. `LAB5_DEPLOY_ENABLED=false`, and they come with the Part E deploy (#105).
