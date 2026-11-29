@@ -55,14 +55,15 @@ pass "synthetic custodian ts1414.custodian created"
 start_api() {
   ( exec node dist/index.js ) > "$TMP/api.log" 2>&1 &
   API_PID=$!
-  for _ in $(seq 1 60); do curl -sf "$BASE/health" >/dev/null 2>&1 && { pass "API process $API_PID started on port $PORT"; return; }; sleep 0.5; done
+  for _ in $(seq 1 60); do curl -sf "$BASE/api/health" >/dev/null 2>&1 && { pass "API process $API_PID started on port $PORT"; return; }; sleep 0.5; done
+  tail -20 "$TMP/api.log" | sed "s/^/  api.log: /"
   fail "API did not become healthy"
 }
 stop_api() {
   kill "$API_PID" 2>/dev/null || fail "could not signal API process $API_PID"
   wait "$API_PID" 2>/dev/null || true
   API_PID=""
-  for _ in $(seq 1 20); do curl -sf "$BASE/health" >/dev/null 2>&1 || { pass "API process stopped (health no longer answers)"; return; }; sleep 0.5; done
+  for _ in $(seq 1 20); do curl -sf "$BASE/api/health" >/dev/null 2>&1 || { pass "API process stopped (health no longer answers)"; return; }; sleep 0.5; done
   fail "API still answering after stop"
 }
 login() {

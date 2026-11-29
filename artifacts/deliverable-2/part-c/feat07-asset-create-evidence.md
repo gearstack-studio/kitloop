@@ -32,6 +32,20 @@ Contract: [`docs/sprints/sprint-3/FEAT-07-asset-create.md`](../../../docs/sprint
 
 **One GREEN client failure, disclosed.** In the first full client run on `95efa1e`, FEAT-04 TS-04R-12 (the first test in `loan-return.test.tsx`) failed with `Unable to find role="button" and name "Return Camera, CAM-01"` at the 1 s `findByRole` default ([run1 log](feat07-asset-create-green-client-run1.log)). The same file then passed 3/3 alone, and the full suite passed 127/127. The new Add equipment panel makes the cold first render of the dashboard slightly longer. `9941aad` gives that one lookup 5 s and changes no assertion. Its full-suite run is the GREEN client log.
 
+## Review on #118: RED, then GREEN
+
+yiiipunn requested changes on `e381ad8`: F-01 to F-04 blocking, F-05 and F-06 should-fix. All of them are fixed test-first, with the history kept.
+
+| Step | Commit | What | Result |
+| --- | --- | --- | --- |
+| RED | `46b6ed8` | Tests only: F-01 own `"__proto__"` key in raw JSON (API and unit); F-04 assignment tied to the 201 caller; F-05 no-write checked on the submitted ID; F-06 wrong CSRF, JSON primitive, client 403/401. F-02/F-03: the restart script rewritten (portable, owns its resources, asserts every step) | Server: **2 failed, 49 passed** (the two F-01 tests: `expected 201 to be 400`). Client: 7/7 passed. The F-04/F-05/F-06 tests pass on the existing code: they strengthen the assertions, so they are characterization, not RED. |
+| GREEN | `6ded3df` | `assetInput` uses a null-prototype accumulator and defines unknown keys as own properties | Server **240/240**; client **129/129**; server build, client lint and client build exit 0 ([server](feat07-asset-create-r2-green-server.log), [client](feat07-asset-create-r2-green-client.log), [static](feat07-asset-create-r2-green-static.log)) |
+| Restart script | this commit | The health URL fixed to `/api/health` | TS-14-14 **PASS** with every step asserted ([log](feat07-restart-readback.log)) |
+
+**F-03 confirmed.** Before the path fix, the new script failed twice with "API did not become healthy". That shows it can fail, and it also shows the first script's health check (`/health`) never actually passed: that script slept through its loop and carried on. The first run's log is kept as [run1](feat07-restart-readback-run1.log), marked historical.
+
+**Not re-run after `6ded3df`:** the default Playwright suite. The last local run was 96 passed / 2 skipped at `9941aad` (yiiipunn's re-run at `e381ad8`: the same). `6ded3df` changes only `assetInput`'s error accumulator, which spec 11 exercises through the same 400 path. CI runs "Build, test and Docker smoke" and spec 09 on the new head.
+
 ## Verification
 
 | Check | Result | Log |
