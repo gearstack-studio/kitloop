@@ -1,0 +1,241 @@
+# FEAT-04 return RED (server) — commit f1d8bc8 (test(return): RED tests for FEAT-04 return TS-04R-01..14 (#84))
+# Server source identical to base 69d4963 (no return implementation); new test files mounted into the base server-test image
+# Run at: 2026-11-29T05:40:18Z
+$ npm run db:deploy && npx vitest run tests/loan-return.test.ts tests/loan-return-unit.test.ts
+◇ injected env (0) from .env.test
+
+ RUN  v5.0.5 /app/server
+
+ ❯ tests/loan-return.test.ts (11 tests | 10 failed) 1301ms
+   ❯ FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) (11)
+     × TS-04R-01 AC-04R-1: the assigned custodian returns an active loan; one server return time and the actor persist 74ms
+     × TS-04R-01 AC-04R-1: another custodian assigned to the asset may return a loan checked out by a colleague 43ms
+     × TS-04R-02 AC-04R-2: the returned asset is available again and a new request for it is accepted 49ms
+     × TS-04R-03 AC-04R-2: returning a loan on a retired asset closes the loan but the asset stays unavailable 43ms
+     × TS-04R-04 AC-04R-3: a repeated return is 409 LOAN_ALREADY_RETURNED and keeps the first return time and actor 47ms
+     × TS-04R-05 AC-04R-4: two simultaneous returns give exactly one success and one 409 with a single return time 59ms
+     × TS-04R-06 AC-04R-5: a borrower gets 403 and an anonymous caller 401; the loan stays active 62ms
+     ✓ TS-04R-07 AC-04R-6: an unassigned custodian, an unknown ID and a malformed ID all get 404 without disclosure 89ms
+     × TS-04R-08 AC-04R-7: missing CSRF is 403, a body with keys is 400, an oversized body is 413; nothing changes 61ms
+     × TS-04R-09 AC-04R-8: a database failure during return rolls back, keeps the loan active, and a retry succeeds 77ms
+     × TS-04R-10 AC-04R-9: after return the loan leaves the active list, the borrower reads it RETURNED, the request stays CHECKED_OUT 76ms
+ ❯ tests/loan-return-unit.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/loan-return-unit.test.ts [ tests/loan-return-unit.test.ts ]
+Error: Cannot find module '../src/loan-return.js' imported from /app/server/tests/loan-return-unit.test.ts
+ ❯ tests/loan-return-unit.test.ts:3:1
+      1| // FEAT-04 return STS TS-04R-11 (AC-04R-7): the return body carries no…
+      2| import { describe, expect, it } from "vitest";
+      3| import { returnInput } from "../src/loan-return.js";
+       | ^
+      4|
+      5| describe("returnInput (TS-04R-11)", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-01 AC-04R-1: the assigned custodian returns an active loan; one server return time and the actor persist
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/loan-return.test.ts:86:29
+     84|     const response = await returnLoan(custodian, loanId);
+     85|
+     86|     expect(response.status).toBe(200);
+       |                             ^
+     87|     expect(response.body).toMatchObject({ id: loanId, status: "RETURNE…
+     88|       returnCustodian: { id: custodian.id, username: custodian.usernam…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-01 AC-04R-1: another custodian assigned to the asset may return a loan checked out by a colleague
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/loan-return.test.ts:100:29
+     98|     const { loanId } = await activeLoan();
+     99|     const response = await returnLoan(otherCustodian, loanId);
+    100|     expect(response.status).toBe(200);
+       |                             ^
+    101|     expect((await loanRow(loanId)).returnCustodianId).toBe(otherCustod…
+    102|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-02 AC-04R-2: the returned asset is available again and a new request for it is accepted
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/loan-return.test.ts:107:58
+    105|     const { loanId, assetId } = await activeLoan();
+    106|     expect((await catalogEntry(assetId))?.available).toBe(false);
+    107|     expect((await returnLoan(custodian, loanId)).status).toBe(200);
+       |                                                          ^
+    108|
+    109|     expect((await catalogEntry(assetId))?.available).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-03 AC-04R-2: returning a loan on a retired asset closes the loan but the asset stays unavailable
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/loan-return.test.ts:118:58
+    116|     const { loanId, assetId } = await activeLoan();
+    117|     await prisma.asset.update({ where: { assetId }, data: { retiredAt:…
+    118|     expect((await returnLoan(custodian, loanId)).status).toBe(200);
+       |                                                          ^
+    119|     expect((await loanRow(loanId)).returnedAt).not.toBeNull();
+    120|     const asset = await prisma.asset.findUniqueOrThrow({ where: { asse…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-04 AC-04R-3: a repeated return is 409 LOAN_ALREADY_RETURNED and keeps the first return time and actor
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/loan-return.test.ts:128:58
+    126|   it("TS-04R-04 AC-04R-3: a repeated return is 409 LOAN_ALREADY_RETURN…
+    127|     const { loanId } = await activeLoan();
+    128|     expect((await returnLoan(custodian, loanId)).status).toBe(200);
+       |                                                          ^
+    129|     const first = await loanRow(loanId);
+    130|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-05 AC-04R-4: two simultaneous returns give exactly one success and one 409 with a single return time
+AssertionError: expected [ 404, 404 ] to deeply equal [ 200, 409 ]
+
+- Expected
++ Received
+
+  [
+-   200,
+-   409,
++   404,
++   404,
+  ]
+
+ ❯ tests/loan-return.test.ts:142:47
+    140|     const { loanId } = await activeLoan();
+    141|     const results = await Promise.all([returnLoan(custodian, loanId), …
+    142|     expect(results.map(r => r.status).sort()).toEqual([200, 409]);
+       |                                               ^
+    143|     const winner = results.find(r => r.status === 200)!;
+    144|     const row = await loanRow(loanId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-06 AC-04R-5: a borrower gets 403 and an anonymous caller 401; the loan stays active
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/loan-return.test.ts:152:31
+    150|     const { loanId, assetId } = await activeLoan();
+    151|     const asBorrower = await returnLoan(borrower, loanId);
+    152|     expect(asBorrower.status).toBe(403);
+       |                               ^
+    153|     const anonymous = await returnLoan(null, loanId);
+    154|     expect(anonymous.status).toBe(401);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-08 AC-04R-7: missing CSRF is 403, a body with keys is 400, an oversized body is 413; nothing changes
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/loan-return.test.ts:170:69
+    168|   it("TS-04R-08 AC-04R-7: missing CSRF is 403, a body with keys is 400…
+    169|     const { loanId, assetId } = await activeLoan();
+    170|     expect((await returnLoan(custodian, loanId, {}, false)).status).to…
+       |                                                                     ^
+    171|     const withKeys = await returnLoan(custodian, loanId, { returnedAt:…
+    172|     expect(withKeys.status).toBe(400);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-09 AC-04R-8: a database failure during return rolls back, keeps the loan active, and a retry succeeds
+AssertionError: expected 404 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 404
+
+ ❯ tests/loan-return.test.ts:185:29
+    183|     try {
+    184|       const failed = await returnLoan(custodian, loanId);
+    185|       expect(failed.status).toBe(500);
+       |                             ^
+    186|       expect(JSON.stringify(failed.body)).not.toMatch(/synthetic retur…
+    187|       await assertStillActive(loanId, assetId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-10 AC-04R-9: after return the loan leaves the active list, the borrower reads it RETURNED, the request stays CHECKED_OUT
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/loan-return.test.ts:198:58
+    196|   it("TS-04R-10 AC-04R-9: after return the loan leaves the active list…
+    197|     const { loanId, requestId } = await activeLoan();
+    198|     expect((await returnLoan(custodian, loanId)).status).toBe(200);
+       |                                                          ^
+    199|
+    200|     const active = await request(app).get("/api/loans/active").set("Co…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 1 passed (11)
+   Start at  05:40:22
+   Duration  2.31s (tests 67%, import 18%, transform 14%, worker 1%)
+
+exit 1

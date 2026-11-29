@@ -1,0 +1,159 @@
+# FEAT-04 return green — commit e2bb22c (feat(return): custodian returns an active loan (FR-12, BR-07, BR-08) (#84))
+# Run at: 2026-11-29T05:42:56Z
+$ docker compose --profile test run --rm test sh -c 'npm run db:deploy && npx vitest run '
+ Network kitloop-101a_default Creating 
+ Network kitloop-101a_default Creating 
+ Network kitloop-101a_default Created 
+ Network kitloop-101a_default Created 
+ Container kitloop-101a-db-test-1 Creating 
+ Container kitloop-101a-db-test-1 Created 
+ Container kitloop-101a-db-test-1 Starting 
+ Container kitloop-101a-db-test-1 Started 
+ Image kitloop-101a-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 526B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.34kB 0.0s done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.0s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 0.9s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 288B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [server-deps 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#8 resolve docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#8 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 406.37kB 0.1s done
+#7 DONE 0.1s
+
+#9 [server-test 1/2] COPY server/ ./
+#9 CACHED
+
+#10 [server-deps 3/7] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [server-deps 4/7] COPY server/package*.json ./
+#11 CACHED
+
+#12 [server-deps 5/7] RUN npm ci
+#12 CACHED
+
+#13 [server-deps 6/7] COPY server/prisma ./prisma
+#13 CACHED
+
+#14 [server-deps 7/7] RUN npx prisma generate
+#14 CACHED
+
+#15 [server-deps 2/7] WORKDIR /app/server
+#15 CACHED
+
+#16 [server-test 2/2] RUN npm run build
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:f4879ad380fb374fc91fe4a926b022549a5b99fbdb3892cc68302336ee6da49d done
+#17 exporting config sha256:7d63bf1102f341242f7ebec01d190435ce8747ceab27c0eb033638fe8f120531 done
+#17 exporting attestation manifest sha256:b54c7353aa203be831b8f5642edb42321408d585525938302f6ef69eda6be5a1 0.0s done
+#17 exporting manifest list sha256:1d4237375950870e7bf0b64c3011ff01090cb136af85433984f45620edd2edbf 0.0s done
+#17 naming to docker.io/library/kitloop-101a-test:latest done
+#17 unpacking to docker.io/library/kitloop-101a-test:latest 0.0s done
+#17 DONE 0.2s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image kitloop-101a-test Built 
+ Container kitloop-101a-db-test-1 Waiting 
+ Container kitloop-101a-db-test-1 Healthy 
+ Container kitloop-101a-test-run-fc7db6d38524 Creating 
+ Container kitloop-101a-test-run-fc7db6d38524 Created 
+◇ injected env (0) from .env.test
+
+ RUN  v5.0.5 /app/server
+
+ ✓ tests/request-lifecycle.test.ts (13 tests) 3088ms
+ ✓ tests/auth.test.ts (19 tests) 1403ms
+stdout | tests/borrowing-quota.test.ts > TC08a: starting at P = 1 with 2 parallel writes, capacity is never exceeded
+TC08a P=1, rounds=20: ["BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED"]
+
+stdout | tests/borrowing-quota.test.ts > TC08a: starting at P = 0 with 3 parallel writes, capacity is never exceeded
+TC08a P=0, rounds=10: ["BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED","BORROWING_QUOTA_EXCEEDED"]
+
+stdout | tests/borrowing-quota.test.ts > TC20: submission racing checkout at P = 2 obeys the capacity invariant
+TC20 checkout, P=2: {"201/201":1,"201/409":9}
+
+stdout | tests/borrowing-quota.test.ts > TC20: submission racing checkout at P = 1 obeys the capacity invariant
+TC20 checkout, P=1: {"409/201":10}
+
+stdout | tests/borrowing-quota.test.ts > TC20: submission racing cancel at P = 2 obeys the capacity invariant
+TC20 cancel, P=2: {"200/409":10}
+
+stdout | tests/borrowing-quota.test.ts > TC20: submission racing decline at P = 2 obeys the capacity invariant
+TC20 decline, P=2: {"200/409":10}
+
+stdout | tests/borrowing-quota.test.ts > TC20: submission racing auto-decline at P = 2 obeys the capacity invariant
+TC20 auto-decline, P=2: {"201/409":10}
+
+ ✓ tests/borrowing-quota.test.ts (23 tests) 10101ms
+   ✓ TC08a: starting at P = 1 with 2 parallel writes, capacity is never exceeded 1928ms
+   ✓ TC08a: starting at P = 0 with 3 parallel writes, capacity is never exceeded 1444ms
+   ✓ TC20: submission racing checkout at P = 2 obeys the capacity invariant 894ms
+   ✓ TC20: submission racing checkout at P = 1 obeys the capacity invariant 749ms
+   ✓ TC20: submission racing cancel at P = 2 obeys the capacity invariant 670ms
+   ✓ TC20: submission racing decline at P = 2 obeys the capacity invariant 615ms
+   ✓ TC20: submission racing auto-decline at P = 2 obeys the capacity invariant 1082ms
+ ✓ tests/catalog.test.ts (11 tests) 938ms
+ ✓ tests/lifecycle-rollout.test.ts (13 tests) 5042ms
+   ✓ Pre-lifecycle rollback gate: lifecycle-cli rollback-check --require-zero (PR #72 re-review P1) (4)
+     ✓ exits 0 and reports SAFE only when the expected database has zero lifecycle-only rows 540ms
+     ✓ exits 4 (UNSAFE) when lifecycle-only rows exist, e.g. after phase 2 and a rollback to phase 1 455ms
+     ✓ refuses (exit 2) without checking when connected to a different database or without --expect-database 616ms
+     ✓ exits 1 (not 0) when the database cannot be reached 367ms
+ ✓ tests/borrow-requests.test.ts (10 tests) 2104ms
+ ✓ tests/checkout.test.ts (11 tests) 1789ms
+ ✓ tests/reconcile-competing-requests.test.ts (6 tests) 2401ms
+   ✓ P2 reconciliation of pre-existing competing PENDING requests (6)
+     ✓ dry run reports stale requests (active loan) and kept requests (loan returned) without changing anything 386ms
+     ✓ refuses to apply without the matching database confirmation or while lifecycle writes are disabled 309ms
+     ✓ apply declines only the stale requests, with reason and time, and keeps every other record and its history 362ms
+     ✓ is idempotent: a second run closes nothing and leaves closure timestamps unchanged 321ms
+     ✓ races safely with a borrower cancelling the same stale request: exactly one closure wins 572ms
+ ✓ tests/loan-return.test.ts (11 tests) 1115ms
+ ✓ tests/loan-duration.test.ts (12 tests) 1028ms
+ ✓ tests/readable-names.test.ts (7 tests) 676ms
+ ✓ tests/bootstrap.test.ts (6 tests) 560ms
+ ✓ tests/checkout-unit.test.ts (7 tests) 8ms
+ ✓ tests/health.test.ts (6 tests) 57ms
+ ✓ tests/borrowing-quota-unit.test.ts (6 tests) 9ms
+ ✓ tests/runtime-config.test.ts (4 tests) 8ms
+ ✓ tests/spa.test.ts (2 tests) 69ms
+ ✓ tests/availability.test.ts (1 test) 6ms
+ ✓ tests/loan-return-unit.test.ts (5 tests) 5ms
+ ✓ tests/seed-policy.test.ts (1 test) 4ms
+
+ Test Files  20 passed (20)
+      Tests  174 passed (174)
+   Start at  05:43:04
+   Duration  35.35s (tests 92%, import 6%, transform 2%)
+
+    Isolate  20 workers spawned · ~104ms startup each (spawn + environment, per file)
+             at least ~1.97s faster with isolate: false — reuses workers across files instead of one per file
+
+exit 0

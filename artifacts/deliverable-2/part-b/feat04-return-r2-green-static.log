@@ -1,0 +1,176 @@
+# FEAT-04 return r2 GREEN static checks — commit c00479c
+# Run at: 2026-11-29T11:20:58Z
+$ docker compose --profile test run --rm test npm run build
+ Network kitloop-101a_default Creating 
+ Network kitloop-101a_default Creating 
+ Network kitloop-101a_default Created 
+ Network kitloop-101a_default Created 
+ Container kitloop-101a-db-test-1 Creating 
+ Container kitloop-101a-db-test-1 Created 
+ Container kitloop-101a-db-test-1 Starting 
+ Container kitloop-101a-db-test-1 Started 
+ Image kitloop-101a-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 526B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.34kB 0.0s done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.5s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 0.4s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 288B done
+#6 DONE 0.0s
+
+#7 [server-deps 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#7 resolve docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 415.85kB 0.3s done
+#8 DONE 0.3s
+
+#9 [server-deps 4/7] COPY server/package*.json ./
+#9 CACHED
+
+#10 [server-deps 7/7] RUN npx prisma generate
+#10 CACHED
+
+#11 [server-deps 3/7] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [server-test 1/2] COPY server/ ./
+#12 CACHED
+
+#13 [server-deps 2/7] WORKDIR /app/server
+#13 CACHED
+
+#14 [server-deps 5/7] RUN npm ci
+#14 CACHED
+
+#15 [server-deps 6/7] COPY server/prisma ./prisma
+#15 CACHED
+
+#16 [server-test 2/2] RUN npm run build
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:16836e3f52e1203f37c1546feee6be4a5daa02696c9f4fbc375ab3b7d0273ca0 done
+#17 exporting config sha256:abb423821ac57d36b99891edcac94ed18ae46e634325e464a03d821c583cbf29 done
+#17 exporting attestation manifest sha256:3717c47f30e9d8929fbbf616d5019cd163671cf3329dec5f1b1880b84dc2f93e
+#17 exporting attestation manifest sha256:3717c47f30e9d8929fbbf616d5019cd163671cf3329dec5f1b1880b84dc2f93e 0.0s done
+#17 exporting manifest list sha256:1f6d5b8c6066a1e01e741ec74bb1099b1455a3175408f4b56b63f0382d036cde 0.0s done
+#17 naming to docker.io/library/kitloop-101a-test:latest done
+#17 unpacking to docker.io/library/kitloop-101a-test:latest done
+#17 DONE 0.1s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image kitloop-101a-test Built 
+ Container kitloop-101a-db-test-1 Waiting 
+ Container kitloop-101a-db-test-1 Healthy 
+ Container kitloop-101a-test-run-34a0b0e1ce8a Creating 
+ Container kitloop-101a-test-run-34a0b0e1ce8a Created 
+
+> server@1.0.0 build
+> npm run typecheck && tsc -p tsconfig.build.json
+
+
+> server@1.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+$ docker compose --profile test run --rm client-test sh -c "npm run lint && npm run build"
+ Image kitloop-101a-client-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 554B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.34kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.4s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 0.4s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 288B done
+#6 DONE 0.0s
+
+#7 [client-test 1/6] FROM docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#7 resolve docker.io/library/node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 389.00kB 0.3s done
+#8 DONE 0.4s
+
+#9 [client-test 2/6] WORKDIR /app/client
+#9 CACHED
+
+#10 [client-test 3/6] COPY client/package*.json ./
+#10 CACHED
+
+#11 [client-test 4/6] RUN npm ci
+#11 CACHED
+
+#12 [client-test 5/6] COPY client/ ./
+#12 CACHED
+
+#13 [client-test 6/6] RUN npm run build && npm run lint
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:5a903027e8f701a9e90bed9f412590a41c701d17f9af309d8113b012e621de8d done
+#14 exporting config sha256:f64760657f619cf55325837792864d1c3376cca5faca4a55351229a319887a0c done
+#14 exporting attestation manifest sha256:5b9e5a2b39c5cd4a27ae1bd5e237c37c7be1c7478616d8b3634e4d1fb4efec68 0.0s done
+#14 exporting manifest list sha256:b55bd4d00dd9e42502933e8d2a4503ff4db4e6bbf3c3817f2d1881e08825f943
+#14 exporting manifest list sha256:b55bd4d00dd9e42502933e8d2a4503ff4db4e6bbf3c3817f2d1881e08825f943 0.0s done
+#14 naming to docker.io/library/kitloop-101a-client-test:latest done
+#14 unpacking to docker.io/library/kitloop-101a-client-test:latest done
+#14 DONE 0.1s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image kitloop-101a-client-test Built 
+ Container kitloop-101a-client-test-run-20f756a0c4c4 Creating 
+ Container kitloop-101a-client-test-run-20f756a0c4c4 Created 
+
+> client@0.0.0 lint
+> eslint .
+
+
+> client@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 43 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.54 kB │ gzip:  0.34 kB
+dist/assets/light-trails-Wu1C7WPy.svg    4.48 kB │ gzip:  1.25 kB
+dist/assets/index-BAuD8a2T.css          32.92 kB │ gzip:  7.26 kB
+dist/assets/index-BalbzmlX.js          253.86 kB │ gzip: 78.44 kB
+
+✓ built in 268ms
+exit 0
