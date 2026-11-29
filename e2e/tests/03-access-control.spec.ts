@@ -27,7 +27,10 @@ test.describe("Unauthorized access and role restrictions (UI)", () => {
     await login(page, "borrowerA");
     await expect(page.getByRole("button", { name: "Check out" })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Pending requests" })).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Active loans" })).toHaveCount(0);
+    // The custodian panel heading is exactly "Active loans". FEAT-05 (AC-05R-8) gives borrowers an "Active loans (n)" group
+    // heading inside My loans, so match exactly: the check still fails if the custodian panel ever renders for a borrower.
+    await expect(page.getByRole("heading", { name: "Active loans", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Active loans", exact: true })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "My requests" })).toBeVisible();
     await evidence(page, testInfo, "borrower-no-custodian-controls");
   });
