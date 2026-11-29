@@ -158,7 +158,7 @@ describe('FEAT-04 custodian return (mocked HTTP)', () => {
 
   it('TS-04R-14: a borrower sees their loan but no return control', async () => {
     role = 'BORROWER'; render(<App />)
-    await screen.findByText('Camera · ACTIVE')
+    await screen.findByText('Camera · Active')   // FEAT-05 (AC-05R-8): readable borrower label
     expect(screen.queryByRole('button', { name: /^Return/ })).toBeNull()
     expect(screen.queryByRole('button', { name: /Confirm return/ })).toBeNull()
   })

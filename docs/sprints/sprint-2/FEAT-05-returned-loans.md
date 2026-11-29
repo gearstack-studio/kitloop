@@ -1,12 +1,13 @@
 # FEAT-05 Returned-loan readback: Borrower views own active and returned loans (FR-11)
 
-Status: **Contract r1, 2026-11-29**, proposed for review by DEV4952. It is written before any FEAT-05 implementation or RED test, and no FEAT-05 code or test exists yet. Issues: #101 (Deliverable 2 Part B) and #84 (FR-12, which produces returned loans). Owner: yiiipunn. Reviewer: DEV4952.
+Status: **Contract r1, 2026-11-29**, approved by DEV4952 and merged in #109 (`04f8056`); r1.1 is a status refresh only. Originally proposed for review by DEV4952. It is written before any FEAT-05 implementation or RED test, and no FEAT-05 code or test exists yet. Issues: #101 (Deliverable 2 Part B) and #84 (FR-12, which produces returned loans). Owner: yiiipunn. Reviewer: DEV4952.
 
-Baseline: `sprint-2-staging` at `69d4963` (Sprint 1 + Lab 7 CR-01 release). Companion contract: FEAT-04 return (`FEAT-04-return.md`, PR #107, DEV4952). On 2026-11-29 that contract is **not approved** (CHANGES_REQUESTED on r1 `518fa89`), so FEAT-05 depends only on the FEAT-04 facts listed in §7.
+Baseline: `sprint-2-staging` at `69d4963` (Sprint 1 + Lab 7 CR-01 release). Companion contract: FEAT-04 return (`FEAT-04-return.md`, PR #107, DEV4952). On 2026-11-29 that contract is **not approved** (CHANGES_REQUESTED on r1 `518fa89`), so FEAT-05 depends only on the FEAT-04 facts listed in §7. **r1.1:** FEAT-04 r2 was approved and merged later the same day (#107, `e05d40a`); §7 reflects that.
 
 | Rev | Date | Change |
 |---|---|---|
 | r1 | 2026-11-29 | First contract |
+| r1.1 | 2026-11-29 | Status refresh only, no requirement change: FEAT-04 contract r2 merged (#107), CI triggers merged (#110); §7 status column and the §9 CI line updated |
 
 ## 1. Scope and requirement alignment
 
@@ -135,11 +136,11 @@ The JSON is unchanged from today's response (`loanDto` spreads exactly these `Lo
 
 | # | FEAT-05 relies on | Provided by | Status 2026-11-29 |
 | --- | --- | --- | --- |
-| D-1 | `Loan.returnedAt` and `Loan.returnCustodianId` written together, once, by a successful return | FR-12 / FEAT-04 (#84); schema and CHECK already exist | Schema: present. Write path: **not merged** (PR #108 open; contract #107 CHANGES_REQUESTED) |
+| D-1 | `Loan.returnedAt` and `Loan.returnCustodianId` written together, once, by a successful return | FR-12 / FEAT-04 (#84); schema and CHECK already exist | Schema: present. Contract: FEAT-04 r2 merged (#107, `e05d40a`). Write path: **not merged** (#108, changes requested) |
 | D-2 | `status` derived as `RETURNED` iff `returnedAt` is set | `loanDto` (checkout.ts:55) | Present |
-| D-3 | FEAT-04 adds return identity to **custodian** responses only (`returnCustodian {id, username}` in `custodianLoanDetails`) and never to `borrowerLoanDetails` | FEAT-04 contract (#107 r1 L47, L51–52) | **Open.** The r1 review asked FEAT-04 to enumerate the borrower DTO (finding m-4). Any FEAT-04 change to borrower fields must match §4 here. |
+| D-3 | FEAT-04 adds return identity to **custodian** responses only (`returnCustodian {id, username}` in `custodianLoanDetails`) and never to `borrowerLoanDetails` | FEAT-04 contract r2 §3.2 (#107) | **Agreed.** FEAT-04 r2 fixes the borrower key set by reference to §4 and never edits `borrowerLoanDetails`; the explicit allowlist is FEAT-05's `borrowerLoanDto`. |
 | D-4 | `POST /api/loans/:id/return` for the E2E journey (AC-05R-11) | FEAT-04 | Not merged; TS-05R-12 is blocked until it is |
-| D-5 | A returned loan leaves the request `CHECKED_OUT` | FEAT-04 r1 L39 | Proposed in FEAT-04 r1; FEAT-05 does not depend on the request status |
+| D-5 | A returned loan leaves the request `CHECKED_OUT` | FEAT-04 r2 §2, AC-04R-9 | Agreed in FEAT-04 r2; FEAT-05 does not depend on the request status |
 
 **Independence.** The API/DB and client tests create returned loans as direct fixtures (`returnedAt` and `returnCustodianId` set together, as `server/tests/catalog.test.ts:65` already does). They don't need the FEAT-04 endpoint, so FEAT-05 RED/GREEN can proceed once **this** contract is merged.
 
@@ -176,7 +177,7 @@ Fixture rules:
 - [ ] RED: TS-05R-01 to TS-05R-11 committed in one test-only commit before the implementation. The log under `artifacts/deliverable-2/part-b/` records the commit ID, the RED failures (TS-05R-03, 08, 09, 10 grouped view) and the PRES passes, labelled separately.
 - [ ] GREEN: the implementation commit(s) make all of them pass. Server `npm test` and `npm run build`, client `npm test`, `npm run lint` and `npm run build`, and the existing E2E specs stay green, with logs and commit IDs saved. TS-05R-07 restart evidence saved.
 - [ ] No schema change, migration or flag (stated in §4).
-- [ ] **CI:** Pull Request CI currently runs only for PRs into `sprint-1-staging` and `main`. Until the separate CI/branch-protection PR recommended in the #107 review adds `sprint-2-staging`, the GREEN evidence is the local logs, and "CI green" is required on the Sprint 2 release PR into `main`.
+- [ ] **CI:** #110 (merged `21f1b11`) runs Pull Request CI and spec 09 for PRs into `sprint-2-staging`, so "CI green" is required on the FEAT-05 PR as well as on the Sprint 2 release PR into `main`. Branch protection for `sprint-2-staging` is still an admin setting.
 - [ ] Feature PR into `sprint-2-staging`, reviewed and approved by DEV4952.
 - [ ] TS-05R-12 written after FEAT-04 is approved and merged, and passing on the integrated `sprint-2-staging`.
 - [ ] Included in the Sprint 2 release on `main` (Part E #105) and tagged `sprint-2`.

@@ -46,7 +46,7 @@ describe('UAT-E03 loans show names', () => {
   it('borrower My loans: equipment name and dates, no person names or custodian ID', () => {
     const asSentToBorrower: Loan = { ...cameraLoan, borrower: undefined, checkoutCustodian: undefined }   // as /loans/mine sends it
     render(<Loans loans={[asSentToBorrower]} status="ready" onRetry={vi.fn()} custodian={false} />)
-    const camera = article('Mirrorless camera · ACTIVE')
+    const camera = article('Mirrorless camera · Active')   // FEAT-05 (AC-05R-8): readable borrower status label
     expect(within(camera).getByText('CAM-01')).toBeTruthy()
     expect(within(camera).getByText(/^Due /)).toBeTruthy()
     expect(within(camera).queryByText(/^Checked out by/)).toBeNull()

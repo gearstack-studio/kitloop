@@ -1,0 +1,52 @@
+# commit=ab021e448c001380e2907c6f07e9a01525f28307 start=2026-11-29T18:34:09+07:00 ICT
+# cwd=server cmd: npx tsx ../artifacts/deliverable-2/part-b/feat05-restart-readback.mjs
+2026-11-29T11:34:13.123Z fixture: returned loan d24e6318-9d36-4389-8231-ad04761ccb74 in kitloop_feat05_test
+2026-11-29T11:34:14.153Z API #1 pid 4980
+2026-11-29T11:34:14.536Z API #1 stopped
+2026-11-29T11:34:15.523Z API #2 pid 28224
+{
+  "before": {
+    "list": {
+      "status": "RETURNED",
+      "checkedOutAt": "2026-11-20T09:00:00.000Z",
+      "dueAt": "2026-11-22T09:00:00.000Z",
+      "returnedAt": "2026-11-21T15:30:00.000Z",
+      "returnCustodianId": "450435e0-3754-421e-b5e4-edfa8db1190b",
+      "keys": "asset,assetId,borrowerId,checkedOutAt,checkoutCustodianId,dueAt,id,requestId,returnCustodianId,returnedAt,status"
+    },
+    "detail": {
+      "status": "RETURNED",
+      "checkedOutAt": "2026-11-20T09:00:00.000Z",
+      "dueAt": "2026-11-22T09:00:00.000Z",
+      "returnedAt": "2026-11-21T15:30:00.000Z",
+      "returnCustodianId": "450435e0-3754-421e-b5e4-edfa8db1190b",
+      "keys": "asset,assetId,borrowerId,checkedOutAt,checkoutCustodianId,dueAt,id,requestId,returnCustodianId,returnedAt,status"
+    }
+  },
+  "after": {
+    "list": {
+      "status": "RETURNED",
+      "checkedOutAt": "2026-11-20T09:00:00.000Z",
+      "dueAt": "2026-11-22T09:00:00.000Z",
+      "returnedAt": "2026-11-21T15:30:00.000Z",
+      "returnCustodianId": "450435e0-3754-421e-b5e4-edfa8db1190b",
+      "keys": "asset,assetId,borrowerId,checkedOutAt,checkoutCustodianId,dueAt,id,requestId,returnCustodianId,returnedAt,status"
+    },
+    "detail": {
+      "status": "RETURNED",
+      "checkedOutAt": "2026-11-20T09:00:00.000Z",
+      "dueAt": "2026-11-22T09:00:00.000Z",
+      "returnedAt": "2026-11-21T15:30:00.000Z",
+      "returnCustodianId": "450435e0-3754-421e-b5e4-edfa8db1190b",
+      "keys": "asset,assetId,borrowerId,checkedOutAt,checkoutCustodianId,dueAt,id,requestId,returnCustodianId,returnedAt,status"
+    }
+  },
+  "row": {
+    "returnedAt": "2026-11-21T15:30:00.000Z",
+    "returnCustodianId": "450435e0-3754-421e-b5e4-edfa8db1190b"
+  },
+  "foreignBorrowerDetail": 404,
+  "custodianMine": 403
+}
+2026-11-29T11:34:15.634Z TS-05R-07 restart readback: PASS
+# exit=0
