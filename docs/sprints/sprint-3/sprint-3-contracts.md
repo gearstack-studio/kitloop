@@ -1,12 +1,13 @@
 # Sprint 3 contracts: FR-13, FR-15, FR-16, FR-17, and the remaining-work plan to 13 December
 
-Status: **Contract r1, 2026-11-29**, proposed for review by DEV4952. Issue: #102 (Deliverable 2 Part C). Owner: yiiipunn. Reviewer: DEV4952. No test or code for these features exists yet, and none is written until this contract is reviewed and merged (the #107 M-5 rule).
+Status: **Contract r1.1, 2026-11-29**. r1 was approved by DEV4952 and merged in #115 (`68f0cd7`) with four corrections, which r1.1 applies. Issue: #102 (Deliverable 2 Part C). Owner: yiiipunn. Reviewer: DEV4952. No test or code for these features exists yet, and none is written until this contract is reviewed and merged (the #107 M-5 rule).
 
 Baseline: `sprint-3-staging` at `8f03034`. That is Sprint 1, the Lab 7 CR-01 release, Sprint 2 FEAT-04 return (#108) and FEAT-05 readback (#112), and the CI triggers (#110). FR-14 asset creation is a separate contract owned by DEV4952: `FEAT-07-asset-create.md` r1.1, approved on #111. It is referenced here, not repeated.
 
 | Rev | Date | Change |
 | --- | --- | --- |
 | r1 | 2026-11-29 | First contract for FR-13, FR-15, FR-16 and FR-17, plus the Sprint 3 status table and remaining-work plan |
+| r1.1 | 2026-11-29 | DEV4952's review of #115: (1) §7 states the exam-period deviation from plan.md's mitigation honestly; (2) FR-14 target 29 Nov as the D2 Part C workflow; (3) FR-13 sort is client-only, and the affected tests are named; (4) FR-17's two endpoints are described separately |
 
 Conventions used by every contract below:
 - **Errors:** the existing envelope `{ error: { code, message, fields? } }`. The status codes are 401 `UNAUTHENTICATED`, 403 `FORBIDDEN` / `FORBIDDEN_ORIGIN` / `INVALID_CSRF`, 404 `NOT_FOUND` (no disclosure), 400 `VALIDATION_ERROR` / `INVALID_JSON`, and 413.
@@ -27,7 +28,7 @@ Conventions used by every contract below:
 | --- | --- |
 | API | `loanDto` and `borrowerLoanDto` gain `overdue: boolean` on `/loans/mine`, `/loans/active` and `/loans/:id`. FEAT-05 §4's borrower key set grows by exactly this key, in a versioned FEAT-05 revision. No new endpoint. No schema change. |
 | Server | `isOverdue(loan, now)` in `availability.ts`, taking the clock as a parameter, so the before/at/after boundary is unit-tested. |
-| UI | Active-loan records show an "Overdue" badge (text, not only colour) and "Due <local time>" for borrowers and custodians. Returned loans never show it. The custodian "Active loans" list sorts overdue loans first, then by `dueAt` ascending. |
+| UI | Active-loan records show an "Overdue" badge (text, not only colour) and "Due <local time>" for borrowers and custodians. Returned loans never show it. The custodian "Active loans" list sorts overdue loans first, then by `dueAt` ascending. **This sort is done in the client only.** `GET /api/loans/active` keeps its existing `checkedOutAt`-descending order, so no API consumer changes. No existing test asserts the custodian list order (checked: `client/tests/loans-workflow.test.tsx` and `readable-names.test.tsx` use one loan or look records up by text, and e2e 02 only counts records), so no existing expectation changes. TS-13-04 adds the first order assertion in the FR-13 RED commit. If an existing test is found to depend on the order during RED, it will be updated in that RED commit and disclosed, as FEAT-05 did for its label change. |
 
 **AC:**
 - **AC-13-1:** An active loan whose `dueAt` is before now has `overdue: true`. At or before `dueAt` it is `false`.
@@ -129,7 +130,9 @@ Conventions used by every contract below:
 **Requirement** (srs.md:71): a custodian sees total, available, checked-out and retired counts for their authorized assets. The counts agree with the asset list. RTM TC-17.
 
 **Design:**
-- **API.** `GET /api/inventory/summary`, Custodian only, no parameters. It returns `{ total, available, checkedOut, retired }`, computed in one query over the assets the caller is assigned to, with each asset classified by `assetState` (RETIRED takes precedence). The invariant `total = available + checkedOut + retired` holds by construction. It also returns `GET /api/inventory/assets`, the custodian's own asset list including retired assets, with `assetState`, so the counts can be reconciled against a list (FR-17 "agree with the asset list"). Both responses are `no-store`.
+- **API: two endpoints, both Custodian only, no parameters, `Cache-Control: no-store`, scoped to the assets the caller is assigned to (BR-05):**
+  - `GET /api/inventory/summary` returns `{ total, available, checkedOut, retired }`. Each assigned asset is classified once by `assetState` (RETIRED takes precedence), so `total = available + checkedOut + retired` holds by construction.
+  - `GET /api/inventory/assets` returns the caller's assigned assets, **including retired ones**, as `{ assetId, name, category, assetState }`. It exists so the summary counts can be reconciled against a list (FR-17: "the counts shall agree with the asset list"). The public catalog `GET /api/assets` still excludes retired assets.
 - **UI.** A custodian "Inventory summary" panel with four labelled counts, refreshed after checkout, return, create, edit and retire (the existing refresh path).
 
 **AC:**
@@ -168,11 +171,16 @@ Conventions used by every contract below:
 
 ## 7. Remaining work to 13 December
 
-The plan avoids the 1–11 December examination period except for short review tasks. Target dates are the day the feature PR is merged into `sprint-3-staging`.
+Target dates are the day the feature PR is merged into `sprint-3-staging`.
+
+**Deviation from plan.md (stated honestly, r1.1).** plan.md's risk register (L109) mitigates the 1–11 December examinations by finishing meaningful Sprint 3 progress by 29 November and leaving only bounded fixes, UAT re-tests, regression and submission for later. This plan does **not** fully meet that mitigation. FR-13, FR-15, FR-16 and FR-17 are scheduled on 3–9 December, inside the exam period.
+- **Reason:** Sprint 2 needed rework after the independent reviews of #107 and #108 (the contract r2 and the r2 RED/GREEN cycle), which used the time planned for Sprint 3 before 29 November.
+- **What still follows the mitigation:** the meaningful Sprint 3 workflow, FR-14, is targeted for 29 November.
+- **Risk and control:** reduced capacity during exams. Each remaining feature is small and bounded (one endpoint plus UI each, with contracts and STS already written). They are spread one per member per slot. If a date slips, the scope is cut to the API and tests first, with the UI after. Any feature not accepted by 12 December is listed as unfinished in the final report, never hidden.
 
 | ID | Remaining AC / verification | Achieved now | Owner | Dependency | Target |
 | --- | --- | --- | --- | --- | --- |
-| FR-14 | AC-14-1 to 8; TS-14-01 to 15; production verification | Contract approved (#111) | DEV4952 | #113 (done, CI available) | 30 Nov |
+| FR-14 | AC-14-1 to 8; TS-14-01 to 15; production verification | Contract approved (#111); implementation PR #118 (review: changes requested) | DEV4952 | #113 (done, CI available) | **29 Nov**: the D2 Part C workflow |
 | FR-13 | AC-13-1 to 4; TS-13-01 to 05 | Contract r1 | yiiipunn | FEAT-05 revision of the borrower key set | 3 Dec |
 | FR-15 | AC-15-1 to 6; TS-15-01 to 08; enum migration review | Contract r1; `PATCH` baseline | DEV4952 (edit), yiiipunn (retire) | FR-14 merged; migration review | 6 Dec |
 | FR-16 | AC-16-1 to 4; TS-16-01 to 05 | Contract r1 | yiiipunn | none | 7 Dec |
