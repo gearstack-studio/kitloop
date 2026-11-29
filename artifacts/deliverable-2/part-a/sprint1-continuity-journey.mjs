@@ -4,9 +4,40 @@
 //   phase "readback" - after an API restart, reads the persisted request/loan/availability back
 // Env: API_BASE (default http://localhost:3200), APP_ORIGIN, DEMO_BORROWER_PASSWORD, DEMO_CUSTODIAN_PASSWORD.
 // Uses only the synthetic seed accounts from server/prisma/seed.ts against a disposable local database.
+// The journey writes requests, a loan and sessions, so API_BASE must be a plain-HTTP loopback API; anything else
+// is refused before the first request is sent.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const API = process.env.API_BASE ?? "http://localhost:3200";
+const PHASES = ["journey", "readback"];
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+function localTarget(raw) {
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error(`API_BASE is not a valid URL: ${raw}`);
+  }
+  if (url.protocol !== "http:" || !LOOPBACK_HOSTS.has(url.hostname) || url.username || url.password ||
+      (url.pathname !== "/" && url.pathname !== "") || url.search || url.hash) {
+    throw new Error(`Refusing API_BASE ${raw}: this script mutates data and only targets a disposable local API ` +
+      `(http://localhost|127.0.0.1|[::1][:port], no path).`);
+  }
+  return url.origin;
+}
+
+const phase = process.argv[2] ?? "journey";
+if (!PHASES.includes(phase)) {
+  console.error(`Unknown phase "${phase}". Use one of: ${PHASES.join(", ")}.`);
+  process.exit(2);
+}
+let API;
+try {
+  API = localTarget(process.env.API_BASE ?? "http://localhost:3200");
+} catch (error) {
+  console.error(error.message);
+  process.exit(2);
+}
 const ORIGIN = process.env.APP_ORIGIN ?? "http://localhost:5173";
 const STATE = new URL("./state.json", import.meta.url);
 const ASSET = "KL-CAM-001"; // assigned to custodian.demo only (BR-05)
@@ -126,8 +157,7 @@ async function readback() {
   check("R-03", "After API restart: asset still unavailable", "available=false", `available=${asset?.available}`, asset?.available === false);
 }
 
-const phase = process.argv[2];
 await (phase === "readback" ? readback() : journey());
 const failed = results.filter((r) => !r.pass).length;
-console.log(`\n${results.length - failed} passed, ${failed} failed (${phase ?? "journey"})`);
+console.log(`\n${results.length - failed} passed, ${failed} failed (${phase})`);
 process.exitCode = failed ? 1 : 0;

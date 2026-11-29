@@ -143,17 +143,46 @@ No revision moves a Sprint 2 feature to Sprint 3. FR-12 return and the FR-11 ret
 
 ## 7. Reproduce
 
+Run every block from the repository root, in Git Bash or another POSIX shell, with Node.js 24 and Docker. The values below are local-only and synthetic, and each subshell `( cd … )` returns to the root.
+
 ```bash
-# disposable database (synthetic data only)
-docker run -d --name kl-pg -e POSTGRES_USER=kl -e POSTGRES_PASSWORD=<local-only> -e POSTGRES_DB=kitloop_test -p 55432:5432 postgres:16
-# server/.env.test -> DATABASE_URL=postgresql://kl:<local-only>@localhost:55432/kitloop_test, APP_ORIGIN, SESSION_CSRF_SECRET (>= 32 chars)
-cd server && npm ci && npx prisma generate && npx prisma migrate deploy && npm run build && npm test
-cd ../client && npm ci && npm test && npm run lint && npm run build
-cd ../e2e && npm ci && npx playwright install ffmpeg && E2E_BROWSER_CHANNEL=msedge npx playwright test
-# API journey: fresh DB, migrate + seed, start `node dist/index.js` with PORT=3200, then:
-node artifacts/deliverable-2/part-a/sprint1-continuity-journey.mjs journey
-# restart the API process, then:
-node artifacts/deliverable-2/part-a/sprint1-continuity-journey.mjs readback
+# 0. Local-only values for this run (synthetic; never reuse elsewhere)
+export KL_PG_PASSWORD="$(openssl rand -hex 16)"
+export DEMO_BORROWER_PASSWORD="$(openssl rand -hex 12)" DEMO_CUSTODIAN_PASSWORD="$(openssl rand -hex 12)"
+export SESSION_CSRF_SECRET="$(openssl rand -hex 32)" APP_ORIGIN="http://localhost:5173"
+
+# 1. Disposable PostgreSQL 16 with two databases: one for the test suites, one for the API journey
+docker run -d --name kl-pg -e POSTGRES_USER=kl -e POSTGRES_PASSWORD="$KL_PG_PASSWORD" \
+  -e POSTGRES_DB=kitloop_test -p 55432:5432 postgres:16
+until docker exec kl-pg pg_isready -U kl >/dev/null 2>&1; do sleep 1; done
+docker exec kl-pg createdb -U kl kitloop_journey
+TEST_DB="postgresql://kl:$KL_PG_PASSWORD@localhost:55432/kitloop_test?schema=public"
+JOURNEY_DB="postgresql://kl:$KL_PG_PASSWORD@localhost:55432/kitloop_journey?schema=public"
+
+# 2. Server: server/.env.test is read by vitest.config.ts
+printf 'DATABASE_URL="%s"\nAPP_ORIGIN="%s"\nSESSION_CSRF_SECRET="%s"\nSESSION_TTL_HOURS="12"\n' \
+  "$TEST_DB" "$APP_ORIGIN" "$SESSION_CSRF_SECRET" > server/.env.test
+( cd server && npm ci && npx prisma generate && DATABASE_URL="$TEST_DB" npx prisma migrate deploy && npm run build && npm test )
+
+# 3. Client and browser E2E
+( cd client && npm ci && npm test && npm run lint && npm run build )
+( cd e2e && npm ci && npx playwright install ffmpeg && E2E_BROWSER_CHANNEL=msedge npx playwright test )
+
+# 4. Sprint 1 API journey on the separate journey database
+( cd server && DATABASE_URL="$JOURNEY_DB" npx prisma migrate deploy && DATABASE_URL="$JOURNEY_DB" npm run db:seed )
+( cd server && DATABASE_URL="$JOURNEY_DB" PORT=3200 REQUEST_LIFECYCLE_WRITES=enabled exec node dist/index.js ) & API_PID=$!
+until curl -fs http://localhost:3200/api/version >/dev/null; do sleep 1; done
+API_BASE=http://localhost:3200 node artifacts/deliverable-2/part-a/sprint1-continuity-journey.mjs journey
+
+# 5. Restart the API process, then read the persisted records back
+kill "$API_PID"; wait "$API_PID" || true
+( cd server && DATABASE_URL="$JOURNEY_DB" PORT=3200 REQUEST_LIFECYCLE_WRITES=enabled exec node dist/index.js ) & API_PID=$!
+until curl -fs http://localhost:3200/api/version >/dev/null; do sleep 1; done
+API_BASE=http://localhost:3200 node artifacts/deliverable-2/part-a/sprint1-continuity-journey.mjs readback
+kill "$API_PID"; wait "$API_PID" || true
+
+# 6. Clean up
+docker rm -f kl-pg && rm -f server/.env.test artifacts/deliverable-2/part-a/state.json
 ```
 
-The journey script needs `DEMO_BORROWER_PASSWORD` and `DEMO_CUSTODIAN_PASSWORD` set to the same local values used for `npm run db:seed`.
+The journey script reads `DEMO_BORROWER_PASSWORD` and `DEMO_CUSTODIAN_PASSWORD` from step 0, which are the same values `npm run db:seed` used. It refuses any `API_BASE` that is not a plain-HTTP loopback address (`localhost`, `127.0.0.1` or `[::1]`, optional port, no path) before it sends a request, and it refuses an unknown phase. Both refusals exit with code 2.
