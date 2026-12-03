@@ -165,23 +165,28 @@ domainRouter.post("/requests/:id/decline", requireRole(Role.CUSTODIAN), requireC
   response.json(await declineRequest(request.principal!.id, id, reason));
 });
 
+// FR-13: each loan read takes one clock reading after its query, so every loan in one response uses the same `now`.
 domainRouter.get("/loans/mine", requireRole(Role.BORROWER), async (request, response) => {
-  response.json((await prisma.loan.findMany({
+  const loans = await prisma.loan.findMany({
     where: { borrowerId: request.principal!.id },
     include: borrowerLoanDetails,
     orderBy: { checkedOutAt: "desc" },
-  })).map(borrowerLoanDto));
+  });
+  const now = new Date();
+  response.json(loans.map(loan => borrowerLoanDto(loan, now)));
 });
 
 domainRouter.get("/loans/active", requireRole(Role.CUSTODIAN), async (request, response) => {
-  response.json((await prisma.loan.findMany({
+  const loans = await prisma.loan.findMany({
     where: {
       returnedAt: null,
       asset: { custodianAssets: { some: { custodianId: request.principal!.id } } },
     },
     include: custodianLoanDetails,
     orderBy: { checkedOutAt: "desc" },
-  })).map(loanDto));
+  });
+  const now = new Date();
+  response.json(loans.map(loan => loanDto(loan, now)));
 });
 
 // FEAT-04 return (FR-12, BR-05, BR-07): custodian-only, CSRF-protected, scoped to the custodian's assets; no body fields.

@@ -94,8 +94,10 @@ test.describe("Sprint 2 return journey (TS-04R-15 = TS-05R-12)", () => {
     const own = (await api(page, "GET", `/loans/${loanId}`)).body;
     expect(own.status).toBe("RETURNED");
     expect(own.returnedAt).toEqual(expect.any(String));
+    // FEAT-05 §4 key set + `overdue` (FR-13, #124); a returned loan is never currently overdue (BR-12).
     expect(Object.keys(own).sort()).toEqual(["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt",
-      "id", "requestId", "returnCustodianId", "returnedAt", "status"]);
+      "id", "overdue", "requestId", "returnCustodianId", "returnedAt", "status"]);
+    expect(own.overdue).toBe(false);
     await evidence(page, testInfo, "borrower-returned-loans");
   });
 

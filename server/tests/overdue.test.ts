@@ -17,7 +17,7 @@ const userIds: string[] = [];
 type Session = { id: string; username: string; cookie: string };
 let borrowerA: Session, borrowerB: Session, custodian: Session, outsideCustodian: Session;
 
-/** FEAT-05 §4 borrower key set, grown by exactly `overdue` (FR-13 contract §1, FEAT-05 r3). */
+/** FEAT-05 §4 borrower key set, grown by exactly `overdue` (FR-13 contract §1, FEAT-05 r2). */
 const BORROWER_KEYS = ["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt", "id", "overdue",
   "requestId", "returnCustodianId", "returnedAt", "status"];
 

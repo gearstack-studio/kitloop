@@ -8,6 +8,7 @@ Baseline: `sprint-3-staging` at `8f03034`. That is Sprint 1, the Lab 7 CR-01 rel
 | --- | --- | --- |
 | r1 | 2026-11-29 | First contract for FR-13, FR-15, FR-16 and FR-17, plus the Sprint 3 status table and remaining-work plan |
 | r1.1 | 2026-11-29 | DEV4952's review of #115: (1) §7 states the exam-period deviation from plan.md's mitigation honestly; (2) FR-14 target 29 Nov as the D2 Part C workflow; (3) FR-13 sort is client-only, and the affected tests are named; (4) FR-17's two endpoints are described separately |
+| r1.2 | 2026-12-03 | Status only, no contract wording change: §6.1 records FR-13 implemented and tested (#124). FR-13 owner moves from yiiipunn to DEV4952 (final-delivery split, #124); yiiipunn reviews. Disclosed deviation from §1: two more existing key-set assertions needed the new key besides those listed (TS-05R-06 in GREEN, e2e spec 10 step 5) |
 
 Conventions used by every contract below:
 - **Errors:** the existing envelope `{ error: { code, message, fields? } }`. The status codes are 401 `UNAUTHENTICATED`, 403 `FORBIDDEN` / `FORBIDDEN_ORIGIN` / `INVALID_CSRF`, 404 `NOT_FOUND` (no disclosure), 400 `VALIDATION_ERROR` / `INVALID_JSON`, and 413.
@@ -168,6 +169,14 @@ Conventions used by every contract below:
 | FEAT-07 edit/retire | FR-15, BR-13 | §2 r1 | `PATCH` edit exists (pre-Sprint 3 baseline, no UI); retire not started | — | Contract proposed |
 | FEAT-02 search/filter | FR-16 | §3 r1 | — | — | Contract proposed |
 | FEAT-06 summary | FR-17, BR-05 | §4 r1 | — | — | Contract proposed |
+
+### 6.1 Status update, 3 December (r1.2)
+
+The 29 November table above is kept unchanged as history.
+
+| Feature | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| FEAT-05 overdue (FR-13, BR-12) | DEV4952, #124, branch `feature/124-fr13-overdue` | TS-13-01 to 05 RED then GREEN; logs in `artifacts/sprint-3/feat05-overdue/` | Implemented and tested on the branch; awaiting yiiipunn's review, then `sprint-3-staging` |
 
 ## 7. Remaining work to 13 December
 

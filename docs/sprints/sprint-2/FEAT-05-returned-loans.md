@@ -8,6 +8,7 @@ Baseline: `sprint-2-staging` at `69d4963` (Sprint 1 + Lab 7 CR-01 release). Comp
 |---|---|---|
 | r1 | 2026-11-29 | First contract |
 | r1.1 | 2026-11-29 | Status refresh only, no requirement change: FEAT-04 contract r2 merged (#107), CI triggers merged (#110); §7 status column and the §9 CI line updated |
+| r2 | 2026-12-03 | FR-13 overdue (#124, `sprint-3-contracts.md` §1): the §4 borrower key set grows by exactly one key, `overdue: boolean`, derived at read time (BR-12). No other key, endpoint, status code or ordering changes. AC-05R-7 ("none is marked overdue") is now checked as `overdue: false` in TS-05R-06 |
 
 ## 1. Scope and requirement alignment
 
@@ -75,6 +76,7 @@ Borrower signs in / reloads / opens My loans
 | `returnedAt` | ISO-8601 UTC or `null` | `null` | set |
 | `returnCustodianId` | opaque UUID or `null` | `null` | set |
 | `status` | `"ACTIVE"` / `"RETURNED"` | `ACTIVE` | `RETURNED` |
+| `overdue` **(r2, FR-13)** | boolean, derived: `returnedAt === null && now > dueAt` | `true` only after `dueAt` | always `false` |
 | `asset` | `{ assetId, name }` | set | set |
 
 The JSON is unchanged from today's response (`loanDto` spreads exactly these `Loan` columns plus `asset`). FEAT-05 **fixes this key set as the contract**. The implementation builds the borrower response from this explicit allowlist instead of the column spread, so a future `Loan` column can't reach borrowers unnoticed.
