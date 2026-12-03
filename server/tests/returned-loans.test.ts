@@ -17,7 +17,7 @@ type Session = { id: string; username: string; cookie: string };
 let borrowerA: Session, borrowerB: Session, custodian: Session, otherCustodian: Session;
 
 /** Contract §4: the exact borrower loan key set, for list items and detail, active and returned. */
-const BORROWER_KEYS = ["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt", "id", "requestId",
+const BORROWER_KEYS = ["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt", "id", "overdue", "requestId",
   "returnCustodianId", "returnedAt", "status"];
 const HOUR = 3_600_000;
 
