@@ -1,6 +1,6 @@
 import { Prisma, RequestCloseReason, RequestStatus, type Loan } from "@prisma/client";
 import { ApiError } from "./api-error.js";
-import { activeLoanWhere, isBorrowable } from "./availability.js";
+import { activeLoanWhere, isBorrowable, isOverdue } from "./availability.js";
 import { loanMaxDays, requestLifecycleWrites } from "./config.js";
 import { prisma } from "./db.js";
 
@@ -52,8 +52,9 @@ export function isCheckoutConflict(error: unknown) {
   return error.code === "P2010" && (sqlState === "40001" || sqlState === "40P01");
 }
 
-export function loanDto<T extends Loan>(loan: T) {
-  return { ...loan, status: loan.returnedAt === null ? "ACTIVE" as const : "RETURNED" as const };
+/** FR-13 (sprint-3-contracts §1): `overdue` is derived from the loan and one clock reading per response, never stored. */
+export function loanDto<T extends Loan>(loan: T, now: Date = new Date()) {
+  return { ...loan, status: loan.returnedAt === null ? "ACTIVE" as const : "RETURNED" as const, overdue: isOverdue(loan, now) };
 }
 
 type BorrowerLoanRow = Pick<Loan, "id" | "requestId" | "assetId" | "borrowerId" | "checkoutCustodianId" | "checkedOutAt"
@@ -64,12 +65,14 @@ type BorrowerLoanRow = Pick<Loan, "id" | "requestId" | "assetId" | "borrowerId" 
  * spread, so a future Loan column or a joined person relation can never reach borrowers unnoticed. Custodian identity is
  * only the opaque checkoutCustodianId / returnCustodianId (accepted UAT-E03 field list); never a name or username.
  */
-export function borrowerLoanDto(loan: BorrowerLoanRow) {
+export function borrowerLoanDto(loan: BorrowerLoanRow, now: Date = new Date()) {
   return {
     id: loan.id, requestId: loan.requestId, assetId: loan.assetId, borrowerId: loan.borrowerId,
     checkoutCustodianId: loan.checkoutCustodianId, checkedOutAt: loan.checkedOutAt, dueAt: loan.dueAt,
     returnedAt: loan.returnedAt, returnCustodianId: loan.returnCustodianId,
     status: loan.returnedAt === null ? "ACTIVE" as const : "RETURNED" as const,
+    // FR-13 (FEAT-05 r2 key set): the only key added to the §4 allowlist; a boolean, never a person or a time.
+    overdue: isOverdue(loan, now),
     asset: { assetId: loan.asset.assetId, name: loan.asset.name },
   };
 }

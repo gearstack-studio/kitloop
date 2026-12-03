@@ -1,0 +1,96 @@
+
+ RUN  v5.1.0 C:/SE/kitloop-124/client
+
+ ❯ tests/overdue.test.tsx (3 tests | 2 failed) 216ms
+   ❯ FEAT-05 overdue badge and due date (3)
+     × TS-13-04 AC-13-3 [RED]: borrower sees "Overdue" on the overdue active loan only, and the due date on each 82ms
+     × TS-13-04 AC-13-3 [RED]: the custodian list shows the badge and puts overdue loans first, then dueAt ascending 126ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/overdue.test.tsx > FEAT-05 overdue badge and due date > TS-13-04 AC-13-3 [RED]: borrower sees "Overdue" on the overdue active loan only, and the due date on each
+TestingLibraryElementError: Unable to find an element with the text: Overdue. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<article[39m
+  [33mclass[39m=[32m"record"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<strong>[39m
+      [0mMirrorless camera[0m
+      [0m · [0m
+      [0mActive[0m
+    [36m</strong>[39m
+    [36m<small>[39m
+      [0mAS-L1[0m
+    [36m</small>[39m
+    [36m<small>[39m
+      [0mChecked out [0m
+      [0m20/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)[0m
+    [36m</small>[39m
+    [36m<small>[39m
+      [0mDue [0m
+      [0m25/11/2569 16 นาฬิกา 00 นาที 00 วินาที GMT+7 (Asia/Bangkok)[0m
+    [36m</small>[39m
+    [36m<details[39m
+      [33mclass[39m=[32m"record-ids"[39m
+    [36m>[39m
+      [36m<summary>[39m
+        [0mRecord IDs[0m
+      [36m</summary>[39m
+      [36m<small>[39m
+        [0mLoan [0m
+        [0mL1[0m
+      [36m</small>[39m
+      [36m<small>[39m
+        [0mRequest [0m
+        [0mreq-L1[0m
+      [36m</small>[39m
+    [36m</details>[39m
+  [36m</div>[39m
+[36m</article>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/overdue.test.tsx:25:51
+     23|   it('TS-13-04 AC-13-3 [RED]: borrower sees "Overdue" on the overdue a…
+     24|     render(<Loans loans={[activeTripod, overdueCamera, returnedLateLen…
+     25|     expect(within(recordFor('Mirrorless camera')).getByText('Overdue')…
+       |                                                   ^
+     26|     expect(within(recordFor('Carbon tripod')).queryByText('Overdue')).…
+     27|     expect(within(recordFor('Portrait lens')).queryByText('Overdue')).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/overdue.test.tsx > FEAT-05 overdue badge and due date > TS-13-04 AC-13-3 [RED]: the custodian list shows the badge and puts overdue loans first, then dueAt ascending
+AssertionError: expected [ Array(4) ] to deeply equal [ 'Mirrorless camera', …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "Mirrorless camera",
+-   "Field microphone",
+    "Light stand",
+    "Carbon tripod",
++   "Field microphone",
++   "Mirrorless camera",
+  ]
+
+ ❯ tests/overdue.test.tsx:40:8
+     38|     const items = within(screen.getByRole('region', { name: 'Active lo…
+     39|     expect(items.map(item => item.querySelector('strong')?.textContent…
+     40|       .toEqual(['Mirrorless camera', 'Field microphone', 'Light stand'…
+       |        ^
+     41|     expect(within(items[0]).getByText('Overdue')).toBeTruthy()
+     42|     expect(within(items[1]).getByText('Overdue')).toBeTruthy()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  16:07:30
+   Duration  2.76s (environment 75%, setup 12%, tests 9%, transform 4%, import 1%)
+

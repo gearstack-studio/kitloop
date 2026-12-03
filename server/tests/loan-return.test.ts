@@ -257,7 +257,7 @@ describe("FEAT-04 return: POST /api/loans/:id/return (PostgreSQL)", () => {
   it("TS-04R-17 AC-04R-12: after a return the borrower DTO keeps exactly the FEAT-05 section 4 key set", async () => {
     const { loanId } = await activeLoan();
     expect((await returnLoan(custodian, loanId)).status).toBe(200);
-    const keys = ["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt", "id", "requestId",
+    const keys = ["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt", "id", "overdue", "requestId",
       "returnCustodianId", "returnedAt", "status"];
     const mine = await request(app).get("/api/loans/mine").set("Cookie", borrower.cookie);
     const listed = mine.body.find((loan: { id: string }) => loan.id === loanId);

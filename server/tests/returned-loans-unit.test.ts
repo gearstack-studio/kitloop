@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { borrowerLoanDto } from "../src/checkout.js";
 
-const KEYS = ["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt", "id", "requestId",
+const KEYS = ["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt", "id", "overdue", "requestId",
   "returnCustodianId", "returnedAt", "status"];
 const base = {
   id: "11111111-1111-4111-8111-111111111111", requestId: "22222222-2222-4222-8222-222222222222", assetId: "CAM-01",

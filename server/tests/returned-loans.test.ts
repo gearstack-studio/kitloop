@@ -17,7 +17,7 @@ type Session = { id: string; username: string; cookie: string };
 let borrowerA: Session, borrowerB: Session, custodian: Session, otherCustodian: Session;
 
 /** Contract §4: the exact borrower loan key set, for list items and detail, active and returned. */
-const BORROWER_KEYS = ["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt", "id", "requestId",
+const BORROWER_KEYS = ["asset", "assetId", "borrowerId", "checkedOutAt", "checkoutCustodianId", "dueAt", "id", "overdue", "requestId",
   "returnCustodianId", "returnedAt", "status"];
 const HOUR = 3_600_000;
 
@@ -135,7 +135,9 @@ describe("FEAT-05 returned-loan readback (PostgreSQL)", () => {
     expect(await prisma.loan.findUniqueOrThrow({ where: { id: returned.id } })).toEqual(before);
   });
 
-  it("TS-05R-06 AC-05R-7 [PRES]: returns before, at and after dueAt read back RETURNED with the exact returnedAt and no overdue field", async () => {
+  // FR-13 (#124): before FR-13 "not marked overdue" was checked as "no overdue field". FR-13 adds the field, so AC-05R-7
+  // is now checked as `overdue: false` (sprint-3-contracts §1 AC-13-2), which is the stronger, explicit form.
+  it("TS-05R-06 AC-05R-7 [PRES]: returns before, at and after dueAt read back RETURNED with the exact returnedAt and overdue false", async () => {
     const dueAt = new Date(t0.getTime() + 48 * HOUR);
     const cases = [new Date(dueAt.getTime() - HOUR), dueAt, new Date(dueAt.getTime() + HOUR)];
     const rows = [];
@@ -145,7 +147,7 @@ describe("FEAT-05 returned-loan readback (PostgreSQL)", () => {
       const item = mine.body.find((loan: { id: string }) => loan.id === row.id);
       expect(item.status).toBe("RETURNED");
       expect(item.returnedAt).toBe(cases[i].toISOString());
-      expect(JSON.stringify(item)).not.toMatch(/overdue/i);
+      expect(item.overdue).toBe(false);
     }
   });
 });

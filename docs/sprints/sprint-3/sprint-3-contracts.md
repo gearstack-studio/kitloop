@@ -1,6 +1,6 @@
 # Sprint 3 contracts: FR-13, FR-15, FR-16, FR-17, and the remaining-work plan to 13 December
 
-Status: **Contract r1.1, 2026-11-29**. r1 was approved by DEV4952 and merged in #115 (`68f0cd7`) with four corrections, which r1.1 applies. Issue: #102 (Deliverable 2 Part C). Owner: yiiipunn. Reviewer: DEV4952. No test or code for these features exists yet, and none is written until this contract is reviewed and merged (the #107 M-5 rule).
+Status: **Contract r1.1, 2026-11-29**. r1 was approved by DEV4952 and merged in #115 (`68f0cd7`) with four corrections, which r1.1 applies. Issue: #102 (Deliverable 2 Part C). Owner: yiiipunn. Reviewer: DEV4952. No test or code for these features exists yet, and none is written until this contract is reviewed and merged (the #107 M-5 rule). **r1.2 (2026-12-03):** FR-13 is now implemented (#124, PR #130; §6.1), and its owner is DEV4952 with yiiipunn as reviewer. FR-15 to FR-17 status is unchanged.
 
 Baseline: `sprint-3-staging` at `8f03034`. That is Sprint 1, the Lab 7 CR-01 release, Sprint 2 FEAT-04 return (#108) and FEAT-05 readback (#112), and the CI triggers (#110). FR-14 asset creation is a separate contract owned by DEV4952: `FEAT-07-asset-create.md` r1.1, approved on #111. It is referenced here, not repeated.
 
@@ -8,6 +8,7 @@ Baseline: `sprint-3-staging` at `8f03034`. That is Sprint 1, the Lab 7 CR-01 rel
 | --- | --- | --- |
 | r1 | 2026-11-29 | First contract for FR-13, FR-15, FR-16 and FR-17, plus the Sprint 3 status table and remaining-work plan |
 | r1.1 | 2026-11-29 | DEV4952's review of #115: (1) §7 states the exam-period deviation from plan.md's mitigation honestly; (2) FR-14 target 29 Nov as the D2 Part C workflow; (3) FR-13 sort is client-only, and the affected tests are named; (4) FR-17's two endpoints are described separately |
+| r1.2 | 2026-12-03 | Status only, no contract wording change: §6.1 records FR-13 implemented and tested (#124). FR-13 owner moves from yiiipunn to DEV4952 (final-delivery split, #124); yiiipunn reviews. Disclosed deviations from §1: (a) two more existing key-set assertions needed the new key besides those listed (TS-05R-06 in GREEN, e2e spec 10 step 5); (b) TS-13-05 (e2e spec 12) was written in the GREEN commit, not the RED commit (§6.1) |
 
 Conventions used by every contract below:
 - **Errors:** the existing envelope `{ error: { code, message, fields? } }`. The status codes are 401 `UNAUTHENTICATED`, 403 `FORBIDDEN` / `FORBIDDEN_ORIGIN` / `INVALID_CSRF`, 404 `NOT_FOUND` (no disclosure), 400 `VALIDATION_ERROR` / `INVALID_JSON`, and 413.
@@ -169,6 +170,16 @@ Conventions used by every contract below:
 | FEAT-02 search/filter | FR-16 | §3 r1 | — | — | Contract proposed |
 | FEAT-06 summary | FR-17, BR-05 | §4 r1 | — | — | Contract proposed |
 
+### 6.1 Status update, 3 December (r1.2)
+
+The 29 November table above is kept unchanged as history.
+
+| Feature | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| FEAT-05 overdue (FR-13, BR-12) | DEV4952, #124, branch `feature/124-fr13-overdue`, PR #130 | TS-13-01 to 04: RED in `dffa42b`, then GREEN in `e79a83f`. **TS-13-05 (e2e spec 12) was first committed in GREEN `e79a83f` and has no RED log from this branch**; yiiipunn ran it on `dffa42b` during review and it failed because the badge was missing. Logs in `artifacts/sprint-3/feat05-overdue/` | Implemented and tested on the branch; reviewed by yiiipunn on PR #130 (approve with observations) |
+
+Known limitation (FR-13): overdue is computed when loans are read. A page left open does not change the badge when `dueAt` passes; it appears after the next reload or loan refresh. The checkout and return responses also carry `overdue` through `loanDto`, and it is always `false` there.
+
 ## 7. Remaining work to 13 December
 
 Target dates are the day the feature PR is merged into `sprint-3-staging`.
@@ -181,7 +192,7 @@ Target dates are the day the feature PR is merged into `sprint-3-staging`.
 | ID | Remaining AC / verification | Achieved now | Owner | Dependency | Target |
 | --- | --- | --- | --- | --- | --- |
 | FR-14 | AC-14-1 to 8; TS-14-01 to 15; production verification | Contract approved (#111); implementation PR #118 (review: changes requested) | DEV4952 | #113 (done, CI available) | **29 Nov**: the D2 Part C workflow |
-| FR-13 | AC-13-1 to 4; TS-13-01 to 05 | Contract r1 | yiiipunn | FEAT-05 revision of the borrower key set | 3 Dec |
+| FR-13 | AC-13-1 to 4; TS-13-01 to 05 | Contract r1; implemented in PR #130 (r1.2) | DEV4952 (r1.2; was yiiipunn) | FEAT-05 revision of the borrower key set | 3 Dec |
 | FR-15 | AC-15-1 to 6; TS-15-01 to 08; enum migration review | Contract r1; `PATCH` baseline | DEV4952 (edit), yiiipunn (retire) | FR-14 merged; migration review | 6 Dec |
 | FR-16 | AC-16-1 to 4; TS-16-01 to 05 | Contract r1 | yiiipunn | none | 7 Dec |
 | FR-17 | AC-17-1 to 4; TS-17-01 to 05 | Contract r1 | DEV4952 | FR-15 retire (for the retired bucket) | 9 Dec |
