@@ -90,6 +90,16 @@ describe("FEAT-05 overdue status (PostgreSQL, FR-13 / BR-12)", () => {
     expect(findIn(active.body, returnedLate.id)).toBeUndefined();
   });
 
+  it("TS-13-02 contract §1 [PRES] (review on #130): /loans/active keeps checkedOutAt-descending order; overdue-first is client-only", async () => {
+    const active = await getAs(custodian, "/loans/active");
+    const times = (active.body as { checkedOutAt: string }[]).map(loan => Date.parse(loan.checkedOutAt));
+    expect(times.length).toBeGreaterThanOrEqual(2);
+    expect(times).toEqual([...times].sort((a, b) => b - a));
+    // The fixtures differ from the overdue-first order: `future` was checked out later, so the API lists it first.
+    const ids = (active.body as { id: string }[]).map(loan => loan.id);
+    expect(ids.indexOf(future.id)).toBeLessThan(ids.indexOf(pastDue.id));
+  });
+
   it("TS-13-02 AC-13-1/2 [RED]: /loans/:id gives the same overdue value to the borrower and the custodian", async () => {
     for (const [loan, expected] of [[pastDue, true], [future, false], [returnedLate, false]] as const) {
       for (const who of [borrowerA, custodian]) {

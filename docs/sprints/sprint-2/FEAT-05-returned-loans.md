@@ -111,7 +111,7 @@ The JSON is unchanged from today's response (`loanDto` spreads exactly these `Lo
 | Query string on `/loans/mine` | ignored (unchanged; not part of FR-11) |
 
 **Boundaries:**
-- A loan returned **before**, **at** or **after** `dueAt` is RETURNED with its stored `returnedAt`. FEAT-05 never shows overdue (FR-13 is Sprint 3).
+- A loan returned **before**, **at** or **after** `dueAt` is RETURNED with its stored `returnedAt`. FEAT-05 never shows overdue (FR-13 is Sprint 3). **r2:** since FR-13 (#124), each of these reads back `overdue: false` and shows no "Overdue" badge.
 - `returnedAt` and `returnCustodianId` are both null (active) or both set (returned), as enforced by the CHECK constraint. The UI treats `returnedAt` as the source of truth.
 
 ## 6. Acceptance criteria
@@ -159,7 +159,7 @@ PRES = should already pass at `69d4963` (preserved or newly covered behaviour, r
 | TS-05R-03 | Unit | `borrowerLoanDto(row)` for an active and a returned row, including a row with an extra column | exact §4 keys; extra column dropped | 3 | RED (function does not exist) | `server/tests/returned-loans-unit.test.ts` |
 | TS-05R-04 | API/DB | Borrower B has an active and a returned loan; borrower A lists and reads both B IDs, an unknown UUID and `not-a-uuid` | B's loans absent from A's list; 404 ×4 | 4 | PRES | `server/tests/returned-loans.test.ts` |
 | TS-05R-05 | API/DB | Anonymous list and detail; custodian `/loans/mine` | 401, 401; 403; rows unchanged | 5 | PRES | same |
-| TS-05R-06 | API/DB | Returned loans with `returnedAt` before, equal to and after `dueAt` | all RETURNED with their exact `returnedAt`; no overdue field | 7 | PRES | same |
+| TS-05R-06 | API/DB | Returned loans with `returnedAt` before, equal to and after `dueAt` | all RETURNED with their exact `returnedAt`; no overdue field (r1); **r2:** `overdue: false` | 7 | PRES | same |
 | TS-05R-07 | System (local Docker) | Returned loan fixture; `docker compose restart api`; borrower GET | identical values before and after restart | 6 | PRES | `artifacts/deliverable-2/part-b/feat05-restart-readback.mjs` (evidence script) |
 | TS-05R-08 | Client (jsdom, mocked HTTP) | Borrower; `/loans/mine` returns 2 active + 2 returned | "Active loans (2)", "Returned loans (2)"; "Active"/"Returned" labels; returned items show `Returned <local time>`, newest return first | 8 | RED | `client/tests/returned-loans.test.tsx` |
 | TS-05R-09 | Client | Borrower with `[]`; with returned only | both empty messages; "No active loans." + returned group | 8 | RED | same |
