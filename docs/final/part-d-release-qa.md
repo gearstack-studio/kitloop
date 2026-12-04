@@ -11,8 +11,8 @@ Owner: DEV4952. Reviewer: yiiipunn. Earlier record: the D2 change and defect reg
 | FR-13 overdue (#124, PR #130) | merged into `sprint-3-staging` (`93c0964`) |
 | FR-15 edit and retire (#125, PR #132) | merged (`788ccc5`) |
 | FR-16 search and filter (#126, PR #133) | merged (`1fe039d`) |
-| FR-17 inventory summary (#126, PR #137) | open, waiting for review |
-| #131 bootstrap transaction wait (PR #136) | open, waiting for review |
+| FR-17 inventory summary (#126, PR #137) | open; review fixes pushed, re-review requested |
+| #131 bootstrap transaction wait (PR #136) | open; review fixes pushed (`972562d`), re-review requested |
 | This draft and the README/setup update (this PR) | open |
 | Required CI green on the `sprint-3-staging` head | PENDING-FINAL |
 
@@ -60,7 +60,7 @@ Source: **REV** = teammate PR review; **DEV** = found by the developer while tes
 
 | ID | Source | Finding | Affected | Severity | Decision | Status | Fix | Re-test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DEF-S3-01 [#131](https://github.com/gearstack-studio/kitloop/issues/131) | DEV (#130 verification), confirmed REV | A concurrent bootstrap on a slow connection failed with P2028, because Prisma's default 2 s `maxWait` expired | Production bootstrap; NFR-09 test evidence | Low (rerun is safe; bootstrap is idempotent) | Fix: `maxWait` 15 s | Fix in review | PR #136: RED `346af26`, GREEN `1c8d168` | Local: bootstrap 7/7 four times in a row; server 266/266. Final: PENDING-FINAL |
+| DEF-S3-01 [#131](https://github.com/gearstack-studio/kitloop/issues/131) | DEV (#130 verification), confirmed REV | A concurrent bootstrap on a slow connection failed with P2028, because Prisma's default 2 s `maxWait` expired | Production bootstrap; NFR-09 test evidence | Low (rerun is safe; bootstrap is idempotent) | Fix: `maxWait` 10 s, the same as Prisma's default `pool_timeout`, which also ends a pool wait (P2024). The reviewer measured this on #136 | Fix in review | PR #136: RED `346af26`, GREEN `1c8d168` (15 s), review fix `972562d` (10 s) | Local on `972562d`: bootstrap 7/7; server 266/266. Final: PENDING-FINAL |
 | DEF-S3-02 | REV (PR #132 F-01, MAJOR) | The FR-15 migration rollback note said an older release keeps working after the first retire. In fact it fails to read `ASSET_RETIRED` requests (500) | NFR-08 rollback procedure; FR-15 | Major (documentation of a release procedure) | Fix: correct the note and add a pre-rollback check query | Resolved | `a50a111` (#132, merged `788ccc5`) | Reviewer verified on a disposable database |
 | DEF-S3-03 | REV (PR #132 F-04) | Retire then checkout under contention returned `CHECKOUT_CONFLICT` instead of the contracted `ASSET_UNAVAILABLE`; no wrong state | FR-15, BR-13 error contract | Minor | Fix: re-read the asset after P2034 | Resolved | RED `9967823`, GREEN `a50a111` | PASS in `server/tests/asset-maintenance.test.ts` |
 | DEF-S3-04 | REV (PR #132 F-05) | "My inventory" Edit/Retire buttons were 155–300 px tall at 375/320 px widths | FR-15 UI, usability | Minor | Fix: size action groups to their content on narrow screens | Resolved | `a50a111` | Reviewer re-check on #132 |
