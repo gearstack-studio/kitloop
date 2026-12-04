@@ -24,6 +24,13 @@ function EditAsset({ asset, description, busy, onEdit, onClose }: {
 }) {
   const [draft, setDraft] = useState<AssetEdit>({ name: asset.name, category: asset.category, description })
   const [fields, setFields] = useState<Partial<Record<keyof AssetEdit, string>>>({})
+  const form = useRef<HTMLFormElement>(null)
+  // PR #132 review: focus Name when the form opens, and the first invalid field after a rejected save.
+  useEffect(() => { form.current?.querySelector<HTMLInputElement>('input')?.focus() }, [])
+  useEffect(() => {
+    const first = inputs.find(({ key }) => fields[key])
+    if (first) (form.current?.elements.namedItem(first.key) as HTMLElement | null)?.focus()
+  }, [fields])
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (busy) return
@@ -32,11 +39,12 @@ function EditAsset({ asset, description, busy, onEdit, onClose }: {
     if ('fields' in result) setFields(result.fields)
     else onClose()
   }
-  return <form className="asset-create-form" aria-label={`Edit ${labelOf(asset)}`} onSubmit={submit} noValidate>
+  return <form ref={form} className="asset-create-form" aria-label={`Edit ${labelOf(asset)}`} onSubmit={submit} noValidate
+    onKeyDown={event => { if (event.key === 'Escape' && !busy) { event.preventDefault(); onClose() } }}>
     {inputs.map(({ key, label, max }) => {
       const id = `asset-edit-${asset.assetId}-${key}`
       const common = {
-        id, value: draft[key], maxLength: max, required: true, disabled: busy,
+        id, name: key, value: draft[key], maxLength: max, required: true, disabled: busy,
         'aria-invalid': fields[key] ? true : undefined, 'aria-describedby': fields[key] ? `${id}-error` : undefined,
         onChange: (event: { target: { value: string } }) => setDraft(current => ({ ...current, [key]: event.target.value })),
       }
@@ -81,6 +89,13 @@ export default function Inventory({ assets, status, onRetry, descriptions, busy,
   onEdit: (asset: InventoryAsset, edit: AssetEdit) => Promise<AssetEditResult>; onRetire: (asset: InventoryAsset) => void
 }) {
   const [editing, setEditing] = useState<string | null>(null)
+  // PR #132 review: closing the edit form (Escape, Cancel or a successful save) returns focus to its Edit button.
+  const editButtons = useRef<Record<string, HTMLButtonElement | null>>({})
+  const restoreFocus = useRef<string | null>(null)
+  useEffect(() => {
+    if (editing === null && restoreFocus.current) { editButtons.current[restoreFocus.current]?.focus(); restoreFocus.current = null }
+  }, [editing])
+  const close = (assetId: string) => { restoreFocus.current = assetId; setEditing(null) }
   return <section className="panel" aria-labelledby="inventory-heading" aria-busy={status === 'loading'}>
     <div className="section-heading"><h2 id="inventory-heading">My inventory</h2>
       {status === 'ready' && <span>{assets.length} assets</span>}</div>
@@ -94,9 +109,9 @@ export default function Inventory({ assets, status, onRetry, descriptions, busy,
           {asset.assetState === 'RETIRED' && <small>Retired assets are not borrowable and cannot be edited here.</small>}
         </div>
         {asset.assetState !== 'RETIRED' && (editing === asset.assetId
-          ? <EditAsset asset={asset} description={descriptions[asset.assetId] ?? ''} busy={busy} onEdit={onEdit} onClose={() => setEditing(null)} />
+          ? <EditAsset asset={asset} description={descriptions[asset.assetId] ?? ''} busy={busy} onEdit={onEdit} onClose={() => close(asset.assetId)} />
           : <div className="request-actions">
-            <button type="button" disabled={busy} aria-label={`Edit details for ${labelOf(asset)}`} onClick={() => setEditing(asset.assetId)}>Edit details</button>
+            <button type="button" ref={element => { editButtons.current[asset.assetId] = element }} disabled={busy} aria-label={`Edit details for ${labelOf(asset)}`} onClick={() => setEditing(asset.assetId)}>Edit details</button>
             {asset.assetState === 'AVAILABLE' && <RetireAsset asset={asset} busy={busy} onRetire={onRetire} />}
           </div>)}
       </article>)}</div>)}

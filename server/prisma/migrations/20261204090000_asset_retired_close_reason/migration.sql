@@ -2,8 +2,17 @@
 -- Additive only: no rows are rewritten. ADD VALUE is allowed inside the migration transaction because the new label
 -- is not used in the same transaction (PostgreSQL 12+), as in 20261121090000_request_lifecycle.
 --
--- Rollback note: PostgreSQL cannot drop an enum value. Rolling the application back to a release without FR-15 is safe
--- while no row uses ASSET_RETIRED (check: SELECT count(*) FROM "BorrowRequest" WHERE "closeReason" = 'ASSET_RETIRED').
--- If rows exist, keep this migration and roll back the application only: the older client renders an unknown reason as
--- its raw code, and the older server never writes or validates against it (custodian decline reasons are an allowlist).
+-- Rollback note (corrected after PR #132 review F-01, verified by the reviewer on a disposable database):
+-- PostgreSQL cannot drop an enum value, so this migration is never reverted; only the application can be rolled back.
+--  * Before the first retirement (no row uses ASSET_RETIRED): rolling the application back to a release without FR-15
+--    is safe.
+--  * After the first retirement it is NOT safe. A release whose Prisma schema lacks ASSET_RETIRED fails on the SERVER
+--    when it reads such a request ("Value 'ASSET_RETIRED' not found in enum 'RequestCloseReason'"): GET
+--    /api/requests/mine and GET /api/requests/:id return 500 for the affected borrowers and custodians. The rollback
+--    target must then be a build whose Prisma schema already contains ASSET_RETIRED (for example a revert of the FR-15
+--    code that keeps this enum value in schema.prisma), or a separately reviewed data step must first rewrite those
+--    rows (for example to closeReason EQUIPMENT_UNAVAILABLE, keeping status DECLINED) before the older release starts.
+-- Check before any rollback:
+--   SELECT count(*) FROM "BorrowRequest" WHERE "closeReason" = 'ASSET_RETIRED';
+--   > 0 means the previous release fails when it reads these requests; use one of the two options above.
 ALTER TYPE "RequestCloseReason" ADD VALUE IF NOT EXISTS 'ASSET_RETIRED';

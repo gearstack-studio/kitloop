@@ -61,6 +61,28 @@ describe('FR-15 My inventory panel (component)', () => {
     await vi.waitFor(() => expect(screen.queryByRole('form')).toBeNull())
   })
 
+  it('TS-15-07 AC-15-6 (PR #132 review observation): the edit form manages focus: Name on open, Escape/Cancel/save restore Edit, error focuses the first invalid field', async () => {
+    const onEdit = vi.fn<(asset: InventoryAsset, edit: unknown) => Promise<{ ok: true } | { ok: false; fields: Record<string, string> }>>()
+      .mockResolvedValueOnce({ ok: false, fields: { category: 'Enter a category (up to 100 characters)', description: 'Enter a description (up to 1000 characters)' } })
+      .mockResolvedValueOnce({ ok: true })
+    renderInventory({ onEdit })
+    const edit = () => screen.getByRole('button', { name: 'Edit details for Field camera, KL-CAM-001' })
+    await userEvent.click(edit())
+    expect(document.activeElement).toBe(screen.getByLabelText('Name'))
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('form')).toBeNull()
+    expect(document.activeElement).toBe(edit())
+    await userEvent.click(edit())
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(document.activeElement).toBe(edit())
+    await userEvent.click(edit())
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+    await vi.waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText('Category')))
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+    await vi.waitFor(() => expect(screen.queryByRole('form')).toBeNull())
+    expect(document.activeElement).toBe(edit())
+  })
+
   it('TS-15-07 AC-15-6 [RED]: Retire is two-step: focus moves to confirm; Escape and Keep cancel and restore focus', async () => {
     const props = renderInventory()
     const retire = screen.getByRole('button', { name: 'Retire Field camera, KL-CAM-001' })

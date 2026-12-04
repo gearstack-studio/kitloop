@@ -19,3 +19,19 @@ Environment: Windows 11, Node 26.13.1, PostgreSQL 16 (disposable Docker test dat
 Stability: `server/tests/asset-maintenance.test.ts`, including both x10 concurrency tests, also passed 3 more times in a row (14/14 each) before the full run.
 
 Test changes outside the new files: nine existing client tests with strict fetch mocks answer the new custodian `GET /api/inventory/assets` with `[]` (RED commit). No assertion was changed.
+
+## Review fixes (PR #132, yiiipunn review 6189075919)
+
+| Log | Commit | Command | Result |
+| --- | --- | --- | --- |
+| `40-review-f04-red.log` | `9967823` (RED, test only) | `server: npx vitest run tests/asset-maintenance.test.ts -t "F-04"` | 1 failed: expected `ASSET_UNAVAILABLE`, received `CHECKOUT_CONFLICT` (deterministic: a test transaction holds the asset lock and retires while the checkout waits) |
+| `41-review-editfocus-red.log` | before the fix (uncommitted test) | `client: npx vitest run tests/asset-maintenance.test.tsx` | 1 failed: focus stays on `<body>` when the edit form opens |
+| `50-review-server-test.log` | review GREEN | `server: npx vitest run` | 264 passed / 1 failed (#131 bootstrap timeout, unrelated) |
+| `51-review-server-build.log` | review GREEN | `server: npm run build` | exit 0 |
+| `52-review-client-test.log` | review GREEN | `client: npx vitest run` | 141 passed |
+| `53-review-client-lint.log` / `54-review-client-build.log` | review GREEN | `client: npm run lint` / `npm run build` | exit 0 / exit 0 |
+| `55-review-f05-mobile-measure.log` | review GREEN | Chromium measurement of one inventory record | Edit button 172px → 27px at 375/320px; 1280px unchanged |
+| `56-review-playwright-default.log` | review GREEN | `e2e: npx playwright test` | 110 passed, 2 skipped (by design), 0 failed; spec 13 5/5 |
+| `57-review-playwright-quota.log` | review GREEN | `e2e: npx playwright test -c playwright.quota.config.ts` | 7 passed |
+
+F-01 (migration rollback note) and F-02 (request-vs-retire explanation) are documentation fixes: the migration header, `asset-maintenance.ts`, `borrow-requests.ts` and contract r1.4 §6.2. The migration's SQL statement is unchanged; only its comment header changed. It has never been applied outside local and test databases.

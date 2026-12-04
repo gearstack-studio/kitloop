@@ -81,8 +81,13 @@ const hasActiveLoan = () =>
  * Retire an assigned asset (FR-15, BR-13), following contract §2 and SDS §5.6. Read Committed, like return: every
  * statement after the lock sees the latest committed state.
  *  1. scope check (else 404);  2. lock the Asset row FOR UPDATE: the same Asset-first order as checkout and return, so
- *  they serialize. FOR UPDATE also conflicts with the FOR KEY SHARE lock a concurrent request insert takes through its
- *  foreign key, so a request being submitted either commits first (and is declined in step 7) or fails;
+ *  they serialize. A concurrent request submission (borrow-requests.ts) is covered in two ways (PR #132 review F-02):
+ *   - its insert overlaps this lock: FOR UPDATE conflicts with the FOR KEY SHARE lock the insert takes through its
+ *     foreign key, so the request either commits first (and is declined in step 7) or waits and then fails;
+ *   - no lock overlaps (it read the asset, this retire committed, then it inserts): only its **Serializable** isolation
+ *     protects BR-13. The FK FOR KEY SHARE on a row changed after its snapshot raises 40001 (Prisma P2034), the
+ *     submission retries, re-reads the retired asset and answers 409 ASSET_UNAVAILABLE. At Read Committed this schedule
+ *     would leave a PENDING request on a retired asset (reproduced by the reviewer with the level lowered);
  *  3. re-check scope under the lock;  4. already retired → 409;  5. an active loan → 409;  6. set retiredAt;
  *  7. decline every PENDING request for the asset with ASSET_RETIRED, closed by the actor.
  */
