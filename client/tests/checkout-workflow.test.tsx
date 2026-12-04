@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from '../src/App'
 
@@ -64,7 +64,8 @@ describe('Custodian checkout app workflow (mocked HTTP)', () => {
     await submit()
     await screen.findByText('Loan L1')
     expect(screen.getByText('CAM-01 · ACTIVE')).toBeTruthy()
-    expect(screen.getByText('Checked out')).toBeTruthy()
+    // FR-17 (#126): the Inventory summary also has a "Checked out" label, so the availability check is scoped to the catalog.
+    expect(within(screen.getByRole('region', { name: 'Equipment catalog' })).getByText('Checked out')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Check out' })).toBeNull()
     expect(screen.getByText(/Checkout recorded. Request CHECKED_OUT/)).toBeTruthy()
     expect(posts).toBe(1)

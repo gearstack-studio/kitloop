@@ -663,3 +663,12 @@
   .record .request-actions { flex: none; }
   .record .asset-create-form { width: 100%; }
 }
+
+/* FR-17 inventory summary: four labelled counts in a row; two columns on narrow screens. */
+.inventory-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+.inventory-summary-count { display: grid; gap: var(--space-1); padding: var(--space-3); border: 1px solid var(--kl-border); border-radius: var(--radius-control); background: var(--kl-surface); }
+.inventory-summary-count dt { font-size: 13px; color: var(--color-text-muted); }
+.inventory-summary-count dd { margin: 0; font-size: 24px; font-weight: 600; color: var(--kl-text); }
+@media (max-width: 700px) {
+  .inventory-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

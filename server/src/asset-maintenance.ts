@@ -119,3 +119,14 @@ export async function inventoryAssets(custodianId: string) {
   return rows.map(row => ({ assetId: row.assetId, name: row.name, category: row.category,
     assetState: assetState({ retiredAt: row.retiredAt, activeLoanCount: row._count.loans }) }));
 }
+
+/**
+ * FEAT-06 inventory summary (FR-17, BR-05; contract §4). Each of the caller's assigned assets is classified once, from the
+ * same rows and the same assetState as GET /api/inventory/assets, so the counts always agree with that list (AC-17-1)
+ * and total = available + checkedOut + retired by construction.
+ */
+export async function inventorySummary(custodianId: string) {
+  const assets = await inventoryAssets(custodianId);
+  const count = (state: string) => assets.filter(asset => asset.assetState === state).length;
+  return { total: assets.length, available: count("AVAILABLE"), checkedOut: count("CHECKED_OUT"), retired: count("RETIRED") };
+}
