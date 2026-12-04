@@ -147,6 +147,16 @@ export async function checkoutRequest(custodianId: string, requestId: string, in
     return loanDto(loan);
   } catch (error) {
     if (isCheckoutConflict(error)) {
+      // FR-15 (#125, PR #132 review F-04): a checkout that queued on the asset lock while the asset was retired loses
+      // with 40001. The aborted transaction wrote nothing; re-read the committed state so the caller gets the contracted
+      // BR-13 answer (ASSET_UNAVAILABLE) instead of a generic conflict. The read is scoped like the checkout itself.
+      const current = await prisma.borrowRequest.findFirst({
+        where: { id: requestId, asset: { custodianAssets: { some: { custodianId } } } },
+        select: { asset: { select: { retiredAt: true } } },
+      });
+      if (current?.asset.retiredAt) {
+        throw new ApiError(409, "ASSET_UNAVAILABLE", "Equipment is unavailable. Refresh the pending requests.");
+      }
       throw new ApiError(409, "CHECKOUT_CONFLICT", "Another checkout changed this equipment. Refresh before trying again.");
     }
     throw error;

@@ -37,6 +37,9 @@ export async function createBorrowRequest(borrowerId: string, assetId: string) {
   const quotaEnabled = borrowingQuota(process.env);
   // Retry serialization conflicts: different borrowers may both submit pending
   // requests. A conflict must not accidentally turn a request into a reservation.
+  // BR-13 / FR-15 (PR #132 review F-02): Serializable is REQUIRED here, not only for the quota. If an asset is retired
+  // between this transaction's read of retiredAt and its insert, only the Serializable snapshot rule (the FK lock on a
+  // row changed after the snapshot raises 40001) makes it retry and answer ASSET_UNAVAILABLE. Do not lower it.
   for (let attempt = 0; ; attempt++) {
     try {
       return await prisma.$transaction(async tx => {

@@ -1,0 +1,1622 @@
+# RED client TS-16-04 at 8a5bdce46808ed467db324a097a25c31027e6a0a + uncommitted test file; 2026-12-04T19:58:21+07:00
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-worktrees/feature-126-fr16/client
+
+ ❯ tests/catalog-search.test.tsx (7 tests | 7 failed) 1712ms
+   ❯ FR-16 catalog search and filter UI (mocked HTTP) (7)
+     × TS-16-04 [RED]: shows a search box, a category list built from the unfiltered catalog, and an availability filter 249ms
+     × TS-16-04 [RED]: typing is debounced into one server query, and the URL keeps it 93ms
+     × TS-16-04 [RED]: category and availability apply at once and combine with the search text (AND) 95ms
+     × TS-16-04 [RED]: a reload with URL parameters restores the controls and the filtered results 1020ms
+     × TS-16-04 [RED]: invalid URL parameters are ignored, never sent 83ms
+     × TS-16-04 [RED]: no match shows the empty message with Clear filters, which restores the full catalog and URL 87ms
+     × TS-16-04 [RED]: a late response for an older query never overwrites newer results 83ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/catalog-search.test.tsx > FR-16 catalog search and filter UI (mocked HTTP) > TS-16-04 [RED]: shows a search box, a category list built from the unfiltered catalog, and an availability filter
+TestingLibraryElementError: Unable to find an accessible element with the role "searchbox" and name "Search equipment"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Equipment catalog":
+  [36m<h2[39m
+    [33mid[39m=[32m"catalog-heading"[39m
+  [36m/>[39m
+
+  --------------------------------------------------list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Mirrorless camera":
+  [36m<h3 />[39m
+
+  Name "Field camera":
+  [36m<h3 />[39m
+
+  Name "Field microphone":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Request to borrow Mirrorless camera, KL-CAM-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Field camera, KL-CAM-002 is checked out and cannot be requested":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Request to borrow Field microphone, KL-MIC-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-busy[39m=[32m"false"[39m
+  [33maria-labelledby[39m=[32m"catalog-heading"[39m
+  [33mclass[39m=[32m"panel catalog"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"section-heading"[39m
+  [36m>[39m
+    [36m<h2[39m
+      [33mid[39m=[32m"catalog-heading"[39m
+    [36m>[39m
+      [0mEquipment catalog[0m
+    [36m</h2>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"catalog-count"[39m
+    [36m>[39m
+      [0m3[0m
+      [0m [0m
+      [0massets[0m
+    [36m</span>[39m
+  [36m</div>[39m
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mMirrorless camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mBody[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"unavailable"[39m
+          [36m>[39m
+            [0mChecked out[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mRugged body[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-002[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mAudio[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField microphone[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mShotgun mic[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-MIC-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+  [36m</ul>[39m
+[36m</section>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ search tests/catalog-search.test.tsx:46:40
+     44| const catalog = () => screen.getByRole('region', { name: 'Equipment ca…
+     45| const shown = () => within(catalog()).queryAllByRole('article').map(ca…
+     46| const search = () => within(catalog()).getByRole('searchbox', { name: …
+       |                                        ^
+     47| const category = () => within(catalog()).getByRole('combobox', { name:…
+     48| const availability = () => within(catalog()).getByRole('combobox', { n…
+ ❯ tests/catalog-search.test.tsx:54:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/catalog-search.test.tsx > FR-16 catalog search and filter UI (mocked HTTP) > TS-16-04 [RED]: typing is debounced into one server query, and the URL keeps it
+TestingLibraryElementError: Unable to find an accessible element with the role "searchbox" and name "Search equipment"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Equipment catalog":
+  [36m<h2[39m
+    [33mid[39m=[32m"catalog-heading"[39m
+  [36m/>[39m
+
+  --------------------------------------------------list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Mirrorless camera":
+  [36m<h3 />[39m
+
+  Name "Field camera":
+  [36m<h3 />[39m
+
+  Name "Field microphone":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Request to borrow Mirrorless camera, KL-CAM-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Field camera, KL-CAM-002 is checked out and cannot be requested":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Request to borrow Field microphone, KL-MIC-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-busy[39m=[32m"false"[39m
+  [33maria-labelledby[39m=[32m"catalog-heading"[39m
+  [33mclass[39m=[32m"panel catalog"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"section-heading"[39m
+  [36m>[39m
+    [36m<h2[39m
+      [33mid[39m=[32m"catalog-heading"[39m
+    [36m>[39m
+      [0mEquipment catalog[0m
+    [36m</h2>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"catalog-count"[39m
+    [36m>[39m
+      [0m3[0m
+      [0m [0m
+      [0massets[0m
+    [36m</span>[39m
+  [36m</div>[39m
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mMirrorless camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mBody[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"unavailable"[39m
+          [36m>[39m
+            [0mChecked out[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mRugged body[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-002[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mAudio[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField microphone[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mShotgun mic[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-MIC-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+  [36m</ul>[39m
+[36m</section>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ search tests/catalog-search.test.tsx:46:40
+     44| const catalog = () => screen.getByRole('region', { name: 'Equipment ca…
+     45| const shown = () => within(catalog()).queryAllByRole('article').map(ca…
+     46| const search = () => within(catalog()).getByRole('searchbox', { name: …
+       |                                        ^
+     47| const category = () => within(catalog()).getByRole('combobox', { name:…
+     48| const availability = () => within(catalog()).getByRole('combobox', { n…
+ ❯ tests/catalog-search.test.tsx:63:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/catalog-search.test.tsx > FR-16 catalog search and filter UI (mocked HTTP) > TS-16-04 [RED]: category and availability apply at once and combine with the search text (AND)
+TestingLibraryElementError: Unable to find an accessible element with the role "combobox" and name "Category"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Equipment catalog":
+  [36m<h2[39m
+    [33mid[39m=[32m"catalog-heading"[39m
+  [36m/>[39m
+
+  --------------------------------------------------list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Mirrorless camera":
+  [36m<h3 />[39m
+
+  Name "Field camera":
+  [36m<h3 />[39m
+
+  Name "Field microphone":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Request to borrow Mirrorless camera, KL-CAM-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Field camera, KL-CAM-002 is checked out and cannot be requested":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Request to borrow Field microphone, KL-MIC-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-busy[39m=[32m"false"[39m
+  [33maria-labelledby[39m=[32m"catalog-heading"[39m
+  [33mclass[39m=[32m"panel catalog"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"section-heading"[39m
+  [36m>[39m
+    [36m<h2[39m
+      [33mid[39m=[32m"catalog-heading"[39m
+    [36m>[39m
+      [0mEquipment catalog[0m
+    [36m</h2>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"catalog-count"[39m
+    [36m>[39m
+      [0m3[0m
+      [0m [0m
+      [0massets[0m
+    [36m</span>[39m
+  [36m</div>[39m
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mMirrorless camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mBody[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"unavailable"[39m
+          [36m>[39m
+            [0mChecked out[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mRugged body[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-002[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mAudio[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField microphone[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mShotgun mic[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-MIC-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+  [36m</ul>[39m
+[36m</section>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ category tests/catalog-search.test.tsx:47:42
+     45| const shown = () => within(catalog()).queryAllByRole('article').map(ca…
+     46| const search = () => within(catalog()).getByRole('searchbox', { name: …
+     47| const category = () => within(catalog()).getByRole('combobox', { name:…
+       |                                          ^
+     48| const availability = () => within(catalog()).getByRole('combobox', { n…
+     49|
+ ❯ tests/catalog-search.test.tsx:73:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/catalog-search.test.tsx > FR-16 catalog search and filter UI (mocked HTTP) > TS-16-04 [RED]: a reload with URL parameters restores the controls and the filtered results
+AssertionError: expected [ 'KL-CAM-001', 'KL-CAM-002', …(1) ] to deeply equal [ 'KL-MIC-001' ]
+
+- Expected
++ Received
+
+  [
++   "KL-CAM-001",
++   "KL-CAM-002",
+    "KL-MIC-001",
+  ]
+
+ ❯ tests/catalog-search.test.tsx:88:44
+     86|     window.history.replaceState(null, '', '/dashboard?q=field&category…
+     87|     render(<App />)
+     88|     await vi.waitFor(() => expect(shown()).toEqual(['KL-MIC-001']))
+       |                                            ^
+     89|     expect(search().value).toBe('field')
+     90|     expect(category().value).toBe('Audio')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/catalog-search.test.tsx > FR-16 catalog search and filter UI (mocked HTTP) > TS-16-04 [RED]: invalid URL parameters are ignored, never sent
+TestingLibraryElementError: Unable to find an accessible element with the role "combobox" and name "Availability"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Equipment catalog":
+  [36m<h2[39m
+    [33mid[39m=[32m"catalog-heading"[39m
+  [36m/>[39m
+
+  --------------------------------------------------list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Mirrorless camera":
+  [36m<h3 />[39m
+
+  Name "Field camera":
+  [36m<h3 />[39m
+
+  Name "Field microphone":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Request to borrow Mirrorless camera, KL-CAM-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Field camera, KL-CAM-002 is checked out and cannot be requested":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Request to borrow Field microphone, KL-MIC-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-busy[39m=[32m"false"[39m
+  [33maria-labelledby[39m=[32m"catalog-heading"[39m
+  [33mclass[39m=[32m"panel catalog"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"section-heading"[39m
+  [36m>[39m
+    [36m<h2[39m
+      [33mid[39m=[32m"catalog-heading"[39m
+    [36m>[39m
+      [0mEquipment catalog[0m
+    [36m</h2>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"catalog-count"[39m
+    [36m>[39m
+      [0m3[0m
+      [0m [0m
+      [0massets[0m
+    [36m</span>[39m
+  [36m</div>[39m
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mMirrorless camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mBody[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"unavailable"[39m
+          [36m>[39m
+            [0mChecked out[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mRugged body[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-002[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mAudio[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField microphone[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mShotgun mic[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-MIC-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+  [36m</ul>[39m
+[36m</section>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ availability tests/catalog-search.test.tsx:48:46
+     46| const search = () => within(catalog()).getByRole('searchbox', { name: …
+     47| const category = () => within(catalog()).getByRole('combobox', { name:…
+     48| const availability = () => within(catalog()).getByRole('combobox', { n…
+       |                                              ^
+     49|
+     50| describe('FR-16 catalog search and filter UI (mocked HTTP)', () => {
+ ❯ tests/catalog-search.test.tsx:100:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/catalog-search.test.tsx > FR-16 catalog search and filter UI (mocked HTTP) > TS-16-04 [RED]: no match shows the empty message with Clear filters, which restores the full catalog and URL
+TestingLibraryElementError: Unable to find an accessible element with the role "searchbox" and name "Search equipment"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Equipment catalog":
+  [36m<h2[39m
+    [33mid[39m=[32m"catalog-heading"[39m
+  [36m/>[39m
+
+  --------------------------------------------------list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Mirrorless camera":
+  [36m<h3 />[39m
+
+  Name "Field camera":
+  [36m<h3 />[39m
+
+  Name "Field microphone":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Request to borrow Mirrorless camera, KL-CAM-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Field camera, KL-CAM-002 is checked out and cannot be requested":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Request to borrow Field microphone, KL-MIC-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-busy[39m=[32m"false"[39m
+  [33maria-labelledby[39m=[32m"catalog-heading"[39m
+  [33mclass[39m=[32m"panel catalog"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"section-heading"[39m
+  [36m>[39m
+    [36m<h2[39m
+      [33mid[39m=[32m"catalog-heading"[39m
+    [36m>[39m
+      [0mEquipment catalog[0m
+    [36m</h2>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"catalog-count"[39m
+    [36m>[39m
+      [0m3[0m
+      [0m [0m
+      [0massets[0m
+    [36m</span>[39m
+  [36m</div>[39m
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mMirrorless camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mBody[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"unavailable"[39m
+          [36m>[39m
+            [0mChecked out[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mRugged body[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-002[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mAudio[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField microphone[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mShotgun mic[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-MIC-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+  [36m</ul>[39m
+[36m</section>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ search tests/catalog-search.test.tsx:46:40
+     44| const catalog = () => screen.getByRole('region', { name: 'Equipment ca…
+     45| const shown = () => within(catalog()).queryAllByRole('article').map(ca…
+     46| const search = () => within(catalog()).getByRole('searchbox', { name: …
+       |                                        ^
+     47| const category = () => within(catalog()).getByRole('combobox', { name:…
+     48| const availability = () => within(catalog()).getByRole('combobox', { n…
+ ❯ tests/catalog-search.test.tsx:106:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/catalog-search.test.tsx > FR-16 catalog search and filter UI (mocked HTTP) > TS-16-04 [RED]: a late response for an older query never overwrites newer results
+TestingLibraryElementError: Unable to find an accessible element with the role "searchbox" and name "Search equipment"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Equipment catalog":
+  [36m<h2[39m
+    [33mid[39m=[32m"catalog-heading"[39m
+  [36m/>[39m
+
+  --------------------------------------------------list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Mirrorless camera":
+  [36m<h3 />[39m
+
+  Name "Field camera":
+  [36m<h3 />[39m
+
+  Name "Field microphone":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Request to borrow Mirrorless camera, KL-CAM-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Field camera, KL-CAM-002 is checked out and cannot be requested":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Request to borrow Field microphone, KL-MIC-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-busy[39m=[32m"false"[39m
+  [33maria-labelledby[39m=[32m"catalog-heading"[39m
+  [33mclass[39m=[32m"panel catalog"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"section-heading"[39m
+  [36m>[39m
+    [36m<h2[39m
+      [33mid[39m=[32m"catalog-heading"[39m
+    [36m>[39m
+      [0mEquipment catalog[0m
+    [36m</h2>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"catalog-count"[39m
+    [36m>[39m
+      [0m3[0m
+      [0m [0m
+      [0massets[0m
+    [36m</span>[39m
+  [36m</div>[39m
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mMirrorless camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mBody[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Mirrorless camera, KL-CAM-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCamera[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"unavailable"[39m
+          [36m>[39m
+            [0mChecked out[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField camera[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mRugged body[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-CAM-002[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Field camera, KL-CAM-002 is checked out and cannot be requested"[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<article[39m
+        [33mclass[39m=[32m"asset-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-meta"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mAudio[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"available"[39m
+          [36m>[39m
+            [0mAvailable[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<h3>[39m
+          [0mField microphone[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mShotgun mic[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"asset-footer"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mKL-MIC-001[0m
+          [36m</code>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Request to borrow Field microphone, KL-MIC-001"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRequest to borrow[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</article>[39m
+    [36m</li>[39m
+  [36m</ul>[39m
+[36m</section>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ search tests/catalog-search.test.tsx:46:40
+     44| const catalog = () => screen.getByRole('region', { name: 'Equipment ca…
+     45| const shown = () => within(catalog()).queryAllByRole('article').map(ca…
+     46| const search = () => within(catalog()).getByRole('searchbox', { name: …
+       |                                        ^
+     47| const category = () => within(catalog()).getByRole('combobox', { name:…
+     48| const availability = () => within(catalog()).getByRole('combobox', { n…
+ ❯ tests/catalog-search.test.tsx:120:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  19:58:23
+   Duration  3.55s (tests 51%, environment 30%, transform 8%, setup 7%, import 4%)
+

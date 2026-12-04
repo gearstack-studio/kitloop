@@ -72,6 +72,8 @@ beforeEach(() => {
     calls.push({ method, path: url.pathname, search: url.search, credentials: options.credentials, body: options.body })
     const path = url.pathname
     if (path === '/api/auth/me') return me ? json({ ...me, features }) : json({ error: { message: 'Authentication required' } }, 401)
+    // FR-15 (#125): custodians also read their inventory list; an empty list keeps this test's scope unchanged.
+    if (path === '/api/inventory/assets') return json([])
     if (path === '/api/auth/login' && method === 'POST') {
       const { username } = JSON.parse(options.body as string)
       me = [B1, B2, C1].find(user => user.username === username) ?? null
