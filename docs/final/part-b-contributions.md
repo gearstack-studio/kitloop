@@ -1,0 +1,45 @@
+# Part B: Contribution table and AI-use declaration (DRAFT)
+
+> **DRAFT, issue #129.** The counts below are computed from GitHub and git data on 2026-12-04 (before the final release). They measure activity, not effort or quality. The "Main responsibilities" column and the AI-use declaration are **for both students to write or confirm**; nothing here is agreed until both sign off.
+
+## 1. Queries used
+
+```sh
+gh pr list --state all --limit 200 \
+  --json number,title,author,mergedAt,baseRefName,headRefName,reviews,state,createdAt > prs.json
+# 79 PRs returned (#2 … #132)
+gh issue list --state all --limit 200 --json number,assignees   # 53 issues
+git log origin/sprint-3-staging --no-merges --format='%an' | sort | uniq -c
+git log origin/sprint-3-staging --format='%an|%(trailers:key=Co-Authored-By,valueonly)'
+```
+
+Counting rules (Python over `prs.json`): a PR counts for its `author.login`. A review event counts for the reviewer only when the reviewer is not the PR author; every submitted review state is one event. "Release/sync PRs" = merged PRs whose base is `main` or whose head is a `*-staging` branch. PR conversation comments (for example DEV4952's three review rounds on #72) are **not** counted as review events.
+
+## 2. Contribution table (counts as of 2026-12-04)
+
+| Measure | yiiipunn (Phurithip Paisanworajit, 67070503437) | DEV4952 (Sorawit Chaithong, 67070503442) |
+| --- | --- | --- |
+| PRs authored (total) | 48 | 31 |
+| … merged | 47 | 30 |
+| … open | 0 | 1 (#132 FR-15) |
+| … closed unmerged | 1 (#50, "DO NOT MERGE" merge-gate test) | 0 |
+| Release/sync PRs merged (base `main` or head `*-staging`) | 10 | 2 |
+| Review events on the teammate's PRs | 41 on 30 PRs (30 APPROVED, 9 CHANGES_REQUESTED, 2 COMMENTED) | 50 on 47 PRs (48 APPROVED, 1 CHANGES_REQUESTED, 1 DISMISSED) |
+| Issues assigned (an issue can have both) | 36 | 29 |
+| Non-merge commits on `sprint-3-staging` | 78 = 67 "Phurithip Paisanworajit" + 10 "unknown" + 1 "yiiipunn" (same owner by commit e-mail; **students to confirm**) | 62 "DEV4952" + 6 "wit" (**TBD: confirm "wit" is DEV4952**) |
+| Commits with a `Co-Authored-By: Claude` trailer | 35 | 34 |
+| Main responsibilities (feature, document, release roles) | **TBD by the students** | **TBD by the students** |
+| Agreed share of work (%) | **TBD** | **TBD** |
+
+Other observations from the data:
+- One commit is authored by "Codex" (`373e173`, "Implement FEAT-01 authentication and scoped access", 2026-11-02), merged through #12. This is an AI tool identity; it must be covered by the AI-use declaration (§3).
+- PR #123 (D2 report source, DEV4952) was merged with no recorded review.
+- Teammate review was present on every other merged PR.
+
+Final step: re-run the queries after the final release and update every count (**TBD**).
+
+## 3. AI-use declaration (DRAFT wording, to be confirmed by both students)
+
+> We used AI assistance during this project. Anthropic's Claude Code was used for implementation support (writing code and tests under our direction), running builds, tests and checks, drafting and supporting code reviews, and drafting documentation and reports. **[TBD: confirm whether OpenAI Codex was also used — git shows one commit authored "Codex" (`373e173`, FEAT-01) — and name any other tools.]** All requirements, design decisions, scope and release decisions, review verdicts (approve / request changes), deployment authorizations and the content of this submission were decided by us, the two students. AI-produced results were checked against the logs, CI runs and GitHub records cited in this report; commits made with Claude assistance carry a `Co-Authored-By: Claude` trailer (69 commits as of 2026-12-04). All test data is synthetic. **[TBD: each student to state in one line how they personally used AI and what they verified themselves.]**
+
+Basis in the repository: the D2 report states both members worked with Claude Code "to write code, tests and documents, run checks and draft reviews, under their direction"; the review bodies of #108 and #118 declare AI assistance; `artifacts/lab-07/cr-01/followup-91/README.md` records Claude running commands under yiiipunn's direction.
