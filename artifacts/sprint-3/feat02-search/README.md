@@ -34,3 +34,17 @@ Environment: Windows 11, Node 24.19.0, PostgreSQL 17 in a local Docker container
 - Category options come from the unfiltered catalog, de-duplicated case-insensitively (first spelling kept). A URL category with different case selects the matching option.
 - `assets` in `App.tsx` stays the **unfiltered** catalog: the borrower request form, the custodian checkout picker, eligibility and the category list never lose an asset because of a filter. The panel shows a separate filtered read. (This also keeps PR #132's edit form, which reads descriptions from `assets`, correct after both merge.)
 - The criteria are written to the URL only on `/dashboard`; navigating to `/requests` keeps them in memory for the return trip.
+
+## After merging `sprint-3-staging` `788ccc5` (FR-15, PR #132)
+Tested at my local merge `e7572e6`. DEV4952 pushed an equivalent merge, `e871273`, at the same time, and the branch adopts it. The two trees differ only in the order of two imports in `domain.ts` and of two independent `@media` blocks in `App.css`; there is no behavioural difference. CI runs on the pushed head.
+Conflicts in `domain.ts`, `App.tsx` and `App.css` were resolved by keeping both sides. Test DB migrated (adds `ASSET_RETIRED`).
+
+| Log | Result |
+|---|---|
+| `40-merge-server-full.log` | 29 files, 270 passed |
+| `42-merge-client-full.log` | 18 files, 148 passed |
+| `41`, `43`, `44`, `45` (server build, client lint, client build, e2e typecheck) | exit 0 |
+| `46a-…INVALID-econnreset-setup.log` | invalid: ECONNRESET in global setup before any test (local infrastructure) |
+| `46b-merge-playwright-default.log` | 114 passed, 2 skipped, **1 failed**: spec 08 "20 s observation" frames 99, needs > 100 (landing page; not touched by FR-15/16). Specs 13 and 14 passed |
+| `46c-merge-spec08-alone.log` | spec 08 alone, threshold unchanged: 12 passed, 2 skipped. Classified KNOWN_FLAKE (frame rate under load; DEV4952 reported the same 99-frame result on #132) |
+| `47-merge-playwright-quota.log` | spec 09: 7 passed |
