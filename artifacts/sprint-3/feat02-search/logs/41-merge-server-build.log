@@ -1,0 +1,13 @@
+# dir: server  HEAD: e7572e69019609bc96f240095a26ed7b0fb4a405  tracked changes: 0
+# command: npm run build
+# node v24.19.0, PostgreSQL 17 (local container, port 55132), Windows 11
+# start: 2026-12-04T20:43:39+07:00
+
+> server@1.0.0 build
+> npm run typecheck && tsc -p tsconfig.build.json
+
+
+> server@1.0.0 typecheck
+> tsc --noEmit
+
+# end: 2026-12-04T20:43:49+07:00  exit: 0  duration: 11s

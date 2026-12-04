@@ -1,0 +1,11 @@
+# GREEN client targeted + full at 026a755e7db4ea357596d123166dfd1e7c84f241 + uncommitted client implementation; 2026-12-04T20:03:45+07:00
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-worktrees/feature-126-fr16/client
+
+Not implemented: Window's scrollTo() method
+
+ Test Files  17 passed (17)
+      Tests  139 passed (139)
+   Start at  20:03:47
+   Duration  18.71s (environment 53%, tests 26%, setup 12%, import 6%, transform 3%)
+

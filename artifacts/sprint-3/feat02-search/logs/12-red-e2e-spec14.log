@@ -1,0 +1,63 @@
+# RED e2e spec 14 at 026a755e7db4ea357596d123166dfd1e7c84f241 (server GREEN, client without FR-16 UI); 2026-12-04T20:02:37+07:00
+[WebServer] (node:41836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:48196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:48588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:34380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › tests\14-catalog-search.spec.ts:43:7 › Sprint 3 catalog search and filter journey (TS-16-05) › 1. Borrower A searches by name: matching non-retired lanterns only, and the URL keeps the search (46.2s)
+  -  2 [chromium] › tests\14-catalog-search.spec.ts:52:7 › Sprint 3 catalog search and filter journey (TS-16-05) › 2. Category and availability narrow the result (AND); a reload keeps every criterion
+  -  3 [chromium] › tests\14-catalog-search.spec.ts:67:7 › Sprint 3 catalog search and filter journey (TS-16-05) › 3. Borrower A requests the asset from the filtered result; the request is PENDING
+  -  4 [chromium] › tests\14-catalog-search.spec.ts:80:7 › Sprint 3 catalog search and filter journey (TS-16-05) › 4. No match shows the empty message; Clear filters restores the full catalog
+  -  5 [chromium] › tests\14-catalog-search.spec.ts:92:7 › Sprint 3 catalog search and filter journey (TS-16-05) › 5. The API refuses invalid criteria with 400 fields and never lists the retired asset
+
+
+  1) [chromium] › tests\14-catalog-search.spec.ts:43:7 › Sprint 3 catalog search and filter journey (TS-16-05) › 1. Borrower A searches by name: matching non-retired lanterns only, and the URL keeps the search 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.fill: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('region', { name: 'Equipment catalog' }).getByRole('searchbox', { name: 'Search equipment' })
+
+
+      43 |   test("1. Borrower A searches by name: matching non-retired lanterns only, and the URL keeps the search", async ({ page }, testInfo) => {
+      44 |     await login(page, "borrowerA");
+    > 45 |     await search(page).fill("survey LANTERN");
+         |                        ^
+      46 |     await expect(shownIds(page)).toHaveText([ids.lantern, ids.spare]);
+      47 |     await expect(page).toHaveURL(/\/dashboard\?q=survey\+LANTERN$/);
+      48 |     await expect(card(page, ids.spare)).toContainText("Checked out");
+        at D:\SWE_Project\kitloop-worktrees\fr16-red\e2e\tests\14-catalog-search.spec.ts:45:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\artifacts\14-catalog-search-Sprint-3-370bb-nd-the-URL-keeps-the-search-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\artifacts\14-catalog-search-Sprint-3-370bb-nd-the-URL-keeps-the-search-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\artifacts\14-catalog-search-Sprint-3-370bb-nd-the-URL-keeps-the-search-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\artifacts\14-catalog-search-Sprint-3-370bb-nd-the-URL-keeps-the-search-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\artifacts\14-catalog-search-Sprint-3-370bb-nd-the-URL-keeps-the-search-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\14-catalog-search.spec.ts:43:7 › Sprint 3 catalog search and filter journey (TS-16-05) › 1. Borrower A searches by name: matching non-retired lanterns only, and the URL keeps the search 
+  4 did not run
+# exit 1

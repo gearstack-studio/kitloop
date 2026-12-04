@@ -1,0 +1,19 @@
+# dir: e2e  HEAD: 147f90864327d41888c3859d1456c7d5cf6ad79e  tracked changes: 3
+# command: npx playwright test -c playwright.quota.config.ts
+# node v24.19.0, PostgreSQL 17 (local container, port 55132), Windows 11
+# start: 2026-12-04T21:01:22+07:00
+
+Running 7 tests using 1 worker
+
+(node:3292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium-quota] › tests\09-borrowing-quota.spec.ts:59:7 › CR-01 borrowing quota in the browser (spec 09) › TC11 S1/S2: capacity is shown and the limit disables the form and catalog (1.8s)
+  ok 2 [chromium-quota] › tests\09-borrowing-quota.spec.ts:78:7 › CR-01 borrowing quota in the browser (spec 09) › TC12 (E): a reload reads the quota from the server again and nothing is cached in the browser (1.7s)
+  ok 3 [chromium-quota] › tests\09-borrowing-quota.spec.ts:91:7 › CR-01 borrowing quota in the browser (spec 09) › TC18 S1: cancelling re-reads the quota and re-enables submission (1.5s)
+  ok 4 [chromium-quota] › tests\09-borrowing-quota.spec.ts:109:7 › CR-01 borrowing quota in the browser (spec 09) › TC11 S6: a stale page gets the server's 409, shows it, re-reads the quota and sends one POST (1.8s)
+  ok 5 [chromium-quota] › tests\09-borrowing-quota.spec.ts:133:7 › CR-01 borrowing quota in the browser (spec 09) › TC18 S2 (Refresh): another user's decline is shown only after a real quota re-read (3.1s)
+  ok 6 [chromium-quota] › tests\09-borrowing-quota.spec.ts:168:7 › CR-01 borrowing quota in the browser (spec 09) › TC18 S2 (route entry): entering My requests invalidates the held quota; no POST while the re-read is pending (1.4s)
+  ok 7 [chromium-quota] › tests\09-borrowing-quota.spec.ts:197:7 › CR-01 borrowing quota in the browser (spec 09) › TC10 (E): each borrower sees only their own quota and requests; query parameters are refused (1.3s)
+
+  7 passed (21.6s)
+# end: 2026-12-04T21:01:47+07:00  exit: 0  duration: 25s
