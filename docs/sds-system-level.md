@@ -355,3 +355,93 @@ This section records what Lab 5 built and Lab 7 used. It doesn't change the desi
 | CD | `deploy.yml` on push to `main`: it re-runs the required build and test, then deploys only when `LAB5_DEPLOY_ENABLED == 'true'` in the `lab5-production` environment. It authenticates by GitHub OIDC Workload Identity Federation to `kitloop-wif-deploy`, with no stored key. It records the serving revision, migrates, deploys the candidate without traffic, checks readiness, routes traffic, verifies health, and rolls traffic back on failure. |
 | Feature flags | `lab5-production` variables `KITLOOP_REQUEST_LIFECYCLE_WRITES=enabled` (RG-01) and `KITLOOP_BORROWING_QUOTA=enabled` (CR-01, RG-05). As of 2026-11-29, `LAB5_DEPLOY_ENABLED=false`, so a merge to `main` doesn't deploy until the team enables it for the D2 release (#105). |
 | Serving now | `69d4963` (Sprint 1 + CR-01), revision `kitloop-69d4963d21a6-20261128171609` (Part A §3, #85). |
+
+## Final design addendum (prepared 2026-12-04, issue #127)
+
+This addendum records the design **as built** on `sprint-3-staging` `93c0964`, and marks what is **pending merge** or **not started**. It is taken only from the code, the migrations, the workflows and the existing documents. The sections above stay as the design of record. Where they differ from the code, the difference is listed in F.6. Every "pending merge" item must be re-checked against the final release before this addendum is finalized.
+
+### F.1 Data model as built
+
+The entities in §4 are unchanged. Since §4 was written, the schema (`server/prisma/schema.prisma`; migrations `20261102125822_auth_baseline`, `20261103090000_unique_pending_request`, `20261103100000_checked_out_request_status`, `20261121090000_request_lifecycle`) has gained:
+
+| Element | As built at `93c0964` | Source |
+| --- | --- | --- |
+| `RequestStatus` | `PENDING`, `CHECKED_OUT`, `DECLINED`, `CANCELLED`, `EXPIRED`. Only `PENDING` is open. `EXPIRED` is reserved: nothing sets it. | schema; migration `20261121090000_request_lifecycle` (UAT-E01, PR #72) |
+| `RequestCloseReason` | `ASSET_CHECKED_OUT_TO_ANOTHER_BORROWER` (checkout auto-decline only), `CANCELLED_BY_BORROWER` (borrower cancel only), `EQUIPMENT_UNAVAILABLE`, `BORROWER_NOT_ELIGIBLE`, `DUPLICATE_REQUEST`, `OTHER` (custodian decline reasons). | schema |
+| `BorrowRequest.closedAt`, `closeReason`, `closedById` | Set together when a request becomes `DECLINED`, `CANCELLED` or `EXPIRED`, and null otherwise. The check constraint `BorrowRequest_closure_consistent` enforces this. | schema comment; lifecycle migration |
+| `Asset.retiredAt` | Nullable timestamp. **No API sets it at `93c0964`**: only fixtures do. | schema; `sprint-3-contracts.md` §2 "Current behaviour" |
+| **Pending merge (PR #132):** `RequestCloseReason.ASSET_RETIRED` | One new enum value, migration `20261204090000_asset_retired_close_reason`, the only Sprint 3 schema change. A retire declines every `PENDING` request on the asset with this reason. **Review 6189075919 (yiiipunn, CHANGES_REQUESTED on `49c9064`) found that the migration's rollback note is wrong**: once `ASSET_RETIRED` rows exist, the previous application's Prisma client returns 500 on request reads, so an application-only rollback is not safe. The final rollback note is TBD until #132 is fixed and merged. | PR #132 description and review |
+
+**Derived state (no stored copies).**
+- **Asset state** (`server/src/availability.ts`, `assetState`): `RETIRED` if `retiredAt` is set, otherwise `CHECKED_OUT` if an active loan exists, otherwise `AVAILABLE`. Only `AVAILABLE` is borrowable (`isBorrowable`). Catalog, request submission, checkout and return all use this one function.
+- **Loan status:** `ACTIVE` when `returnedAt` is null, otherwise `RETURNED` (`checkout.ts`, `loanDto`).
+- **Overdue (FR-13, BR-12), implemented in PR #130:** `isOverdue(loan, now) = returnedAt === null && now > dueAt` (`availability.ts`), using the application clock. Exactly at `dueAt` is not overdue. It is never stored and there is no scheduler. `overdue` appears on `GET /loans/mine`, `GET /loans/active` and `GET /loans/:id`. It also reaches the checkout and return responses through `loanDto`, where it is always `false`. The custodian list is sorted overdue-first, then by `dueAt`, **in the client only**; the API order is unchanged. Known limitation: an open page shows the badge only after the next reload or loan refresh (`sprint-3-contracts.md` §6.1).
+- **Quota (BR-14):** P is counted from `PENDING` rows at read time (§5.3.1). No counter is stored.
+
+### F.2 Endpoints as built
+
+All paths are under `/api`. Every domain route runs `requireAuth` first (`domain.ts`), and every write also requires Origin and CSRF (`requireCsrf`).
+
+| Method and path | Role | Status at `93c0964` |
+| --- | --- | --- |
+| `GET /health`, `GET /version`, `GET /ready` | Public | Built (`app.ts`) |
+| `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` | Login public (Origin check); others authenticated | Built (`auth.ts`) |
+| `GET /assets` | Either role | Built. **FR-16 query parameters (`q`, `category`, `available`): not started** |
+| `POST /assets` | Custodian | Built (FR-14, PR #118) |
+| `PATCH /assets/:assetId` | Custodian | Built (pre-Sprint 3 baseline, first-field validation, no UI). **FR-15 validation, response and UI: pending merge (#132)** |
+| `POST /assets/:assetId/retire` | Custodian | **Pending merge (#132)** |
+| `GET /inventory/assets` | Custodian | **Pending merge (#132**, implemented early from contract §4) |
+| `GET /inventory/summary` | Custodian | **Not started (FR-17, #126)** |
+| `POST /requests`, `GET /requests/mine`, `GET /borrowing-quota`, `POST /requests/:id/cancel` | Borrower | Built |
+| `GET /requests/pending`, `POST /requests/:id/checkout`, `POST /requests/:id/decline` | Custodian | Built |
+| `GET /requests/:id`, `GET /loans/:id` | Either role; ownership (borrower) or scope (custodian) checked, else 404 | Built |
+| `GET /loans/mine` | Borrower | Built, with `overdue` (#130) |
+| `GET /loans/active`, `POST /loans/:id/return` | Custodian | Built; `overdue` on the list (#130) |
+
+### F.3 Access design as built
+
+The §6 matrix still holds, with these additions:
+
+| Capability | Unauthenticated | Borrower | Custodian |
+| --- | --- | --- | --- |
+| Cancel own pending request | 401 | Own requests only | 403 |
+| Decline a pending request | 401 | 403 | Assigned assets only, else 404 |
+| Direct read `GET /requests/:id`, `GET /loans/:id` | 401 | Own records, else 404 | Assigned assets, else 404 |
+| `overdue` flag | n/a | On own loans only. The borrower key set is FEAT-05 §4 plus `overdue`, with no person names (AC-13-4) | On loans of assigned assets |
+| Retire, inventory list (pending merge, #132) | 401 | 403 | Assigned assets only, else 404; scope re-checked under the asset lock |
+| Inventory summary (not started) | 401 (contract) | 403 (contract) | Assigned assets only (contract §4) |
+
+Lock order for custody changes is Asset first, then request or loan. Checkout, return and (pending merge) retire all take `Asset FOR UPDATE` and re-check scope under the lock (FEAT-04 TS-04R-19 pattern; PR #132 TS-15-06).
+
+### F.4 Deployment as built
+
+The "Deployed architecture" table above remains correct for the platform. Changes since it was written:
+
+| Element | As recorded on 2026-12-04 | Source |
+| --- | --- | --- |
+| Runtime | Cloud Run service `kitloop`, `asia-southeast1`, one image serving the API and the built client | table above; `infra/gcp/README.md` |
+| Database | Cloud SQL PostgreSQL 17, private IP, credentials in Secret Manager; migrations applied by the release job (`infra/gcp/release.sh`) | table above |
+| CI | `pull-request-ci.yml` on PRs into `sprint-1/2/3-staging` and `main`: offline checks of the GCP release tooling and the WIF trust policy, builds, server and client suites, Docker Compose smoke. `e2e-quota.yml`: spec 09 only. **The default Playwright suite (specs 00–08, 10–12) is not run in CI.** | workflow files |
+| CD | `deploy.yml` on push to `main`; the release job runs only when `LAB5_DEPLOY_ENABLED == 'true'`; GitHub OIDC Workload Identity Federation (`id-token: write`, `vars.LAB5_DEPLOY_WIF_PROVIDER`), no stored key | `.github/workflows/deploy.yml` |
+| WIF verification | `wif-auth.yml` (keyless authentication check on `sprint-1-staging` and manual dispatch) and `wif-negative.yml` (untrusted-ref and wrong-audience probes must be rejected) | workflow files |
+| Serving (last record) | `e7c8401` (`d2-candidate`), revision `kitloop-e7c84019cfed-20261129155535`, deployed **manually, same SHA, through Cloud Shell** with `infra/gcp/release.sh` on 2026-11-29 23:01 ICT, because `deploy.yml` run 46273899299 skipped the release job. This replaces "Serving now: `69d4963`" in the table above. Current serving revision on 2026-12-04: **TBD** (not checked). | issue #105 comment 7258549147 |
+| Final release | Sprint 3 release PR to `main`, tag, deploy, post-deploy and persistence checks: **planned for 12 Dec**, not done | `sprint-3-contracts.md` §7 |
+| FR-15 migration | The final release will carry the first new migration since `69d4963` (if #132 merges). Its rollback plan is open (F.1). | PR #132 review |
+
+### F.5 Feature design status
+
+| Feature | Design source | Status at `93c0964` |
+| --- | --- | --- |
+| FR-13 overdue | `sprint-3-contracts.md` §1 | Implemented and on staging (#130) |
+| FR-14 create | `FEAT-07-asset-create.md` r1.1 | Implemented, on staging and `main` (#118, #122) |
+| FR-15 edit/retire | `sprint-3-contracts.md` §2, r1.3 §6.2 on the PR branch | **Pending merge** (#132, changes requested) |
+| FR-16 search/filter | `sprint-3-contracts.md` §3 | **Not started** (#126) |
+| FR-17 summary | `sprint-3-contracts.md` §4 | **Not started** (#126); the list endpoint is pending merge in #132 |
+
+### F.6 Differences between the sections above and the code (not corrected above)
+
+1. §4 says "BorrowRequest status is `PENDING` or `CHECKED_OUT`" and the ER diagram has no close fields. The code has five statuses and the close fields (F.1).
+2. §1 and §3 say cancellation is not introduced. Cancel and decline exist (UAT-E01, PR #72), and BR-14 depends on them.
+3. §3's contract table has no rows for `/version`, `/ready`, `/requests/:id`, `/requests/:id/cancel`, `/requests/:id/decline`, `/loans/:id`, `/inventory/assets` (F.2).
+4. §6 says the catalog is "proposed authenticated". It is authenticated (`domainRouter.use(requireAuth)`).
+5. "Deployed architecture" says production serves `69d4963`. Since 2026-11-29 23:01 ICT the last recorded serving commit is `e7c8401` (F.4).
