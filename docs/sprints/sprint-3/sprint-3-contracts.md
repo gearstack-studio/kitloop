@@ -12,6 +12,7 @@ Baseline: `sprint-3-staging` at `8f03034`. That is Sprint 1, the Lab 7 CR-01 rel
 | r1.3 | 2026-12-04 | Status only, no contract wording change: §6.2 records FR-15 implemented and tested (#125). FR-15 owner is DEV4952 for edit **and** retire (was "DEV4952 (edit), yiiipunn (retire)"; final-delivery split, #125); yiiipunn reviews. `GET /api/inventory/assets` (§4) is implemented early, exactly as §4 defines it, because the FR-15 UI needs the caller's asset list; FR-17 (#126) keeps the summary endpoint, the panel and TS-17-01 to 05. Decisions inside §2 that the contract left open are listed in §6.2 |
 | r1.4 | 2026-12-04 | yiiipunn's review of PR #132: §6.2 corrects the migration rollback note (F-01) and the request-vs-retire explanation (F-02), and records the checkout-vs-retire answer, now `ASSET_UNAVAILABLE` as §2 states (F-04), the mobile action sizing (F-05) and edit-form focus. r1.3 was labelled "status only" but also moved FR-15 retire ownership and recorded new decisions (partial edit, `declinedRequests`, editing retired assets through the API); yiiipunn accepted these as the FR-15 reviewer on PR #132 |
 | r1.5 | 2026-12-04 | Status only, no wording change to §3: §6.3 records FR-16 implemented and tested (#126, PR #133) and the four decisions §3 left open, which DEV4952 accepted on PR #133 |
+| r1.6 | 2026-12-04 | Status only, no wording change to §4: §6.4 records FR-17 implemented and tested (#126, PR #137) and the decisions §4 left open, for yiiipunn's review on PR #137. FR-17 owner is DEV4952, as §7 already states (#126 listed yiiipunn) |
 
 Conventions used by every contract below:
 - **Errors:** the existing envelope `{ error: { code, message, fields? } }`. The status codes are 401 `UNAUTHENTICATED`, 403 `FORBIDDEN` / `FORBIDDEN_ORIGIN` / `INVALID_CSRF`, 404 `NOT_FOUND` (no disclosure), 400 `VALIDATION_ERROR` / `INVALID_JSON`, and 413.
@@ -215,6 +216,19 @@ Decisions taken inside §3 where the contract was silent (accepted by DEV4952 on
 - **Unfiltered source.** `assets` in the client stays the unfiltered catalog, so the request form, the checkout picker, eligibility and the FR-15 edit form's descriptions never lose an asset because of a filter.
 - **No flash while filtering** (PR #133 review suggestion 1). While a newer filtered read is in flight, the previous cards stay on screen with `aria-busy="true"`. A superseded read is aborted and its late response is ignored.
 
+### 6.4 Status update, 4 December (r1.6): FR-17
+
+| Feature | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| FEAT-06 inventory summary (FR-17, BR-05) | DEV4952, #126, PR #137, branch `feature/126-fr17-inventory-summary`; no schema change. `GET /api/inventory/summary` (`inventorySummary()` in `asset-maintenance.ts`), `InventorySummary.tsx` | TS-17-01 to 05, each with a RED run in the test-only commit `40e454b` (TS-17-05 is e2e spec 15). The TS-17-04 borrower case already passed before GREEN (PRES). GREEN `6d4324f`. Logs in `artifacts/sprint-3/feat06-summary/` | Implemented and tested; merged with FR-16 (staging `1fe039d`) as `8470a59`. yiiipunn's review on PR #137 requested this entry (F-01) and a refresh test (F-02), both addressed in r1.6; re-review pending |
+
+Decisions taken inside §4 where the contract was silent (for review on PR #137):
+1. **Query parameters.** §4 says the endpoint takes none. Any query parameter is 400 `VALIDATION_ERROR` with `fields.query`, rather than being ignored. This matches FR-16's handling of unknown parameters.
+2. **Counting.** `inventorySummary()` classifies the same rows as `GET /api/inventory/assets` (`inventoryAssets()`, the same `assetState`). AC-17-1 and the sum invariant therefore hold by construction, and TS-17-01 also pins the exact counts (4/2/1/1). The list and the summary are two separate reads made at the same moments. A change committed between the two reads can make them differ until the next refresh; the next action or reload makes them agree again.
+3. **Labels.** The panel is a region "Inventory summary" with a description list: **Total**, **Available**, **Checked out**, **Retired**. "Checked out" follows the catalog's availability wording, not the API key `checkedOut`.
+4. **Refresh and errors.** The summary is read on sign-in, after every action (checkout, return, create, edit, retire) through the same refresh as the inventory list, and on retry. During a refresh the current counts stay on screen and the panel has `aria-busy="true"` (review F-02, RED `test(inventory)` commit, then GREEN). A superseded or late response is ignored. A 401 ends the session. Any other failure shows "Inventory summary could not be loaded." with a **Retry summary** button, independent of the inventory list panel.
+5. **Placement and roles.** The panel is shown above My inventory, for custodians only. Borrowers never see it and never call the endpoint (TS-17-04). The API answers 403 to borrowers and 401 to anonymous callers (TS-17-02).
+
 ## 7. Remaining work to 13 December
 
 Target dates are the day the feature PR is merged into `sprint-3-staging`.
@@ -230,7 +244,7 @@ Target dates are the day the feature PR is merged into `sprint-3-staging`.
 | FR-13 | AC-13-1 to 4; TS-13-01 to 05 | Contract r1; implemented in PR #130 (r1.2) | DEV4952 (r1.2; was yiiipunn) | FEAT-05 revision of the borrower key set | 3 Dec |
 | FR-15 | AC-15-1 to 6; TS-15-01 to 08; enum migration review | Contract r1; `PATCH` baseline; implemented on branch `feature/125-fr15-edit-retire` (r1.3, §6.2) | DEV4952 (edit and retire, r1.3; was DEV4952 edit / yiiipunn retire) | FR-14 merged; migration review | 6 Dec |
 | FR-16 | AC-16-1 to 4; TS-16-01 to 05 | Contract r1 | yiiipunn | none | 7 Dec |
-| FR-17 | AC-17-1 to 4; TS-17-01 to 05 | Contract r1 | DEV4952 | FR-15 retire (for the retired bucket) | 9 Dec |
+| FR-17 | AC-17-1 to 4; TS-17-01 to 05 | Contract r1; implemented in PR #137 (r1.6, §6.4) | DEV4952 | FR-15 retire (for the retired bucket) | 9 Dec |
 | UAT re-tests | Team 7 re-test of UAT-E01 and the Sprint 2/3 journeys | Part A register | both | Sprint 3 release candidate | 11 Dec |
 | Release | Sprint 3 release PR to `main`, tag, pipeline deploy, post-deploy journey and persistence checks, final video | Sprint 2 release prepared (#105) | both, jointly authorized | all of the above; branch protection decision | 12 Dec |
 | Final submission | Final report and video | — | both | release | 13 Dec |

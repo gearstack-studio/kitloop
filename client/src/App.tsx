@@ -112,7 +112,7 @@ function App() {
   }, [])
 
   // FR-17: custodians only. Read with the inventory list (sign-in, every refresh after an action, retry); a refresh keeps
-  // the current counts on screen until the new ones arrive.
+  // the current counts on screen, marked busy by refreshData, until the new ones arrive.
   const loadSummary = useCallback((role: Identity['role'], signal?: AbortSignal) => {
     if (role !== 'CUSTODIAN') return Promise.resolve()
     const epoch = sessionEpoch.current
@@ -276,6 +276,7 @@ function App() {
   async function refreshData(role: Identity['role']) {
     const epoch = sessionEpoch.current
     setLoanStatus('loading')
+    if (role === 'CUSTODIAN') setSummaryStatus('loading') // FR-17: keep the current counts, marked busy (aria-busy)
     const [catalog] = await Promise.all([
       api<Asset[]>('/assets'),
       loadRequests(role, { reportRefreshFailure: true }),
