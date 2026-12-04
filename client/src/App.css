@@ -656,3 +656,38 @@
 .asset-create-field [aria-invalid="true"] { border-color: var(--kl-error-border); }
 .field-error { color: var(--color-error); font-size: 13px; }
 .asset-create-form button { justify-self: start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); }
+
+/* FR-15 (#125, PR #132 review F-05): on narrow screens .record is a column, so the action group's 360px flex-basis
+   became a height (155-300px tall Edit/Retire buttons at 375/320px). Size action groups to their content there. */
+@media (max-width: 700px) {
+  .record .request-actions { flex: none; }
+  .record .asset-create-form { width: 100%; }
+}
+
+/* FEAT-02 search and filter (FR-16): same control styling as the other catalog forms; one column on narrow screens. */
+.catalog-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.catalog-filter { display: grid; gap: var(--space-2); min-width: 0; font-size: 13px; color: var(--color-text-muted); }
+.catalog-filter input,
+.catalog-filter select {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3);
+  color: var(--kl-text);
+  background: var(--kl-surface);
+  border: 1px solid var(--kl-border);
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-size: 15px;
+}
+.catalog-filter select:focus-visible { outline: 2px solid var(--kl-focus); outline-offset: 3px; }
+.catalog-clear { padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); }
+@media (max-width: 700px) {
+  .catalog-filters { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  .catalog-clear { justify-self: start; }
+}

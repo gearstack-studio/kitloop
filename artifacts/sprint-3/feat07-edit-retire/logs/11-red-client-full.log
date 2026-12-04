@@ -1,0 +1,38 @@
+
+ RUN  v5.1.0 C:/SE/kitloop-125/client
+
+ ❯ tests/asset-maintenance.test.tsx (0 test)
+Not implemented: Window's scrollTo() method
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/asset-maintenance.test.tsx [ tests/asset-maintenance.test.tsx ]
+Error: Failed to resolve import "../src/components/Inventory" from "tests/asset-maintenance.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/SE/kitloop-125/client/tests/asset-maintenance.test.tsx:7:47
+  5  |  import userEvent from "@testing-library/user-event";
+  6  |  import App from "../src/App";
+  7  |  import Inventory from "../src/components/Inventory";
+     |                         ^
+  8  |  var _jsxFileName = "C:/SE/kitloop-125/client/tests/asset-maintenance.test.tsx";
+  9  |  import { jsxDEV as _jsxDEV } from "react/jsx-dev-runtime";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8803:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8800:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:26594:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:26693:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:26666:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8582:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20155:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  132 passed (132)
+   Start at  15:27:12
+   Duration  15.98s (environment 46%, tests 36%, setup 8%, transform 6%, import 3%, worker 1%)
+
+Environment  jsdom was created 17 times · 63.32s total, 46% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

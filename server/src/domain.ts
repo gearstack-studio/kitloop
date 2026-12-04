@@ -1,7 +1,6 @@
 import { RequestStatus, Role } from "@prisma/client";
 import { Router } from "express";
 import { ApiError } from "./api-error.js";
-import { activeLoanWhere, assetState } from "./availability.js";
 import { requireAuth, requireCsrf, requireRole } from "./auth.js";
 import { prisma } from "./db.js";
 import { createBorrowRequest, readBorrowingQuota, requestAssetId, requestDetails } from "./borrow-requests.js";
@@ -10,6 +9,8 @@ import { borrowingQuota, requestLifecycleWrites } from "./config.js";
 import { cancelInput, cancelRequest, declineInput, declineRequest } from "./request-lifecycle.js";
 import { returnInput, returnLoan } from "./loan-return.js";
 import { assetInput, createAsset } from "./asset-create.js";
+import { assetEditInput, editAsset, inventoryAssets, retireAsset, retireInput } from "./asset-maintenance.js";
+import { catalogFilters, listCatalog } from "./catalog-search.js";
 
 export const domainRouter = Router();
 domainRouter.use(requireAuth);
@@ -33,32 +34,10 @@ function recordId(value: unknown): string {
   return value;
 }
 
-domainRouter.get("/assets", async (_request, response) => {
-  const rows = await prisma.asset.findMany({
-    where: { retiredAt: null },
-    select: {
-      assetId: true,
-      name: true,
-      category: true,
-      description: true,
-      retiredAt: true,
-      _count: { select: { loans: { where: activeLoanWhere } } },
-    },
-    orderBy: [{ name: "asc" }, { assetId: "asc" }],
-  });
-  // Public catalog DTO: an explicit allowlist, never the database row (FEAT-02 contract section 5.1).
-  const catalog = rows
-    .map((row) => ({ row, state: assetState({ retiredAt: row.retiredAt, activeLoanCount: row._count.loans }) }))
-    .filter(({ state }) => state !== "RETIRED")
-    .map(({ row, state }) => ({
-      assetId: row.assetId,
-      name: row.name,
-      category: row.category,
-      description: row.description,
-      available: state === "AVAILABLE",
-    }));
-  response.set("Cache-Control", "no-store");
-  response.json(catalog);
+// FEAT-02 catalog with FR-16 search and filter (sprint-3-contracts §3); the router sets Cache-Control: no-store.
+domainRouter.get("/assets", async (request, response) => {
+  const filters = catalogFilters(request.query);
+  response.json(await listCatalog(filters));
 });
 
 // FEAT-07 asset creation (FR-14, BR-03, BR-05, NFR-03): custodian-only, CSRF-protected; every invalid field reported.
@@ -66,24 +45,26 @@ domainRouter.post("/assets", requireRole(Role.CUSTODIAN), requireCsrf, async (re
   response.status(201).json(await createAsset(request.principal!.id, assetInput(request.body)));
 });
 
+// FEAT-07 edit (FR-15, BR-05, NFR-03): custodian-only, CSRF-protected, scoped; every invalid field reported.
 domainRouter.patch("/assets/:assetId", requireRole(Role.CUSTODIAN), requireCsrf, async (request, response) => {
   const assetId = requiredText(request.params.assetId, "assetId", 80);
-  const body = request.body;
-  if (!body || typeof body !== "object" || Array.isArray(body) ||
-    Object.keys(body).length === 0 ||
-    Object.keys(body).some(key => !["name", "category", "description"].includes(key))) {
-    throw new ApiError(400, "VALIDATION_ERROR", "Provide editable asset fields only");
+  response.json(await editAsset(request.principal!.id, assetId, assetEditInput(request.body)));
+});
+
+// FEAT-07 retire (FR-15, BR-13, BR-05): custodian-only, CSRF-protected, scoped; no body fields.
+domainRouter.post("/assets/:assetId/retire", requireRole(Role.CUSTODIAN), requireCsrf, async (request, response) => {
+  const assetId = requiredText(request.params.assetId, "assetId", 80);
+  retireInput(request.body);
+  response.json(await retireAsset(request.principal!.id, assetId));
+});
+
+// Contract §4 (FR-17 list; used by the FR-15 inventory panel): the caller's assigned assets, retired included.
+domainRouter.get("/inventory/assets", requireRole(Role.CUSTODIAN), async (request, response) => {
+  if (Object.keys(request.query).length > 0) {
+    throw new ApiError(400, "VALIDATION_ERROR", "Query parameters are not supported", { query: "Remove all query parameters" });
   }
-  const data = {
-    ...(body.name !== undefined ? { name: requiredText(body.name, "name") } : {}),
-    ...(body.category !== undefined ? { category: requiredText(body.category, "category", 100) } : {}),
-    ...(body.description !== undefined ? { description: requiredText(body.description, "description", 1000) } : {}),
-  };
-  const allowed = await prisma.asset.findFirst({
-    where: { assetId, custodianAssets: { some: { custodianId: request.principal!.id } } },
-  });
-  if (!allowed) throw notFound();
-  response.json(await prisma.asset.update({ where: { assetId }, data }));
+  response.set("Cache-Control", "no-store");
+  response.json(await inventoryAssets(request.principal!.id));
 });
 
 domainRouter.post("/requests", requireRole(Role.BORROWER), requireCsrf, async (request, response) => {

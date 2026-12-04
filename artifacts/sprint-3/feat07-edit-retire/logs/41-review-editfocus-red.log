@@ -1,0 +1,12 @@
+
+ RUN  v5.1.0 C:/SE/kitloop-125/client
+
+ ❯ tests/asset-maintenance.test.tsx (9 tests | 1 failed) 1786ms
+   ❯ FR-15 My inventory panel (component) (6)
+     × TS-15-07 AC-15-6 (PR #132 review observation): the edit form manages focus: Name on open, Escape/Cancel/save restore Edit, error focuses the first invalid field 71ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  20:09:57
+   Duration  3.52s (tests 53%, environment 35%, setup 6%, import 3%, transform 3%)
+
