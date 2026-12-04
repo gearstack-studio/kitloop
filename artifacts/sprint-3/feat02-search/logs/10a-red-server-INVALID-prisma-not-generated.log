@@ -1,0 +1,28 @@
+# RED server TS-16-01..03 at 93c09640d3ceae18056df5faf4d8fd0e768f450f + uncommitted test file; 2026-12-04T19:53:31+07:00
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 D:/SWE_Project/kitloop-worktrees/feature-126-fr16/server
+
+ ❯ tests/catalog-search.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/catalog-search.test.ts [ tests/catalog-search.test.ts ]
+Error: @prisma/client did not initialize yet. Please run "prisma generate" and try to import it again.
+ ❯ new PrismaClient node_modules/.prisma/client/default.js:43:11
+ ❯ src/db.ts:4:23
+      2| import { PrismaClient } from "@prisma/client";
+      3|
+      4| export const prisma = new PrismaClient();
+       |                       ^
+      5|
+ ❯ src/auth.ts:6:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  19:53:33
+   Duration  566ms (worker 93%, environment 7%)
+

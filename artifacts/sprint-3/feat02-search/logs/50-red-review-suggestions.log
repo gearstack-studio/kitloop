@@ -1,0 +1,19 @@
+# RED for PR #133 review suggestions at beb8812 + uncommitted tests; 2026-12-04T20:53:37+07:00
+## client
+     × TS-16-04 [RED] (PR #133 review suggestion 1): while a newer read is in flight the previous cards stay, marked busy, with no loading flash 486ms
+AssertionError: expected [] to deeply equal [ 'KL-CAM-001', 'KL-CAM-002', …(1) ]
+      Tests  1 failed | 7 passed (8)
+## server (strengthened TS-16-01; expected to pass)
+      Tests  5 passed (5)
+## mutant: _ not escaped (expected: the strengthened assertion fails)
+47:const literal = (text: string) => text.replace(/[\\%_]/g, character => `\\${character}`);
+      Tests  5 passed (5)
+## (the sed mutant above did not apply: pattern mismatch, source unchanged; INVALID. Redone below with a script.)
+mutated: text.replace(/[\\%]/g,
+47:const literal = (text: string) => text.replace(/[\\%]/g, character => `\\${character}`);
+     × TS-16-01 AC-16-1/3 [RED]: every parameter alone and combined returns exactly the independently computed set, in catalog order 161ms
+     × TS-16-01 AC-16-1/3 [RED]: fixture expectations (mixed case, Asset ID, wildcards literal, retired never shown) 150ms
+AssertionError: {"q":"_"}: expected [ { …(5) }, { …(5) }, { …(5) }, …(4) ] to deeply equal [ { …(5) } ]
+AssertionError: expected false to be true // Object.is equality
+      Tests  2 failed | 3 passed (5)
+restored: 0 changed files

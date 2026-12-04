@@ -1,0 +1,9 @@
+# dir: client  HEAD: 147f90864327d41888c3859d1456c7d5cf6ad79e  tracked changes: 3
+# command: npm run lint
+# node v24.19.0, PostgreSQL 17 (local container, port 55132), Windows 11
+# start: 2026-12-04T20:57:15+07:00
+
+> client@0.0.0 lint
+> eslint .
+
+# end: 2026-12-04T20:57:19+07:00  exit: 0  duration: 5s
