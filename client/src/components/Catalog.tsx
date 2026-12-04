@@ -69,13 +69,15 @@ type CatalogProps = {
   filters?: CatalogFilters
   categories?: string[]
   onFilters?: (filters: CatalogFilters) => void
+  /** FR-16: a newer filtered read is in flight; the cards shown are the previous ones (aria-busy). */
+  refreshing?: boolean
 }
 
 export default function Catalog({ assets, status, onRetry, canRequest, requests, requestStatus, busy, onRequest, quota = 'off', onRetryQuota,
-  filters = noFilters, categories = [], onFilters }: CatalogProps) {
+  filters = noFilters, categories = [], onFilters, refreshing = false }: CatalogProps) {
   const filtered = filterQuery(filters) !== ''
   const quotaLabel = quota === 'reached' ? 'Limit reached' : quota === 'error' ? 'Borrowing limit unavailable' : 'Checking limit'
-  return <section className="panel catalog" aria-labelledby="catalog-heading" aria-busy={status === 'loading'}>
+  return <section className="panel catalog" aria-labelledby="catalog-heading" aria-busy={status === 'loading' || refreshing}>
     <div className="section-heading">
       <h2 id="catalog-heading">Equipment catalog</h2>
       {status === 'ready' && <span className="catalog-count" aria-live="polite">{assets.length} {assets.length === 1 ? 'asset' : 'assets'}{filtered ? ' match' : ''}</span>}

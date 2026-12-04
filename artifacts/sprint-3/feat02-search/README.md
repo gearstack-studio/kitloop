@@ -48,3 +48,20 @@ Conflicts in `domain.ts`, `App.tsx` and `App.css` were resolved by keeping both 
 | `46b-merge-playwright-default.log` | 114 passed, 2 skipped, **1 failed**: spec 08 "20 s observation" frames 99, needs > 100 (landing page; not touched by FR-15/16). Specs 13 and 14 passed |
 | `46c-merge-spec08-alone.log` | spec 08 alone, threshold unchanged: 12 passed, 2 skipped. Classified KNOWN_FLAKE (frame rate under load; DEV4952 reported the same 99-frame result on #132) |
 | `47-merge-playwright-quota.log` | spec 09: 7 passed |
+
+## PR #133 review suggestions (DEV4952, comment on the approval of `46350e0`)
+1. While a newer filtered read is in flight, the previous cards stay and the catalog is `aria-busy`; no "Loading equipment…" flash between filter changes.
+2. An underscore fixture (`Patch_cable`) pins that `_` is matched literally. The escaping was already in place, so this test passes on the source; the mutant (stop escaping `_`) shows it fails when the escaping is removed.
+Decisions 1–4 accepted on the PR are recorded in contract §6.3 (r1.5).
+
+| Log | Result |
+|---|---|
+| `50-red-review-suggestions.log` | RED at `147f908`: client 1 failed / 7 passed (the new no-flash test). Server 5 passed on the unchanged source; the first sed mutant did not apply (recorded INVALID); the scripted mutant (no `_` escaping) gives 2 failed / 3 passed, then the source was restored (0 changed files) |
+| `60-sugg-server-full.log` | 29 files, 270 passed |
+| `61-sugg-server-build.log` | `tsc` exit 0 |
+| `62-sugg-client-full.log` | 18 files, 149 passed |
+| `63-sugg-client-lint.log` | exit 0 |
+| `64-sugg-client-build.log` | built, exit 0 |
+| `65-sugg-e2e-typecheck.log` | exit 0 |
+| `66-sugg-playwright-default.log` | 115 passed, 2 skipped (the same two skips as before); spec 08 passed this run |
+| `67-sugg-playwright-quota.log` | spec 09: 7 passed |

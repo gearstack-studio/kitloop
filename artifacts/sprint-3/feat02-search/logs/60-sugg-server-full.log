@@ -1,0 +1,18 @@
+# dir: server  HEAD: 147f90864327d41888c3859d1456c7d5cf6ad79e  tracked changes: 3
+# command: npx vitest run
+# node v24.19.0, PostgreSQL 17 (local container, port 55132), Windows 11
+# start: 2026-12-04T20:55:51+07:00
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 D:/SWE_Project/kitloop-worktrees/feature-126-fr16/server
+
+
+ Test Files  29 passed (29)
+      Tests  270 passed (270)
+   Start at  20:55:53
+   Duration  56.16s (tests 90%, import 9%, transform 1%)
+
+    Isolate  29 workers spawned · ~169ms startup each (spawn + environment, per file)
+             at least ~4.73s faster with isolate: false — reuses workers across files instead of one per file
+
+# end: 2026-12-04T20:56:49+07:00  exit: 0  duration: 59s

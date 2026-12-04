@@ -11,6 +11,7 @@ Baseline: `sprint-3-staging` at `8f03034`. That is Sprint 1, the Lab 7 CR-01 rel
 | r1.2 | 2026-12-03 | Status only, no contract wording change: §6.1 records FR-13 implemented and tested (#124). FR-13 owner moves from yiiipunn to DEV4952 (final-delivery split, #124); yiiipunn reviews. Disclosed deviations from §1: (a) two more existing key-set assertions needed the new key besides those listed (TS-05R-06 in GREEN, e2e spec 10 step 5); (b) TS-13-05 (e2e spec 12) was written in the GREEN commit, not the RED commit (§6.1) |
 | r1.3 | 2026-12-04 | Status only, no contract wording change: §6.2 records FR-15 implemented and tested (#125). FR-15 owner is DEV4952 for edit **and** retire (was "DEV4952 (edit), yiiipunn (retire)"; final-delivery split, #125); yiiipunn reviews. `GET /api/inventory/assets` (§4) is implemented early, exactly as §4 defines it, because the FR-15 UI needs the caller's asset list; FR-17 (#126) keeps the summary endpoint, the panel and TS-17-01 to 05. Decisions inside §2 that the contract left open are listed in §6.2 |
 | r1.4 | 2026-12-04 | yiiipunn's review of PR #132: §6.2 corrects the migration rollback note (F-01) and the request-vs-retire explanation (F-02), and records the checkout-vs-retire answer, now `ASSET_UNAVAILABLE` as §2 states (F-04), the mobile action sizing (F-05) and edit-form focus. r1.3 was labelled "status only" but also moved FR-15 retire ownership and recorded new decisions (partial edit, `declinedRequests`, editing retired assets through the API); yiiipunn accepted these as the FR-15 reviewer on PR #132 |
+| r1.5 | 2026-12-04 | Status only, no wording change to §3: §6.3 records FR-16 implemented and tested (#126, PR #133) and the four decisions §3 left open, which DEV4952 accepted on PR #133 |
 
 Conventions used by every contract below:
 - **Errors:** the existing envelope `{ error: { code, message, fields? } }`. The status codes are 401 `UNAUTHENTICATED`, 403 `FORBIDDEN` / `FORBIDDEN_ORIGIN` / `INVALID_CSRF`, 404 `NOT_FOUND` (no disclosure), 400 `VALIDATION_ERROR` / `INVALID_JSON`, and 413.
@@ -199,6 +200,20 @@ Decisions taken inside §2 where the contract was silent (for review):
 - **Migration rollback** (corrected in r1.4, review F-01): an enum value cannot be dropped, so only the application is rolled back. That is safe only **before the first retirement**. After it, a release whose Prisma schema lacks `ASSET_RETIRED` fails on the server when it reads those requests (500 on `GET /api/requests/mine` and `/api/requests/:id`; the reviewer verified this against `93c0964`). The rollback target must then be a build whose schema keeps `ASSET_RETIRED`, or a reviewed data step must first rewrite those rows. The migration header gives the check query and both options. The earlier note ("the older client renders an unknown reason as its raw code") was wrong.
 - **UI focus** (r1.4, review observation): the edit form focuses Name when it opens and the first invalid field after a rejected save. Escape, Cancel and a successful save return focus to its Edit button. On narrow screens the action group sizes to its content (review F-05).
 - **Lifecycle flag:** retirement declines PENDING requests whether or not `REQUEST_LIFECYCLE_WRITES` is enabled. This is documented in `config.ts`.
+
+### 6.3 Status update, 4 December (r1.5): FR-16
+
+| Feature | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| FEAT-02 search and filter (FR-16) | yiiipunn, #126, PR #133, branch `feature/126-fr16-catalog-search`; no schema change | TS-16-01 to 05, each with a RED run before GREEN (TS-16-05 is e2e spec 14). Logs in `artifacts/sprint-3/feat02-search/` | DEV4952 approved `46350e0` on PR #133 and agreed with decisions 1–4 below. Merged with FR-15 (staging `788ccc5`); the review suggestions are addressed and re-review was requested |
+
+Decisions taken inside §3 where the contract was silent (accepted by DEV4952 on PR #133):
+1. **Trimming and limits.** `q` and `category` are trimmed; a value that is empty after trimming is 400. The length limits apply to the raw value: `q` 80, and `category` 100 (FR-14's field limit). `%`, `_` and `\` in `q` are literal characters, escaped before the SQL `ILIKE`.
+2. **`available`** accepts exactly `true` or `false`. A key with brackets, such as `q[x]`, is reported as an unknown parameter.
+3. **Availability control.** The UI uses a select ("Any availability", "Available only", "Checked out only") rather than a toggle, so all three states of `available` are reachable. The wording avoids clashing with the card labels.
+4. **Categories.** Options come from the unfiltered catalog, de-duplicated case-insensitively (the first spelling is kept). A URL category that differs only in case selects the matching option.
+- **Unfiltered source.** `assets` in the client stays the unfiltered catalog, so the request form, the checkout picker, eligibility and the FR-15 edit form's descriptions never lose an asset because of a filter.
+- **No flash while filtering** (PR #133 review suggestion 1). While a newer filtered read is in flight, the previous cards stay on screen with `aria-busy="true"`. A superseded read is aborted and its late response is ignored.
 
 ## 7. Remaining work to 13 December
 

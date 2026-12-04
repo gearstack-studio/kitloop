@@ -228,6 +228,13 @@ function App() {
     return () => controller.abort()
   }, [identity, filterParams, assets, filterRetry, endSession])
 
+  // FR-16 panel content. While a newer filtered read is in flight, the cards already on screen stay (marked busy)
+  // instead of flashing "Loading equipment…" after every debounce (PR #133 review suggestion 1).
+  const catalogView: { assets: Asset[]; status: CatalogStatus; refreshing: boolean } =
+    !filterParams || catalogStatus !== 'ready' ? { assets, status: catalogStatus, refreshing: false }
+    : filteredRead?.query === filterParams ? { assets: filteredRead.assets, status: filteredRead.status, refreshing: false }
+    : { assets: filteredRead?.status === 'ready' ? filteredRead.assets : assets, status: 'ready', refreshing: true }
+
   // FR-16: the URL carries the criteria on the dashboard, so a reload keeps them.
   useEffect(() => {
     if (!identity || path !== '/dashboard' || window.location.search === filterParams) return
@@ -466,10 +473,10 @@ function App() {
         onRetry={() => { setInventoryStatus('loading'); void loadInventory(identity.role) }}
         onEdit={editAsset} onRetire={retireAsset} />}
       {route !== '/requests' && <Catalog
-        assets={!filterParams ? assets : filteredRead?.query === filterParams ? filteredRead.assets : []}
-        status={!filterParams || catalogStatus !== 'ready' ? catalogStatus : filteredRead?.query === filterParams ? filteredRead.status : 'loading'}
+        assets={catalogView.assets} status={catalogView.status} refreshing={catalogView.refreshing}
         onRetry={!filterParams || catalogStatus !== 'ready' ? retryCatalog : () => setFilterRetry(count => count + 1)}
-        filters={filters} categories={categoriesOf(assets)} onFilters={setFilters}
+        filters={filters} categories={categoriesOf(assets)}
+        onFilters={next => { if (!filterQuery(next)) setFilteredRead(null); setFilters(next) }}
         canRequest={identity.role === 'BORROWER'} requests={requests} requestStatus={requestStatus}
         busy={busy} quota={identity.role === 'BORROWER' ? quotaState : 'off'}
         onRetryQuota={() => { setQuotaStatus('loading'); void loadQuota() }}
