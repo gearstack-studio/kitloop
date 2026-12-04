@@ -358,19 +358,19 @@ This section records what Lab 5 built and Lab 7 used. It doesn't change the desi
 
 ## Final design addendum (prepared 2026-12-04, issue #127)
 
-This addendum records the design **as built** on `sprint-3-staging` `93c0964`, and marks what is **pending merge** or **not started**. It is taken only from the code, the migrations, the workflows and the existing documents. The sections above stay as the design of record. Where they differ from the code, the difference is listed in F.6. Every "pending merge" item must be re-checked against the final release before this addendum is finalized.
+This addendum records the design **as built** on `sprint-3-staging` `1fe039d`, and marks what is **not started**. It was first prepared at `93c0964` and refreshed at `1fe039d` after PR #132 (FR-15, `788ccc5`) and PR #133 (FR-16, `1fe039d`) merged; nothing outside FR-15 and FR-16 changed in the code between the two commits. It is taken only from the code, the migrations, the workflows and the existing documents. The sections above stay as the design of record. Where they differ from the code, the difference is listed in F.6. Every item must be re-checked against the final release before this addendum is finalized.
 
 ### F.1 Data model as built
 
-The entities in §4 are unchanged. Since §4 was written, the schema (`server/prisma/schema.prisma`; migrations `20261102125822_auth_baseline`, `20261103090000_unique_pending_request`, `20261103100000_checked_out_request_status`, `20261121090000_request_lifecycle`) has gained:
+The entities in §4 are unchanged. Since §4 was written, the schema (`server/prisma/schema.prisma`; migrations `20261102125822_auth_baseline`, `20261103090000_unique_pending_request`, `20261103100000_checked_out_request_status`, `20261121090000_request_lifecycle`, `20261204090000_asset_retired_close_reason`) has gained:
 
-| Element | As built at `93c0964` | Source |
+| Element | As built at `1fe039d` | Source |
 | --- | --- | --- |
 | `RequestStatus` | `PENDING`, `CHECKED_OUT`, `DECLINED`, `CANCELLED`, `EXPIRED`. Only `PENDING` is open. `EXPIRED` is reserved: nothing sets it. | schema; migration `20261121090000_request_lifecycle` (UAT-E01, PR #72) |
 | `RequestCloseReason` | `ASSET_CHECKED_OUT_TO_ANOTHER_BORROWER` (checkout auto-decline only), `CANCELLED_BY_BORROWER` (borrower cancel only), `EQUIPMENT_UNAVAILABLE`, `BORROWER_NOT_ELIGIBLE`, `DUPLICATE_REQUEST`, `OTHER` (custodian decline reasons). | schema |
 | `BorrowRequest.closedAt`, `closeReason`, `closedById` | Set together when a request becomes `DECLINED`, `CANCELLED` or `EXPIRED`, and null otherwise. The check constraint `BorrowRequest_closure_consistent` enforces this. | schema comment; lifecycle migration |
-| `Asset.retiredAt` | Nullable timestamp. **No API sets it at `93c0964`**: only fixtures do. | schema; `sprint-3-contracts.md` §2 "Current behaviour" |
-| **Pending merge (PR #132):** `RequestCloseReason.ASSET_RETIRED` | One new enum value, migration `20261204090000_asset_retired_close_reason`, the only Sprint 3 schema change. A retire declines every `PENDING` request on the asset with this reason. **Review 6189075919 (yiiipunn, CHANGES_REQUESTED on `49c9064`) found that the migration's rollback note is wrong**: once `ASSET_RETIRED` rows exist, the previous application's Prisma client returns 500 on request reads, so an application-only rollback is not safe. The final rollback note is TBD until #132 is fixed and merged. | PR #132 description and review |
+| `Asset.retiredAt` | Nullable timestamp. Set once by `POST /assets/:assetId/retire` (FR-15); a repeated retire is 409 `ASSET_ALREADY_RETIRED` and keeps the first value. Before #132 only fixtures set it. | schema; `asset-maintenance.ts`; `sprint-3-contracts.md` §2 |
+| `RequestCloseReason.ASSET_RETIRED` (PR #132) | One new enum value, migration `20261204090000_asset_retired_close_reason`, the only Sprint 3 schema change. A retire declines every `PENDING` request on the asset with this reason. **Rollback** (migration header, corrected after review finding F-01 on #132): the enum value is never dropped. Rolling the application back to a release without FR-15 is safe only while no row uses `ASSET_RETIRED`; after the first retirement the older Prisma client fails with 500 on request reads, so the rollback target must be a build whose schema keeps `ASSET_RETIRED`, or a separately reviewed data step must rewrite those rows first. The header gives the check query. | migration header; review 6189075919, approval 6189981905 |
 
 **Derived state (no stored copies).**
 - **Asset state** (`server/src/availability.ts`, `assetState`): `RETIRED` if `retiredAt` is set, otherwise `CHECKED_OUT` if an active loan exists, otherwise `AVAILABLE`. Only `AVAILABLE` is borrowable (`isBorrowable`). Catalog, request submission, checkout and return all use this one function.
@@ -382,15 +382,15 @@ The entities in §4 are unchanged. Since §4 was written, the schema (`server/pr
 
 All paths are under `/api`. Every domain route runs `requireAuth` first (`domain.ts`), and every write also requires Origin and CSRF (`requireCsrf`).
 
-| Method and path | Role | Status at `93c0964` |
+| Method and path | Role | Status at `1fe039d` |
 | --- | --- | --- |
 | `GET /health`, `GET /version`, `GET /ready` | Public | Built (`app.ts`) |
 | `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` | Login public (Origin check); others authenticated | Built (`auth.ts`) |
-| `GET /assets` | Either role | Built. **FR-16 query parameters (`q`, `category`, `available`): not started** |
+| `GET /assets` | Either role | Built. FR-16 optional `q`, `category`, `available` (PR #133, `catalog-search.ts`); unknown, repeated or out-of-range parameters give 400 `VALIDATION_ERROR` with fields |
 | `POST /assets` | Custodian | Built (FR-14, PR #118) |
-| `PATCH /assets/:assetId` | Custodian | Built (pre-Sprint 3 baseline, first-field validation, no UI). **FR-15 validation, response and UI: pending merge (#132)** |
-| `POST /assets/:assetId/retire` | Custodian | **Pending merge (#132)** |
-| `GET /inventory/assets` | Custodian | **Pending merge (#132**, implemented early from contract §4) |
+| `PATCH /assets/:assetId` | Custodian | Built; FR-15 all-field validation, response and UI (PR #132) |
+| `POST /assets/:assetId/retire` | Custodian | Built (PR #132) |
+| `GET /inventory/assets` | Custodian | Built (PR #132, implemented early from contract §4 for the FR-15 inventory panel) |
 | `GET /inventory/summary` | Custodian | **Not started (FR-17, #126)** |
 | `POST /requests`, `GET /requests/mine`, `GET /borrowing-quota`, `POST /requests/:id/cancel` | Borrower | Built |
 | `GET /requests/pending`, `POST /requests/:id/checkout`, `POST /requests/:id/decline` | Custodian | Built |
@@ -408,10 +408,10 @@ The §6 matrix still holds, with these additions:
 | Decline a pending request | 401 | 403 | Assigned assets only, else 404 |
 | Direct read `GET /requests/:id`, `GET /loans/:id` | 401 | Own records, else 404 | Assigned assets, else 404 |
 | `overdue` flag | n/a | On own loans only. The borrower key set is FEAT-05 §4 plus `overdue`, with no person names (AC-13-4) | On loans of assigned assets |
-| Retire, inventory list (pending merge, #132) | 401 | 403 | Assigned assets only, else 404; scope re-checked under the asset lock |
+| Retire, inventory list (#132) | 401 | 403 | Assigned assets only, else 404; scope re-checked under the asset lock |
 | Inventory summary (not started) | 401 (contract) | 403 (contract) | Assigned assets only (contract §4) |
 
-Lock order for custody changes is Asset first, then request or loan. Checkout, return and (pending merge) retire all take `Asset FOR UPDATE` and re-check scope under the lock (FEAT-04 TS-04R-19 pattern; PR #132 TS-15-06).
+Lock order for custody changes is Asset first, then request or loan. Checkout, return and retire all take `Asset FOR UPDATE` and re-check scope under the lock (FEAT-04 TS-04R-19 pattern; PR #132 TS-15-06). A checkout that waited while its asset was retired answers 409 `ASSET_UNAVAILABLE` (review finding F-04 on #132).
 
 ### F.4 Deployment as built
 
@@ -426,17 +426,17 @@ The "Deployed architecture" table above remains correct for the platform. Change
 | WIF verification | `wif-auth.yml` (keyless authentication check on `sprint-1-staging` and manual dispatch) and `wif-negative.yml` (untrusted-ref and wrong-audience probes must be rejected) | workflow files |
 | Serving (last record) | `e7c8401` (`d2-candidate`), revision `kitloop-e7c84019cfed-20261129155535`, deployed **manually, same SHA, through Cloud Shell** with `infra/gcp/release.sh` on 2026-11-29 23:01 ICT, because `deploy.yml` run 46273899299 skipped the release job. This replaces "Serving now: `69d4963`" in the table above. Current serving revision on 2026-12-04: **TBD** (not checked). | issue #105 comment 7258549147 |
 | Final release | Sprint 3 release PR to `main`, tag, deploy, post-deploy and persistence checks: **planned for 12 Dec**, not done | `sprint-3-contracts.md` §7 |
-| FR-15 migration | The final release will carry the first new migration since `69d4963` (if #132 merges). Its rollback plan is open (F.1). | PR #132 review |
+| FR-15 migration | The final release will carry the first new migration since `69d4963`. Rollback rules are in the migration header (F.1). | migration header |
 
 ### F.5 Feature design status
 
-| Feature | Design source | Status at `93c0964` |
+| Feature | Design source | Status at `1fe039d` |
 | --- | --- | --- |
 | FR-13 overdue | `sprint-3-contracts.md` §1 | Implemented and on staging (#130) |
 | FR-14 create | `FEAT-07-asset-create.md` r1.1 | Implemented, on staging and `main` (#118, #122) |
-| FR-15 edit/retire | `sprint-3-contracts.md` §2, r1.3 §6.2 on the PR branch | **Pending merge** (#132, changes requested) |
-| FR-16 search/filter | `sprint-3-contracts.md` §3 | **Not started** (#126) |
-| FR-17 summary | `sprint-3-contracts.md` §4 | **Not started** (#126); the list endpoint is pending merge in #132 |
+| FR-15 edit/retire | `sprint-3-contracts.md` §2, r1.4 §6.2 | Implemented and on staging (#132, `788ccc5`) |
+| FR-16 search/filter | `sprint-3-contracts.md` §3, r1.5 §6.3 | Implemented and on staging (#133, `1fe039d`) |
+| FR-17 summary | `sprint-3-contracts.md` §4 | **Not started** (#126); the list endpoint `GET /inventory/assets` is built (#132) |
 
 ### F.6 Differences between the sections above and the code (not corrected above)
 
