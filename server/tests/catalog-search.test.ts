@@ -20,6 +20,7 @@ const ids = {
   ret1: `S16-${S}-RET1`, // retired
   tri1: `S16-${S}-TRI1`, // name contains a literal "%"
   lns1: `S16-${S}-LNS1`, // checked out, category "Optics<s>"
+  und1: `S16-${S}-UND1`, // name contains a literal "_" (PR #133 review suggestion 2)
 };
 const fixtureIds = Object.values(ids);
 
@@ -64,6 +65,7 @@ beforeAll(async () => {
   await asset(ids.ret1, `Retired Camera ${s}`, `Cam${s}`, { retiredAt: new Date() });
   await asset(ids.tri1, `Tripod 50% ${s}`, `Support${s}`);
   await asset(ids.lns1, `Cam${s} lens`, `Optics${s}`);
+  await asset(ids.und1, `Patch_cable ${s}`, `Cable${s}`);
   await loan(ids.mic1, false);
   await loan(ids.mic2, true);
   await loan(ids.lns1, false);
@@ -104,14 +106,14 @@ describe("FR-16 catalog search and filter API", () => {
 
   it("TS-16-01 AC-16-1/3 [RED]: fixture expectations (mixed case, Asset ID, wildcards literal, retired never shown)", async () => {
     const cases: [Criteria, string[]][] = [
-      [{ q: s }, [ids.cam1, ids.cam2, ids.lns1, ids.mic1, ids.mic2, ids.tri1]],
+      [{ q: s }, [ids.cam1, ids.cam2, ids.lns1, ids.mic1, ids.mic2, ids.tri1, ids.und1]],
       [{ q: `${S}-cam1`.toLowerCase() }, [ids.cam1]],
       [{ q: "50%" }, [ids.tri1]],
       [{ q: `retired camera ${s}` }, []],
       [{ category: `CAM${s}` }, [ids.cam1, ids.cam2]],
       [{ category: "Cam" }, []],
       [{ q: s, available: "false" }, [ids.lns1, ids.mic1]],
-      [{ q: s, available: "true" }, [ids.cam1, ids.cam2, ids.mic2, ids.tri1]],
+      [{ q: s, available: "true" }, [ids.cam1, ids.cam2, ids.mic2, ids.tri1, ids.und1]],
       [{ q: s, category: `Audio${s}`, available: "false" }, [ids.mic1]],
       [{ category: `Cam${s}`, available: "false" }, []],
     ];
@@ -123,6 +125,8 @@ describe("FR-16 catalog search and filter API", () => {
     // "%" and "_" are literal characters, not LIKE wildcards.
     const underscore = await get("?q=_");
     expect((underscore.body as Item[]).every(item => item.assetId.includes("_") || item.name.includes("_"))).toBe(true);
+    // Not vacuous: the "_" fixture must be found, and nothing without "_" is.
+    expect(fixtures(underscore.body)).toEqual([ids.und1]);
     const percent = await get("?q=%25");
     expect(fixtures(percent.body)).toEqual([ids.tri1]);
   });

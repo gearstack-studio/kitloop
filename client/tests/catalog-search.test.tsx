@@ -77,7 +77,7 @@ describe('FR-16 catalog search and filter UI (mocked HTTP)', () => {
     await userEvent.type(search(), 'mirror')
     await vi.waitFor(() => expect(queries.at(-1)).toBe('?q=mirror&category=Camera&available=true'))
     // Wait for the response to render, not only for the request to be sent (CI run 47341243400 caught this race).
-    await vi.waitFor(() => expect(within(catalog()).queryByText('Loading equipment…')).toBeNull())
+    await vi.waitFor(() => expect(catalog().getAttribute('aria-busy')).toBe('false'))
     expect(shown()).toEqual(['KL-CAM-001'])
     // The category list still comes from the unfiltered catalog.
     expect([...category().options].map(option => option.textContent)).toEqual(['All categories', 'Audio', 'Camera'])
@@ -128,5 +128,28 @@ describe('FR-16 catalog search and filter UI (mocked HTTP)', () => {
     await new Promise(resolve => setTimeout(resolve, 50))
     expect(shown()).toEqual(['KL-MIC-001'])
     expect(search().value).toBe('mic')
+  })
+
+  it('TS-16-04 [RED] (PR #133 review suggestion 1): while a newer read is in flight the previous cards stay, marked busy, with no loading flash', async () => {
+    render(<App />)
+    await vi.waitFor(() => expect(shown()).toHaveLength(3))
+    hold.mic = undefined
+    await userEvent.type(search(), 'mic')
+    await vi.waitFor(() => expect(queries).toContain('?q=mic'))
+    expect(shown()).toEqual(['KL-CAM-001', 'KL-CAM-002', 'KL-MIC-001'])
+    expect(catalog().getAttribute('aria-busy')).toBe('true')
+    expect(within(catalog()).queryByText('Loading equipment…')).toBeNull()
+    hold.mic!()
+    await vi.waitFor(() => expect(shown()).toEqual(['KL-MIC-001']))
+    expect(catalog().getAttribute('aria-busy')).toBe('false')
+    // A further query keeps the filtered cards (not the full catalog) on screen until its answer arrives.
+    hold.field = undefined
+    await userEvent.clear(search())
+    await userEvent.type(search(), 'field')
+    await vi.waitFor(() => expect(queries).toContain('?q=field'))
+    expect(shown()).toEqual(['KL-MIC-001'])
+    expect(catalog().getAttribute('aria-busy')).toBe('true')
+    hold.field!()
+    await vi.waitFor(() => expect(shown()).toEqual(['KL-CAM-002', 'KL-MIC-001']))
   })
 })
