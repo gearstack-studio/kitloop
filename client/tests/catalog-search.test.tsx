@@ -53,7 +53,7 @@ describe('FR-16 catalog search and filter UI (mocked HTTP)', () => {
     await vi.waitFor(() => expect(shown()).toHaveLength(3))
     expect(search().value).toBe('')
     expect([...category().options].map(option => option.textContent)).toEqual(['All categories', 'Audio', 'Camera'])
-    expect([...availability().options].map(option => option.textContent)).toEqual(['Any availability', 'Available', 'Checked out'])
+    expect([...availability().options].map(option => option.textContent)).toEqual(['Any availability', 'Available only', 'Checked out only'])
     expect(queries).toEqual([''])
   })
 
@@ -72,7 +72,7 @@ describe('FR-16 catalog search and filter UI (mocked HTTP)', () => {
     await vi.waitFor(() => expect(shown()).toHaveLength(3))
     await userEvent.selectOptions(category(), 'Camera')
     await vi.waitFor(() => expect(shown()).toEqual(['KL-CAM-001', 'KL-CAM-002']))
-    await userEvent.selectOptions(availability(), 'Available')
+    await userEvent.selectOptions(availability(), 'Available only')
     await vi.waitFor(() => expect(shown()).toEqual(['KL-CAM-001']))
     await userEvent.type(search(), 'mirror')
     await vi.waitFor(() => expect(queries.at(-1)).toBe('?q=mirror&category=Camera&available=true'))

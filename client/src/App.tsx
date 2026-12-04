@@ -3,6 +3,7 @@ import Brand from './components/Brand'
 import Landing from './Landing'
 import Backdrop from './components/Backdrop'
 import Catalog, { type Asset, type CatalogStatus } from './components/Catalog'
+import { categoriesOf, filterQuery, filtersFromSearch, noFilters, type CatalogFilters } from './catalogFilters'
 import Requests, { BorrowRequestForm, type BorrowRequest, type RequestStatus } from './components/Requests'
 import Checkout from './components/Checkout'
 import IdentityTag from './components/IdentityTag'
@@ -81,6 +82,11 @@ function App() {
   const [notice, setNotice] = useState('')
   const [assets, setAssets] = useState<Asset[]>([])
   const [catalogStatus, setCatalogStatus] = useState<CatalogStatus>('loading')
+  // FR-16: `assets` stays the unfiltered catalog (checkout picker, request form, category list, eligibility);
+  // the catalog panel shows `filteredRead` while any criterion is set.
+  const [filters, setFilters] = useState<CatalogFilters>(() => filtersFromSearch(window.location.search))
+  const [filteredRead, setFilteredRead] = useState<{ query: string; status: 'ready' | 'error'; assets: Asset[] } | null>(null)
+  const [filterRetry, setFilterRetry] = useState(0)
   const [requests, setRequests] = useState<BorrowRequest[]>([])
   const [requestStatus, setRequestStatus] = useState<RequestStatus>('loading')
   const [selectedAsset, setSelectedAsset] = useState('')
@@ -92,6 +98,7 @@ function App() {
 
   const endSession = useCallback((message: string) => {
     sessionEpoch.current++
+    setFilters(noFilters); setFilteredRead(null)
     setIdentity(null); setLifecycleActions(false); setLoanMaxDays(null); setCsrf(''); setAssets([]); setCatalogStatus('loading'); setRequests([]); setRequestStatus('loading'); setSelectedAsset(''); setLoans([]); setLoanStatus('loading'); setQuotaEnabled(false); setQuota(null); setQuotaStatus('loading'); setNotice(message); setError('')
   }, [])
 
@@ -179,6 +186,30 @@ function App() {
     void loadLoans(identity.role, controller.signal)
     return () => { active = false; controller.abort() }
   }, [identity, endSession, loadLoans, loadRequests])
+
+  // FR-16 filtered catalog read. It reruns when the criteria change, after every unfiltered catalog refresh (checkout,
+  // return, create...) and on retry. A superseded read is aborted and its late response ignored.
+  const filterParams = filterQuery(filters)
+  useEffect(() => {
+    if (!identity || !filterParams) return
+    const epoch = sessionEpoch.current
+    const controller = new AbortController()
+    const isCurrent = () => !controller.signal.aborted && epoch === sessionEpoch.current
+    api<Asset[]>(`/assets${filterParams}`, { signal: controller.signal }).then(({ data }) => {
+      if (isCurrent()) setFilteredRead({ query: filterParams, status: 'ready', assets: data })
+    }, (failure: ApiFailure) => {
+      if (!isCurrent()) return
+      if (failure.status === 401) endSession('Your session has ended. Please sign in again.')
+      else setFilteredRead({ query: filterParams, status: 'error', assets: [] })
+    })
+    return () => controller.abort()
+  }, [identity, filterParams, assets, filterRetry, endSession])
+
+  // FR-16: the URL carries the criteria on the dashboard, so a reload keeps them.
+  useEffect(() => {
+    if (!identity || path !== '/dashboard' || window.location.search === filterParams) return
+    window.history.replaceState(null, '', `${window.location.pathname}${filterParams}`)
+  }, [identity, path, filterParams])
 
   // CR-01 (#82): read the quota on borrower sign-in and on session restore.
   useEffect(() => {
@@ -373,7 +404,11 @@ function App() {
       {error && <p className="alert" role="alert">{error}</p>}{notice && <p className="notice" role="status">{notice}</p>}
       {identity.role === 'BORROWER' && <BorrowerNav path={route} />}
       {identity.role === 'CUSTODIAN' && <AssetCreate busy={busy} onCreate={createAsset} />}
-      {route !== '/requests' && <Catalog assets={assets} status={catalogStatus} onRetry={retryCatalog}
+      {route !== '/requests' && <Catalog
+        assets={!filterParams ? assets : filteredRead?.query === filterParams ? filteredRead.assets : []}
+        status={!filterParams || catalogStatus !== 'ready' ? catalogStatus : filteredRead?.query === filterParams ? filteredRead.status : 'loading'}
+        onRetry={!filterParams || catalogStatus !== 'ready' ? retryCatalog : () => setFilterRetry(count => count + 1)}
+        filters={filters} categories={categoriesOf(assets)} onFilters={setFilters}
         canRequest={identity.role === 'BORROWER'} requests={requests} requestStatus={requestStatus}
         busy={busy} quota={identity.role === 'BORROWER' ? quotaState : 'off'}
         onRetryQuota={() => { setQuotaStatus('loading'); void loadQuota() }}
