@@ -20,6 +20,8 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async (input: string, options?: RequestInit) => {
     const path = new URL(input).pathname
     if (path === '/api/auth/me') return json({ id: 'C1', role: 'CUSTODIAN' })
+    // FR-15 (#125): custodians also read their inventory list; an empty list keeps this test's scope unchanged.
+    if (path === '/api/inventory/assets') return json([])
     if (path === '/api/assets') return json([{ ...asset, available: !checkedOut && !unavailable }])
     if (path === '/api/requests/pending') {
       if (checkedOut && mode === 'refresh-error') return json({ error: { message: 'Read failed' } }, 500)

@@ -19,6 +19,9 @@ export function databaseUrl(env: NodeJS.ProcessEnv): string {
  * compatibility release) the server reads every request status but writes only PENDING and CHECKED_OUT, like the
  * pre-lifecycle revision 8b6e5a9, so that revision stays a safe traffic rollback target. "enabled" (phase 2) turns on
  * checkout auto-decline, borrower cancel and custodian decline. Any other value is a startup configuration error.
+ * FR-15 (#125, PR #132 review): asset retirement does NOT follow this flag. It always declines the asset's PENDING
+ * requests (ASSET_RETIRED), because a request for a retired asset can never be fulfilled (BR-13). Production has run
+ * phase 2 since CR-01, and the 8b6e5a9 rollback target predates FR-15 anyway (see the FR-15 migration's rollback note).
  */
 export function requestLifecycleWrites(env: NodeJS.ProcessEnv): boolean {
   const value = env.REQUEST_LIFECYCLE_WRITES;

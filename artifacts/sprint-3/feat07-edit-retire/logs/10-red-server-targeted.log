@@ -1,0 +1,225 @@
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 C:/SE/kitloop-125/server
+
+ ❯ tests/asset-maintenance.test.ts (14 tests | 11 failed) 8651ms
+   ❯ FR-15 edit: PATCH /api/assets/:assetId (PostgreSQL) (5)
+     × TS-15-01 AC-15-1 [RED]: valid padded edit returns the trimmed catalog DTO plus `retired`, persisted and in the catalog 51ms
+     × TS-15-01 AC-15-1 [RED]: every invalid field is reported at once, Asset ID and unknown keys included; nothing changes 21ms
+   ❯ FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL) (7)
+     × TS-15-02 AC-15-2 [RED]: retire with no loan → 200 retired; leaves the catalog; requests and checkout rejected; PENDING declined 63ms
+     × TS-15-03 AC-15-3 [RED]: retire with an active loan → 409 ASSET_HAS_ACTIVE_LOAN, unchanged; after the return it succeeds 98ms
+     × TS-15-04 AC-15-4 [RED]: a repeated retire → 409 ASSET_ALREADY_RETIRED and the first retiredAt is kept 20ms
+     × TS-15-01/02 AC-15-1 [RED]: retire access: foreign custodian and unknown 404, borrower 403, anonymous 401, no CSRF 403, body 400 33ms
+     × TS-15-05 AC-15-5 [RED]: concurrent retire+checkout and retire+return never leave a retired asset with an active loan (×10) 2187ms
+     × TS-15-05 AC-15-5 / BR-13 [RED]: concurrent retire and request submission never leave a PENDING request on a retired asset (×10) 42ms
+     × TS-15-06 AC-15-1/5 [RED]: retire waits on the asset lock and re-checks scope under it (assignment removed: 404) 3070ms
+   ❯ GET /api/inventory/assets (contract §4; the FR-15 custodian inventory list) (2)
+     × FR-15 UI / AC-17-2 [RED]: lists only the caller's assigned assets, retired included, with assetState 38ms
+     × FR-15 UI / AC-17-2 [RED]: borrower 403, anonymous 401, query parameters 400 13ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/asset-maintenance.test.ts > FR-15 edit: PATCH /api/assets/:assetId (PostgreSQL) > TS-15-01 AC-15-1 [RED]: valid padded edit returns the trimmed catalog DTO plus `retired`, persisted and in the catalog
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+- Expected
++ Received
+
+  {
+    "assetId": "F15-1E29A979-C451-4A83",
+-   "available": true,
+    "category": "Video",
+    "description": "New text",
+    "name": "Edited camera",
+-   "retired": false,
++   "retiredAt": null,
+  }
+
+ ❯ tests/asset-maintenance.test.ts:80:27
+     78|     const response = await patch(custodian, assetId, { name: "  Edited…
+     79|     expect(response.status).toBe(200);
+     80|     expect(response.body).toEqual({ assetId, name: "Edited camera", ca…
+       |                           ^
+     81|     expect(await assetRow(assetId)).toMatchObject({ name: "Edited came…
+     82|     const catalog = await request(app).get("/api/assets").set("Cookie"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/asset-maintenance.test.ts > FR-15 edit: PATCH /api/assets/:assetId (PostgreSQL) > TS-15-01 AC-15-1 [RED]: every invalid field is reported at once, Asset ID and unknown keys included; nothing changes
+TypeError: Cannot convert undefined or null to object
+ ❯ tests/asset-maintenance.test.ts:99:19
+     97|     expect(response.status).toBe(400);
+     98|     expect(response.body.error.code).toBe("VALIDATION_ERROR");
+     99|     expect(Object.keys(response.body.error.fields).sort()).toEqual(["a…
+       |                   ^
+    100|     expect(await assetRow(assetId)).toEqual(before);
+    101|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/asset-maintenance.test.ts > FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL) > TS-15-02 AC-15-2 [RED]: retire with no loan → 200 retired; leaves the catalog; requests and checkout rejected; PENDING declined
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/asset-maintenance.test.ts:130:29
+    128|     expect(earlier.status).toBe(201);
+    129|     const response = await retire(custodian, assetId);
+    130|     expect(response.status).toBe(200);
+       |                             ^
+    131|     expect(response.body).toMatchObject({ assetId, retired: true, avai…
+    132|     expect((await assetRow(assetId)).retiredAt).not.toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/asset-maintenance.test.ts > FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL) > TS-15-03 AC-15-3 [RED]: retire with an active loan → 409 ASSET_HAS_ACTIVE_LOAN, unchanged; after the return it succeeds
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/asset-maintenance.test.ts:157:28
+    155|     expect(loan.status).toBe(201);
+    156|     const blocked = await retire(custodian, assetId);
+    157|     expect(blocked.status).toBe(409);
+       |                            ^
+    158|     expect(blocked.body.error.code).toBe("ASSET_HAS_ACTIVE_LOAN");
+    159|     expect((await assetRow(assetId)).retiredAt).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/asset-maintenance.test.ts > FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL) > TS-15-04 AC-15-4 [RED]: a repeated retire → 409 ASSET_ALREADY_RETIRED and the first retiredAt is kept
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/asset-maintenance.test.ts:168:55
+    166|   it("TS-15-04 AC-15-4 [RED]: a repeated retire → 409 ASSET_ALREADY_RE…
+    167|     const assetId = await asset();
+    168|     expect((await retire(custodian, assetId)).status).toBe(200);
+       |                                                       ^
+    169|     const first = (await assetRow(assetId)).retiredAt;
+    170|     const again = await retire(otherCustodian, assetId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/asset-maintenance.test.ts > FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL) > TS-15-01/02 AC-15-1 [RED]: retire access: foreign custodian and unknown 404, borrower 403, anonymous 401, no CSRF 403, body 400
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/asset-maintenance.test.ts:180:54
+    178|     expect((await retire(foreignCustodian, assetId)).status).toBe(404);
+    179|     expect((await retire(custodian, "NO-SUCH-ASSET-15")).status).toBe(…
+    180|     expect((await retire(borrower, assetId)).status).toBe(403);
+       |                                                      ^
+    181|     expect((await retire(null, assetId)).status).toBe(401);
+    182|     expect((await post(custodian, `/assets/${assetId}/retire`, undefin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/asset-maintenance.test.ts > FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL) > TS-15-05 AC-15-5 [RED]: concurrent retire+checkout and retire+return never leave a retired asset with an active loan (×10)
+AssertionError: expected [ 200, 409 ] to include 404
+ ❯ tests/asset-maintenance.test.ts:193:26
+    191|       const pending = await submit(borrower, a);
+    192|       const [r1, c1] = await Promise.all([retire(custodian, a), checko…
+    193|       expect([200, 409]).toContain(r1.status);
+       |                          ^
+    194|       expect([201, 409]).toContain(c1.status);
+    195|       // retire vs return of an active loan
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/asset-maintenance.test.ts > FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL) > TS-15-05 AC-15-5 / BR-13 [RED]: concurrent retire and request submission never leave a PENDING request on a retired asset (×10)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/asset-maintenance.test.ts:215:24
+    213|       const assetId = await asset();
+    214|       const [r, s] = await Promise.all([retire(custodian, assetId), su…
+    215|       expect(r.status).toBe(200);
+       |                        ^
+    216|       expect([201, 409]).toContain(s.status);
+    217|       expect(await prisma.borrowRequest.count({ where: { assetId, stat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/asset-maintenance.test.ts > FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL) > TS-15-06 AC-15-1/5 [RED]: retire waits on the asset lock and re-checks scope under it (assignment removed: 404)
+Error: the retire never waited on the asset row lock
+ ❯ prisma.$transaction.timeout tests/asset-maintenance.test.ts:233:42
+    231|           WHERE datname = current_database() AND wait_event_type = 'Lo…
+    232|         if (waiting > 0) break;
+    233|         if (Date.now() > deadline) throw new Error("the retire never w…
+       |                                          ^
+    234|         await new Promise(resolve => setTimeout(resolve, 50));
+    235|       }
+ ❯ Proxy._transactionWithCallback node_modules/@prisma/client/src/runtime/getPrismaClient.ts:722:18
+ ❯ tests/asset-maintenance.test.ts:224:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/asset-maintenance.test.ts > GET /api/inventory/assets (contract §4; the FR-15 custodian inventory list) > FR-15 UI / AC-17-2 [RED]: lists only the caller's assigned assets, retired included, with assetState
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/asset-maintenance.test.ts:248:57
+    246|     const available = await asset("Inventory available");
+    247|     const retiredId = await asset("Inventory retired");
+    248|     expect((await retire(custodian, retiredId)).status).toBe(200);
+       |                                                         ^
+    249|     const foreign = `F15-FOREIGN-${randomUUID().slice(0, 8).toUpperCas…
+    250|     assetIds.push(foreign);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  tests/asset-maintenance.test.ts > GET /api/inventory/assets (contract §4; the FR-15 custodian inventory list) > FR-15 UI / AC-17-2 [RED]: borrower 403, anonymous 401, query parameters 400
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/asset-maintenance.test.ts:264:101
+    262|
+    263|   it("FR-15 UI / AC-17-2 [RED]: borrower 403, anonymous 401, query par…
+    264|     expect((await request(app).get("/api/inventory/assets").set("Cooki…
+       |                                                                                                     ^
+    265|     expect((await request(app).get("/api/inventory/assets")).status).t…
+    266|     expect((await request(app).get("/api/inventory/assets?all=1").set(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  11 failed | 22 passed (33)
+   Start at  15:26:51
+   Duration  18.12s (tests 92%, import 5%, transform 3%)
+

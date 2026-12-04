@@ -10,13 +10,13 @@ import { prisma } from "./db.js";
 export type AssetDraft = { assetId: string; name: string; category: string; description: string };
 
 const ASSET_ID = /^[A-Z0-9]+(?:-[A-Z0-9]+)*$/;
-const rules: Record<keyof AssetDraft, { max: number; min: number; message: string; pattern?: RegExp }> = {
+export const assetFieldRules: Record<keyof AssetDraft, { max: number; min: number; message: string; pattern?: RegExp }> = {
   assetId: { min: 3, max: 40, pattern: ASSET_ID, message: "Use 3–40 capital letters, digits and single hyphens, for example KL-CAM-003" },
   name: { min: 1, max: 200, message: "Enter a name (up to 200 characters)" },
   category: { min: 1, max: 100, message: "Enter a category (up to 100 characters)" },
   description: { min: 1, max: 1000, message: "Enter a description (up to 1000 characters)" },
 };
-const keys = Object.keys(rules) as (keyof AssetDraft)[];
+const keys = Object.keys(assetFieldRules) as (keyof AssetDraft)[];
 const invalid = (fields?: Record<string, string>) =>
   new ApiError(400, "VALIDATION_ERROR", "Check the highlighted asset fields", fields);
 
@@ -28,7 +28,7 @@ export function assetInput(body: unknown): AssetDraft {
   const fields: Record<string, string> = Object.create(null);
   const draft = {} as AssetDraft;
   for (const key of keys) {
-    const rule = rules[key];
+    const rule = assetFieldRules[key];
     const value = typeof record[key] === "string" ? (record[key] as string).trim() : null;
     if (value === null || value.length < rule.min || value.length > rule.max || (rule.pattern && !rule.pattern.test(value))) {
       fields[key] = rule.message;
