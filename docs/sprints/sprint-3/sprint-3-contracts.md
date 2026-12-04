@@ -9,6 +9,7 @@ Baseline: `sprint-3-staging` at `8f03034`. That is Sprint 1, the Lab 7 CR-01 rel
 | r1 | 2026-11-29 | First contract for FR-13, FR-15, FR-16 and FR-17, plus the Sprint 3 status table and remaining-work plan |
 | r1.1 | 2026-11-29 | DEV4952's review of #115: (1) §7 states the exam-period deviation from plan.md's mitigation honestly; (2) FR-14 target 29 Nov as the D2 Part C workflow; (3) FR-13 sort is client-only, and the affected tests are named; (4) FR-17's two endpoints are described separately |
 | r1.2 | 2026-12-03 | Status only, no contract wording change: §6.1 records FR-13 implemented and tested (#124). FR-13 owner moves from yiiipunn to DEV4952 (final-delivery split, #124); yiiipunn reviews. Disclosed deviations from §1: (a) two more existing key-set assertions needed the new key besides those listed (TS-05R-06 in GREEN, e2e spec 10 step 5); (b) TS-13-05 (e2e spec 12) was written in the GREEN commit, not the RED commit (§6.1) |
+| r1.3 | 2026-12-04 | Status only, no contract wording change: §6.2 records FR-15 implemented and tested (#125). FR-15 owner is DEV4952 for edit **and** retire (was "DEV4952 (edit), yiiipunn (retire)"; final-delivery split, #125); yiiipunn reviews. `GET /api/inventory/assets` (§4) is implemented early, exactly as §4 defines it, because the FR-15 UI needs the caller's asset list; FR-17 (#126) keeps the summary endpoint, the panel and TS-17-01 to 05. Decisions inside §2 that the contract left open are listed in §6.2 |
 
 Conventions used by every contract below:
 - **Errors:** the existing envelope `{ error: { code, message, fields? } }`. The status codes are 401 `UNAUTHENTICATED`, 403 `FORBIDDEN` / `FORBIDDEN_ORIGIN` / `INVALID_CSRF`, 404 `NOT_FOUND` (no disclosure), 400 `VALIDATION_ERROR` / `INVALID_JSON`, and 413.
@@ -176,9 +177,22 @@ The 29 November table above is kept unchanged as history.
 
 | Feature | Implementation | Verification | Status |
 | --- | --- | --- | --- |
-| FEAT-05 overdue (FR-13, BR-12) | DEV4952, #124, branch `feature/124-fr13-overdue`, PR #130 | TS-13-01 to 04: RED in `dffa42b`, then GREEN in `e79a83f`. **TS-13-05 (e2e spec 12) was first committed in GREEN `e79a83f` and has no RED log from this branch**; yiiipunn ran it on `dffa42b` during review and it failed because the badge was missing. Logs in `artifacts/sprint-3/feat05-overdue/` | Implemented and tested on the branch; reviewed by yiiipunn on PR #130 (approve with observations) |
+| FEAT-05 overdue (FR-13, BR-12) | DEV4952, #124, branch `feature/124-fr13-overdue`, PR #130 | TS-13-01 to 04: RED in `dffa42b`, then GREEN in `e79a83f`. **TS-13-05 (e2e spec 12) was first committed in GREEN `e79a83f` and has no RED log from this branch**; yiiipunn ran it on `dffa42b` during review and it failed because the badge was missing. Logs in `artifacts/sprint-3/feat05-overdue/` | Implemented and tested; approved by yiiipunn on PR #130 and merged into `sprint-3-staging` (`93c0964`) |
 
 Known limitation (FR-13): overdue is computed when loans are read. A page left open does not change the badge when `dueAt` passes; it appears after the next reload or loan refresh. The checkout and return responses also carry `overdue` through `loanDto`, and it is always `false` there.
+
+### 6.2 Status update, 4 December (r1.3): FR-15
+
+| Feature | Implementation | Verification | Status |
+| --- | --- | --- | --- |
+| FEAT-07 edit/retire (FR-15, BR-13, BR-05) | DEV4952, #125, branch `feature/125-fr15-edit-retire`; migration `20261204090000_asset_retired_close_reason` | TS-15-01 to 08, all with a RED run in the test-only commit (TS-15-08 e2e spec 13 included); GREEN logs in `artifacts/sprint-3/feat07-edit-retire/` | Implemented and tested on the branch; awaiting yiiipunn's review, then `sprint-3-staging` |
+
+Decisions taken inside §2 where the contract was silent (for review):
+- **Edit body:** only the supplied fields change (partial edit). An empty object is 400. `assetId` in the body is reported as "The Asset ID cannot be changed", and other unknown keys as "Not an asset field". The field limits are FR-14's (name 200, category 100, description 1000).
+- **Retire response:** the catalog-style DTO plus `retired`, and also `declinedRequests` (the number of PENDING requests declined in step 7), which the UI uses in its notice.
+- **Request submission vs retire:** not listed in AC-15-5, but tested in TS-15-05. The retire's `FOR UPDATE` on the asset conflicts with the `FOR KEY SHARE` lock that a request insert takes through its foreign key. A concurrent submission therefore either commits first and is declined, or is rejected with 409 `ASSET_UNAVAILABLE`. No PENDING request is left on a retired asset (×10, 3 repeated runs).
+- **UI:** a custodian "My inventory" panel lists `GET /api/inventory/assets`. Retire is offered only for AVAILABLE assets (a checked-out asset shows "Return the loan before retiring."; the server still enforces 409). Retired assets show no actions. The UI does not edit retired assets, but the API allows it (SDS §5.6 does not forbid it).
+- **Migration rollback:** an enum value cannot be dropped. The migration file states how to roll back the application only (see its header).
 
 ## 7. Remaining work to 13 December
 
@@ -193,7 +207,7 @@ Target dates are the day the feature PR is merged into `sprint-3-staging`.
 | --- | --- | --- | --- | --- | --- |
 | FR-14 | AC-14-1 to 8; TS-14-01 to 15; production verification | Contract approved (#111); implementation PR #118 (review: changes requested) | DEV4952 | #113 (done, CI available) | **29 Nov**: the D2 Part C workflow |
 | FR-13 | AC-13-1 to 4; TS-13-01 to 05 | Contract r1; implemented in PR #130 (r1.2) | DEV4952 (r1.2; was yiiipunn) | FEAT-05 revision of the borrower key set | 3 Dec |
-| FR-15 | AC-15-1 to 6; TS-15-01 to 08; enum migration review | Contract r1; `PATCH` baseline | DEV4952 (edit), yiiipunn (retire) | FR-14 merged; migration review | 6 Dec |
+| FR-15 | AC-15-1 to 6; TS-15-01 to 08; enum migration review | Contract r1; `PATCH` baseline; implemented on branch `feature/125-fr15-edit-retire` (r1.3, §6.2) | DEV4952 (edit and retire, r1.3; was DEV4952 edit / yiiipunn retire) | FR-14 merged; migration review | 6 Dec |
 | FR-16 | AC-16-1 to 4; TS-16-01 to 05 | Contract r1 | yiiipunn | none | 7 Dec |
 | FR-17 | AC-17-1 to 4; TS-17-01 to 05 | Contract r1 | DEV4952 | FR-15 retire (for the retired bucket) | 9 Dec |
 | UAT re-tests | Team 7 re-test of UAT-E01 and the Sprint 2/3 journeys | Part A register | both | Sprint 3 release candidate | 11 Dec |
