@@ -1,7 +1,6 @@
 import { RequestStatus, Role } from "@prisma/client";
 import { Router } from "express";
 import { ApiError } from "./api-error.js";
-import { activeLoanWhere, assetState } from "./availability.js";
 import { requireAuth, requireCsrf, requireRole } from "./auth.js";
 import { prisma } from "./db.js";
 import { createBorrowRequest, readBorrowingQuota, requestAssetId, requestDetails } from "./borrow-requests.js";
@@ -10,6 +9,7 @@ import { borrowingQuota, requestLifecycleWrites } from "./config.js";
 import { cancelInput, cancelRequest, declineInput, declineRequest } from "./request-lifecycle.js";
 import { returnInput, returnLoan } from "./loan-return.js";
 import { assetInput, createAsset } from "./asset-create.js";
+import { catalogFilters, listCatalog } from "./catalog-search.js";
 
 export const domainRouter = Router();
 domainRouter.use(requireAuth);
@@ -33,32 +33,10 @@ function recordId(value: unknown): string {
   return value;
 }
 
-domainRouter.get("/assets", async (_request, response) => {
-  const rows = await prisma.asset.findMany({
-    where: { retiredAt: null },
-    select: {
-      assetId: true,
-      name: true,
-      category: true,
-      description: true,
-      retiredAt: true,
-      _count: { select: { loans: { where: activeLoanWhere } } },
-    },
-    orderBy: [{ name: "asc" }, { assetId: "asc" }],
-  });
-  // Public catalog DTO: an explicit allowlist, never the database row (FEAT-02 contract section 5.1).
-  const catalog = rows
-    .map((row) => ({ row, state: assetState({ retiredAt: row.retiredAt, activeLoanCount: row._count.loans }) }))
-    .filter(({ state }) => state !== "RETIRED")
-    .map(({ row, state }) => ({
-      assetId: row.assetId,
-      name: row.name,
-      category: row.category,
-      description: row.description,
-      available: state === "AVAILABLE",
-    }));
-  response.set("Cache-Control", "no-store");
-  response.json(catalog);
+// FEAT-02 catalog with FR-16 search and filter (sprint-3-contracts §3); the router sets Cache-Control: no-store.
+domainRouter.get("/assets", async (request, response) => {
+  const filters = catalogFilters(request.query);
+  response.json(await listCatalog(filters));
 });
 
 // FEAT-07 asset creation (FR-14, BR-03, BR-05, NFR-03): custodian-only, CSRF-protected; every invalid field reported.
