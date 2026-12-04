@@ -1,4 +1,4 @@
-import { Role } from "@prisma/client";
+import { PrismaClient, Role } from "@prisma/client";
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { bootstrap, parseBootstrap, type BootstrapInput } from "../src/bootstrap.js";
@@ -57,6 +57,28 @@ describe("Explicit production bootstrap", () => {
     expect(await prisma.user.findUniqueOrThrow({ where: { username: before.username } })).toEqual(before);
     expect(await prisma.asset.count({ where: { assetId: input.assets[0].assetId } })).toBe(1);
   });
+  // #131: on a slow first connection (Windows, Cloud SQL cold start) a concurrent bootstrap had to wait more than
+  // Prisma's default 2 s interactive-transaction maxWait and failed with "Unable to start a transaction in the given
+  // time". A one-connection pool held by another transaction for 3.5 s reproduces the wait deterministically.
+  it("#131: waits for a busy connection longer than Prisma's 2 s default maxWait instead of failing", async () => {
+    const url = new URL(process.env.DATABASE_URL ?? "");
+    url.searchParams.set("connection_limit", "1");
+    const single = new PrismaClient({ datasourceUrl: url.toString() });
+    try {
+      let started!: () => void;
+      const holding = new Promise<void>(resolve => { started = resolve; });
+      const hold = single.$transaction(async transaction => {
+        started();
+        await transaction.$queryRaw`SELECT pg_sleep(3.5)::text`;
+      }, { timeout: 15000 });
+      await holding;
+      await expect(bootstrap(single, input)).resolves.toBeUndefined();
+      await hold;
+      expect(await prisma.asset.count({ where: { assetId: input.assets[0].assetId } })).toBe(1);
+    } finally {
+      await single.$disconnect();
+    }
+  }, 30000);
   it("rolls back earlier inserts if a later account has a conflicting role", async () => {
     await bootstrap(prisma, input);
     await expect(bootstrap(prisma, {
