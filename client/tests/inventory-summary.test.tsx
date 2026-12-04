@@ -8,6 +8,8 @@ import App from '../src/App'
 type Summary = { total: number; available: number; checkedOut: number; retired: number }
 let role: 'CUSTODIAN' | 'BORROWER'
 let retired: boolean, failSummary: boolean, calls: { method: string; path: string }[]
+/** When set, GET /api/inventory/summary waits for this promise before answering (a refresh still in flight). */
+let summaryGate: Promise<void> | null
 const camera = { assetId: 'KL-CAM-001', name: 'Field camera', category: 'Camera' }
 const tripod = { assetId: 'KL-TRI-002', name: 'Carbon tripod', category: 'Support' }
 
@@ -19,13 +21,14 @@ const summaryNow = (): Summary => ({ total: 2, available: retired ? 0 : 1, check
 beforeEach(() => {
   window.history.replaceState(null, '', '/dashboard')
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
-  role = 'CUSTODIAN'; retired = false; failSummary = false; calls = []
+  role = 'CUSTODIAN'; retired = false; failSummary = false; calls = []; summaryGate = null
   vi.stubGlobal('fetch', vi.fn(async (input: string, options?: RequestInit) => {
     const path = new URL(input).pathname
     const method = options?.method ?? 'GET'
     calls.push({ method, path })
     if (path === '/api/auth/me') return json({ id: role === 'CUSTODIAN' ? 'C1' : 'B1', role })
     if (path === '/api/inventory/summary') {
+      if (summaryGate) await summaryGate
       return failSummary ? json({ error: { code: 'INTERNAL_ERROR', message: 'Unavailable' } }, 500) : json(summaryNow())
     }
     if (path === '/api/inventory/assets') {
@@ -68,6 +71,24 @@ describe('FR-17 Inventory summary panel (mocked HTTP)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Confirm retirement of Field camera, KL-CAM-001' }))
     await vi.waitFor(() => expect(shownCounts()).toEqual({ Total: '2', Available: '0', 'Checked out': '1', Retired: '1' }))
     expect(calls.filter(call => call.path === '/api/inventory/summary').length).toBeGreaterThan(reads)
+  })
+
+  it('TS-17-04 AC-17-4 (PR #137 review F-02): during a refresh the current counts stay on screen and the panel is busy', async () => {
+    render(<App />)
+    await vi.waitFor(() => expect(shownCounts()).toEqual({ Total: '2', Available: '1', 'Checked out': '1', Retired: '0' }))
+    expect(panel().getAttribute('aria-busy')).toBe('false')
+    let release = () => {}
+    summaryGate = new Promise<void>(resolve => { release = resolve })
+    const reads = calls.filter(call => call.path === '/api/inventory/summary').length
+    await userEvent.click(await screen.findByRole('button', { name: 'Retire Field camera, KL-CAM-001' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Confirm retirement of Field camera, KL-CAM-001' }))
+    await vi.waitFor(() => expect(calls.filter(call => call.path === '/api/inventory/summary').length).toBeGreaterThan(reads))
+    await vi.waitFor(() => expect(panel().getAttribute('aria-busy')).toBe('true'))
+    expect(shownCounts()).toEqual({ Total: '2', Available: '1', 'Checked out': '1', Retired: '0' })
+    expect(within(panel()).queryByText('Loading summary…')).toBeNull()
+    release()
+    await vi.waitFor(() => expect(shownCounts()).toEqual({ Total: '2', Available: '0', 'Checked out': '1', Retired: '1' }))
+    expect(panel().getAttribute('aria-busy')).toBe('false')
   })
 
   it('TS-17-04 AC-17-4 [RED]: a failed read shows an alert with a retry that loads the counts', async () => {
