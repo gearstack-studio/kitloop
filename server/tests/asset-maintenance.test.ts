@@ -218,6 +218,33 @@ describe("FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL)", () => {
     }
   }, 60_000);
 
+  it("TS-15-05 contract §2 concurrency [RED] (review F-04 on #132): a checkout that waited while the asset was retired gets 409 ASSET_UNAVAILABLE", async () => {
+    const assetId = await asset();
+    const pendingRequest = await submit(borrower, assetId);
+    expect(pendingRequest.status).toBe(201);
+    let pending: Promise<request.Response> | undefined;
+    // The test transaction plays the retire: it holds the asset lock while the checkout queues behind it, then sets
+    // retiredAt and commits. The checkout's Serializable snapshot predates that commit, so it fails with 40001 / P2034.
+    await prisma.$transaction(async tx => {
+      await tx.$queryRaw`SELECT "assetId" FROM "Asset" WHERE "assetId" = ${assetId} FOR UPDATE`;
+      pending = Promise.resolve(checkout(pendingRequest.body.id, assetId));
+      const deadline = Date.now() + 3000;
+      for (;;) {
+        const [{ waiting }] = await prisma.$queryRaw<{ waiting: number }[]>`
+          SELECT count(*)::int AS waiting FROM pg_stat_activity
+          WHERE datname = current_database() AND wait_event_type = 'Lock' AND query ILIKE '%FOR UPDATE%'`;
+        if (waiting > 0) break;
+        if (Date.now() > deadline) throw new Error("the checkout never waited on the asset row lock");
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+      await tx.asset.update({ where: { assetId }, data: { retiredAt: new Date() } });
+    }, { timeout: 15_000 });
+    const response = await pending!;
+    expect(response.status).toBe(409);
+    expect(response.body.error.code).toBe("ASSET_UNAVAILABLE");
+    expect(await prisma.loan.count({ where: { assetId } })).toBe(0);
+  }, 20_000);
+
   it("TS-15-06 AC-15-1/5 [RED]: retire waits on the asset lock and re-checks scope under it (assignment removed: 404)", async () => {
     const assetId = await asset();
     let pending: Promise<request.Response> | undefined;

@@ -1,0 +1,32 @@
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 C:/SE/kitloop-125/server
+
+ ❯ tests/asset-maintenance.test.ts (15 tests | 1 failed | 14 skipped) 4970ms
+   ❯ FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL) (8)
+     × TS-15-05 contract §2 concurrency [RED] (review F-04 on #132): a checkout that waited while the asset was retired gets 409 ASSET_UNAVAILABLE 2227ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/asset-maintenance.test.ts > FR-15 retire: POST /api/assets/:assetId/retire (PostgreSQL) > TS-15-05 contract §2 concurrency [RED] (review F-04 on #132): a checkout that waited while the asset was retired gets 409 ASSET_UNAVAILABLE
+AssertionError: expected 'CHECKOUT_CONFLICT' to be 'ASSET_UNAVAILABLE' // Object.is equality
+
+Expected: "ASSET_UNAVAILABLE"
+Received: "CHECKOUT_CONFLICT"
+
+ ❯ tests/asset-maintenance.test.ts:244:38
+    242|     const response = await pending!;
+    243|     expect(response.status).toBe(409);
+    244|     expect(response.body.error.code).toBe("ASSET_UNAVAILABLE");
+       |                                      ^
+    245|     expect(await prisma.loan.count({ where: { assetId } })).toBe(0);
+    246|   }, 20_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 skipped (15)
+   Start at  20:09:04
+   Duration  5.45s (tests 94%, import 5%, transform 2%)
+
