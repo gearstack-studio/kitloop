@@ -12,6 +12,7 @@ import { CancelRequest, DeclineRequest } from './components/RequestActions'
 import Loans, { type Loan, type LoanStatus } from './components/Loans'
 import BorrowingLimit from './components/BorrowingLimit'
 import AssetCreate, { type AssetCreateResult, type AssetDraft } from './components/AssetCreate'
+import InventorySummary, { type InventoryCounts, type InventorySummaryStatus } from './components/InventorySummary'
 import Inventory, { type AssetEdit, type AssetEditResult, type InventoryAsset, type InventoryStatus } from './components/Inventory'
 import { isBorrowingQuota, type BorrowingQuota, type QuotaStatus } from './borrowingQuota'
 import { AmbientButton, AmbientLink } from './components/Ambient'
@@ -70,6 +71,7 @@ function App() {
   const loanReadId = useRef(0)
   const quotaReadId = useRef(0)
   const inventoryReadId = useRef(0)
+  const summaryReadId = useRef(0)
   const previousRoute = useRef<string | null | undefined>(undefined)
   const path = usePath()
   const [identity, setIdentity] = useState<Identity | null>(null)
@@ -100,16 +102,38 @@ function App() {
   // FR-15 (#125): the custodian's assigned assets (GET /api/inventory/assets), retired ones included.
   const [inventory, setInventory] = useState<InventoryAsset[]>([])
   const [inventoryStatus, setInventoryStatus] = useState<InventoryStatus>('loading')
+  const [summary, setSummary] = useState<InventoryCounts | null>(null)
+  const [summaryStatus, setSummaryStatus] = useState<InventorySummaryStatus>('loading')
 
   const endSession = useCallback((message: string) => {
     sessionEpoch.current++
     setFilters(noFilters); setFilteredRead(null)
-    setIdentity(null); setLifecycleActions(false); setLoanMaxDays(null); setCsrf(''); setAssets([]); setCatalogStatus('loading'); setRequests([]); setRequestStatus('loading'); setSelectedAsset(''); setLoans([]); setLoanStatus('loading'); setQuotaEnabled(false); setQuota(null); setQuotaStatus('loading'); setInventory([]); setInventoryStatus('loading'); setNotice(message); setError('')
+    setIdentity(null); setLifecycleActions(false); setLoanMaxDays(null); setCsrf(''); setAssets([]); setCatalogStatus('loading'); setRequests([]); setRequestStatus('loading'); setSelectedAsset(''); setLoans([]); setLoanStatus('loading'); setQuotaEnabled(false); setQuota(null); setQuotaStatus('loading'); setInventory([]); setInventoryStatus('loading'); setSummary(null); setSummaryStatus('loading'); setNotice(message); setError('')
   }, [])
 
+  // FR-17: custodians only. Read with the inventory list (sign-in, every refresh after an action, retry); a refresh keeps
+  // the current counts on screen, marked busy by refreshData, until the new ones arrive.
+  const loadSummary = useCallback((role: Identity['role'], signal?: AbortSignal) => {
+    if (role !== 'CUSTODIAN') return Promise.resolve()
+    const epoch = sessionEpoch.current
+    const readId = ++summaryReadId.current
+    const isCurrent = () => !signal?.aborted && epoch === sessionEpoch.current && readId === summaryReadId.current
+    return api<InventoryCounts>('/inventory/summary', { signal }).then(({ data }) => {
+      if (!isCurrent()) return
+      setSummary(data)
+      setSummaryStatus('ready')
+    }, (failure: ApiFailure) => {
+      if (!isCurrent()) return
+      if (failure.status === 401) endSession('Your session has ended. Please sign in again.')
+      else setSummaryStatus('error')
+    })
+  }, [endSession])
+
   // FR-15: custodians only. A refresh keeps the current list on screen until the new one arrives (no loading flash).
+  // FR-17: the summary is read at the same moments, so it follows every action that changes the list.
   const loadInventory = useCallback((role: Identity['role'], signal?: AbortSignal) => {
     if (role !== 'CUSTODIAN') return Promise.resolve()
+    void loadSummary(role, signal)
     const epoch = sessionEpoch.current
     const readId = ++inventoryReadId.current
     const isCurrent = () => !signal?.aborted && epoch === sessionEpoch.current && readId === inventoryReadId.current
@@ -122,7 +146,7 @@ function App() {
       if (failure.status === 401) endSession('Your session has ended. Please sign in again.')
       else setInventoryStatus('error')
     })
-  }, [endSession])
+  }, [endSession, loadSummary])
 
   const loadRequests = useCallback((role: Identity['role'], options: {
     signal?: AbortSignal; reportRefreshFailure?: boolean
@@ -252,6 +276,7 @@ function App() {
   async function refreshData(role: Identity['role']) {
     const epoch = sessionEpoch.current
     setLoanStatus('loading')
+    if (role === 'CUSTODIAN') setSummaryStatus('loading') // FR-17: keep the current counts, marked busy (aria-busy)
     const [catalog] = await Promise.all([
       api<Asset[]>('/assets'),
       loadRequests(role, { reportRefreshFailure: true }),
@@ -468,6 +493,8 @@ function App() {
       {error && <p className="alert" role="alert">{error}</p>}{notice && <p className="notice" role="status">{notice}</p>}
       {identity.role === 'BORROWER' && <BorrowerNav path={route} />}
       {identity.role === 'CUSTODIAN' && <AssetCreate busy={busy} onCreate={createAsset} />}
+      {identity.role === 'CUSTODIAN' && <InventorySummary counts={summary} status={summaryStatus}
+        onRetry={() => { setSummaryStatus('loading'); void loadSummary(identity.role) }} />}
       {identity.role === 'CUSTODIAN' && <Inventory assets={inventory} status={inventoryStatus} busy={busy}
         descriptions={Object.fromEntries(assets.map(asset => [asset.assetId, asset.description]))}
         onRetry={() => { setInventoryStatus('loading'); void loadInventory(identity.role) }}

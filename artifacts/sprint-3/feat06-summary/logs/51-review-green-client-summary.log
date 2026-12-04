@@ -1,0 +1,9 @@
+﻿
+ RUN  v5.1.0 C:/SE/kitloop-125/client
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:13:39
+   Duration  1.91s (tests 44%, environment 40%, transform 7%, setup 5%, import 4%)
+

@@ -23,6 +23,7 @@ beforeEach(() => {
     if (path === '/api/auth/me') return json({ id: role === 'CUSTODIAN' ? 'C1' : 'B1', role })
     // FR-15 (#125): custodians also read their inventory list; an empty list keeps this test's scope unchanged.
     if (path === '/api/inventory/assets') return json([])
+    if (path === '/api/inventory/summary') return json({ total: 0, available: 0, checkedOut: 0, retired: 0 }) // FR-17
     if (path === '/api/assets' && options?.method === 'POST') {
       expect((options.headers as Record<string, string>)['X-CSRF-Token']).toBe('test-csrf')
       bodies.push(JSON.parse(options.body as string))

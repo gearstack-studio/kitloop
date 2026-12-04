@@ -9,7 +9,7 @@ import { borrowingQuota, requestLifecycleWrites } from "./config.js";
 import { cancelInput, cancelRequest, declineInput, declineRequest } from "./request-lifecycle.js";
 import { returnInput, returnLoan } from "./loan-return.js";
 import { assetInput, createAsset } from "./asset-create.js";
-import { assetEditInput, editAsset, inventoryAssets, retireAsset, retireInput } from "./asset-maintenance.js";
+import { assetEditInput, editAsset, inventoryAssets, inventorySummary, retireAsset, retireInput } from "./asset-maintenance.js";
 import { catalogFilters, listCatalog } from "./catalog-search.js";
 
 export const domainRouter = Router();
@@ -65,6 +65,15 @@ domainRouter.get("/inventory/assets", requireRole(Role.CUSTODIAN), async (reques
   }
   response.set("Cache-Control", "no-store");
   response.json(await inventoryAssets(request.principal!.id));
+});
+
+// Contract §4 FR-17 (FEAT-06): counts for the caller's assigned assets, classified as in /inventory/assets.
+domainRouter.get("/inventory/summary", requireRole(Role.CUSTODIAN), async (request, response) => {
+  if (Object.keys(request.query).length > 0) {
+    throw new ApiError(400, "VALIDATION_ERROR", "Query parameters are not supported", { query: "Remove all query parameters" });
+  }
+  response.set("Cache-Control", "no-store");
+  response.json(await inventorySummary(request.principal!.id));
 });
 
 domainRouter.post("/requests", requireRole(Role.BORROWER), requireCsrf, async (request, response) => {

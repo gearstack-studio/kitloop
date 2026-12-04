@@ -1,0 +1,38 @@
+﻿
+ RUN  v5.1.0 C:/SE/kitloop-125/client
+
+ ❯ tests/inventory-summary.test.tsx (5 tests | 1 failed) 1772ms
+   ❯ FR-17 Inventory summary panel (mocked HTTP) (5)
+     × TS-17-04 AC-17-4 (PR #137 review F-02): during a refresh the current counts stay on screen and the panel is busy 1219ms
+node.exe : 
+At line:1 char:1
++ & "C:\Users\hp\AppData\Local\fnm_multishells\31860_1796400751396/node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/inventory-summary.test.tsx > FR-17 Inventory summary panel (mocked HTTP) > TS-17-04 AC-17-4 (PR #137 
+review F-02): during a refresh the current counts stay on screen and the panel is busy
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ tests/inventory-summary.test.tsx:86:70
+     84|     await userEvent.click(screen.getByRole('button', { name: 'Confirm …
+     85|     await vi.waitFor(() => expect(calls.filter(call => call.path === '…
+     86|     await vi.waitFor(() => expect(panel().getAttribute('aria-busy')).t…
+       |                                                                      ^
+     87|     expect(shownCounts()).toEqual({ Total: '2', Available: '1', 'Check…
+     88|     expect(within(panel()).queryByText('Loading summary…')).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  23:12:33
+   Duration  3.82s (tests 48%, environment 38%, setup 7%, import 4%, transform 4%)
+

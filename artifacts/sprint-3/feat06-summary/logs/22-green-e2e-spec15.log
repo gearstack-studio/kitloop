@@ -1,0 +1,27 @@
+﻿node.exe : [WebServer] (node:12920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Users\hp\AppData\Local\fnm_multishells\26292_1796394047590/node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:33816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\15-inventory-summary.spec.ts:45:7 › Sprint 3 inventory summary journey (TS-17-05) › 1. Custodian A sees the four counts; they equal the API and the sum invariant holds (4.2s)
+  ok 2 [chromium] › tests\15-inventory-summary.spec.ts:54:7 › Sprint 3 inventory summary journey (TS-17-05) › 2. Checking the asset out moves one asset from Available to Checked out (1.5s)
+  ok 3 [chromium] › tests\15-inventory-summary.spec.ts:65:7 › Sprint 3 inventory summary journey (TS-17-05) › 3. Returning it moves the asset back; the counts equal the starting counts (1.6s)
+  ok 4 [chromium] › tests\15-inventory-summary.spec.ts:76:7 › Sprint 3 inventory summary journey (TS-17-05) › 4. Borrowers see no summary panel, and the summary API is 403 for them (1.2s)
+
+  4 passed (31.1s)
