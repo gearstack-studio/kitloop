@@ -1,0 +1,2292 @@
+
+ RUN  v5.1.0 C:/SE/kitloop-125/client
+
+Not implemented: Window's scrollTo() method
+ ❯ tests/inventory-summary.test.tsx (4 tests | 3 failed) 3779ms
+   ❯ FR-17 Inventory summary panel (mocked HTTP) (4)
+     × TS-17-04 AC-17-4 [RED]: the custodian sees the four labelled counts from GET /api/inventory/summary 1685ms
+     × TS-17-04 AC-17-3/4 [RED]: after an action (retire) the summary is read again and the counts move 1051ms
+     × TS-17-04 AC-17-4 [RED]: a failed read shows an alert with a retry that loads the counts 1014ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/inventory-summary.test.tsx > FR-17 Inventory summary panel (mocked HTTP) > TS-17-04 AC-17-4 [RED]: the custodian sees the four labelled counts from GET /api/inventory/summary
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Inventory summary"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"topbar"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "KitLoop home":
+  [36m<a[39m
+    [33maria-label[39m=[32m"KitLoop home"[39m
+    [33mclass[39m=[32m"brand"[39m
+    [33mhref[39m=[32m"/"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn--secondary"[39m
+  [36m/>[39m
+
+  Name "Add equipment":
+  [36m<button[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Edit details for Field camera, KL-CAM-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Edit details for Field camera, KL-CAM-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Retire Field camera, KL-CAM-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Retire Field camera, KL-CAM-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Edit details for Carbon tripod, KL-TRI-002":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Edit details for Carbon tripod, KL-TRI-002"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"dashboard"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Manage the handoff.":
+  [36m<h1 />[39m
+
+  Name "Add equipment":
+  [36m<h2[39m
+    [33mid[39m=[32m"asset-create-heading"[39m
+  [36m/>[39m
+
+  Name "My inventory":
+  [36m<h2[39m
+    [33mid[39m=[32m"inventory-heading"[39m
+  [36m/>[39m
+
+  Name "Equipment catalog":
+  [36m<h2[39m
+    [33mid[39m=[32m"catalog-heading"[39m
+  [36m/>[39m
+
+  Name "Field camera":
+  [36m<h3 />[39m
+
+  Name "Carbon tripod":
+  [36m<h3 />[39m
+
+  Name "Pending requests":
+  [36m<h2[39m
+    [33mid[39m=[32m"requests-heading"[39m
+  [36m/>[39m
+
+  Name "Active loans":
+  [36m<h2[39m
+    [33mid[39m=[32m"loans-heading"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"empty"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"empty"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "Add equipment":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"asset-create-heading"[39m
+    [33mclass[39m=[32m"panel"[39m
+  [36m/>[39m
+
+  Name "My inventory":
+  [36m<section[39m
+    [33maria-busy[39m=[32m"false"[39m
+    [33maria-labelledby[39m=[32m"inventory-heading"[39m
+    [33mclass[39m=[32m"panel"[39m
+  [36m/>[39m
+
+  Name "Equipment catalog":
+  [36m<section[39m
+    [33maria-busy[39m=[32m"false"[39m
+    [33maria-labelledby[39m=[32m"catalog-heading"[39m
+    [33mclass[39m=[32m"panel catalog"[39m
+  [36m/>[39m
+
+  Name "Pending requests":
+  [36m<section[39m
+    [33maria-busy[39m=[32m"false"[39m
+    [33maria-labelledby[39m=[32m"requests-heading"[39m
+    [33mclass[39m=[32m"panel"[39m
+  [36m/>[39m
+
+  Name "Active loans":
+  [36m<section[39m
+    [33maria-busy[39m=[32m"false"[39m
+    [33maria-labelledby[39m=[32m"loans-heading"[39m
+    [33mclass[39m=[32m"panel"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  form:
+
+  Name "Add equipment":
+  [36m<form[39m
+    [33maria-label[39m=[32m"Add equipment"[39m
+    [33mclass[39m=[32m"asset-create-form"[39m
+    [33mnovalidate[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Asset ID":
+  [36m<input[39m
+    [33maria-describedby[39m=[32m"asset-create-assetId-hint"[39m
+    [33mautocomplete[39m=[32m"off"[39m
+    [33mid[39m=[32m"asset-create-assetId"[39m
+    [33mmaxlength[39m=[32m"40"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mtype[39m=[32m"text"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Name":
+  [36m<input[39m
+    [33mautocomplete[39m=[32m"off"[39m
+    [33mid[39m=[32m"asset-create-name"[39m
+    [33mmaxlength[39m=[32m"200"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mtype[39m=[32m"text"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Category":
+  [36m<input[39m
+    [33mautocomplete[39m=[32m"off"[39m
+    [33mid[39m=[32m"asset-create-category"[39m
+    [33mmaxlength[39m=[32m"100"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mtype[39m=[32m"text"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Description":
+  [36m<textarea[39m
+    [33mid[39m=[32m"asset-create-description"[39m
+    [33mmaxlength[39m=[32m"1000"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mrows[39m=[32m"3"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"record"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"record"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"shell shell--authenticated"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"topbar"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"KitLoop home"[39m
+          [33mclass[39m=[32m"brand"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"kitloop-logo"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mviewBox[39m=[32m"0 0 32 32"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.7"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-opacity[39m=[32m"0.65"[39m
+              [33mstroke-width[39m=[32m"1.4"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"27.02"[39m
+              [33mcy[39m=[32m"9.11"[39m
+              [33mfill[39m=[32m"#38BDF8"[39m
+              [33mr[39m=[32m"2.15"[39m
+            [36m>[39m
+              [36m<animatemotion[39m
+                [33mcalcMode[39m=[32m"paced"[39m
+                [33mdur[39m=[32m"14s"[39m
+                [33mpath[39m=[32m"M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"[39m
+                [33mrepeatCount[39m=[32m"indefinite"[39m
+              [36m/>[39m
+            [36m</circle>[39m
+          [36m</svg>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-name"[39m
+          [36m>[39m
+            [0mKitLoop[0m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"topbar-controls"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"identity-tag"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"visually-hidden"[39m
+            [36m>[39m
+              [0mSigned in as [0m
+            [36m</span>[39m
+            [0mCustodian account[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn--secondary"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"btn-label"[39m
+            [36m>[39m
+              [0mSign out[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"dashboard"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"page-heading"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mCUSTODIAN[0m
+              [0m WORKSPACE[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mManage the handoff.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mReview requests and check out equipment in your assigned inventory.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33maria-labelledby[39m=[32m"asset-create-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"asset-create-heading"[39m
+            [36m>[39m
+              [0mAdd equipment[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<form[39m
+            [33maria-label[39m=[32m"Add equipment"[39m
+            [33mclass[39m=[32m"asset-create-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-assetId"[39m
+              [36m>[39m
+                [0mAsset ID[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"asset-create-assetId-hint"[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-assetId"[39m
+                [33mmaxlength[39m=[32m"40"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<small[39m
+                [33mclass[39m=[32m"checkout-help"[39m
+                [33mid[39m=[32m"asset-create-assetId-hint"[39m
+              [36m>[39m
+                [0m3–40 capital letters, digits and single hyphens, for example KL-CAM-003.[0m
+              [36m</small>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-name"[39m
+                [33mmaxlength[39m=[32m"200"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-category"[39m
+              [36m>[39m
+                [0mCategory[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-category"[39m
+                [33mmaxlength[39m=[32m"100"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-description"[39m
+              [36m>[39m
+                [0mDescription[0m
+              [36m</label>[39m
+              [36m<textarea[39m
+                [33mid[39m=[32m"asset-create-description"[39m
+                [33mmaxlength[39m=[32m"1000"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mrows[39m=[32m"3"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mAdd equipment[0m
+            [36m</button>[39m
+          [36m</form>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"inventory-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"inventory-heading"[39m
+            [36m>[39m
+              [0mMy inventory[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m2[0m
+              [0m assets[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"record-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33mclass[39m=[32m"record"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0mField camera[0m
+                  [0m · [0m
+                  [0mAvailable[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mKL-CAM-001[0m
+                  [0m · [0m
+                  [0mCamera[0m
+                [36m</small>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"request-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit details for Field camera, KL-CAM-001"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit details[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Retire Field camera, KL-CAM-001"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mRetire[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+            [36m<article[39m
+              [33mclass[39m=[32m"record"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0mCarbon tripod[0m
+                  [0m · [0m
+                  [0mChecked out[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mKL-TRI-002[0m
+                  [0m · [0m
+                  [0mSupport[0m
+                [36m</small>[39m
+                [36m<small>[39m
+                  [0mReturn the loan before retiring.[0m
+                [36m</small>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"request-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit details for Carbon tripod, KL-TRI-002"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit details[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"catalog-heading"[39m
+          [33mclass[39m=[32m"panel catalog"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"catalog-heading"[39m
+            [36m>[39m
+              [0mEquipment catalog[0m
+            [36m</h2>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"catalog-count"[39m
+            [36m>[39m
+              [0m2[0m
+              [0m [0m
+              [0massets[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"asset-grid"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [36m<article[39m
+                [33mclass[39m=[32m"asset-card"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-meta"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mCamera[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"available"[39m
+                  [36m>[39m
+                    [0mAvailable[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<h3>[39m
+                  [0mField camera[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mMirrorless body[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-footer"[39m
+                [36m>[39m
+                  [36m<code>[39m
+                    [0mKL-CAM-001[0m
+                  [36m</code>[39m
+                [36m</div>[39m
+              [36m</article>[39m
+            [36m</li>[39m
+            [36m<li>[39m
+              [36m<article[39m
+                [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-meta"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mSupport[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"unavailable"[39m
+                  [36m>[39m
+                    [0mChecked out[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<h3>[39m
+                  [0mCarbon tripod[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mTravel tripod[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-footer"[39m
+                [36m>[39m
+                  [36m<code>[39m
+                    [0mKL-TRI-002[0m
+                  [36m</code>[39m
+                [36m</div>[39m
+              [36m</article>[39m
+            [36m</li>[39m
+          [36m</ul>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"requests-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"requests-heading"[39m
+            [36m>[39m
+              [0mPending requests[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m0[0m
+              [0m records[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"empty"[39m
+          [36m>[39m
+            [0mNo pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"loans-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"loans-heading"[39m
+            [36m>[39m
+              [0mActive loans[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m0[0m
+              [0m records[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"empty"[39m
+          [36m>[39m
+            [0mNo loans to show yet.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ panel tests/inventory-summary.test.tsx:48:28
+     46| })
+     47|
+     48| const panel = () => screen.getByRole('region', { name: 'Inventory summ…
+       |                            ^
+     49| /** The four labelled counts, read as label → value. */
+     50| function shownCounts() {
+ ❯ shownCounts tests/inventory-summary.test.tsx:52:29
+ ❯ tests/inventory-summary.test.tsx:59:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/inventory-summary.test.tsx > FR-17 Inventory summary panel (mocked HTTP) > TS-17-04 AC-17-3/4 [RED]: after an action (retire) the summary is read again and the counts move
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Inventory summary"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"topbar"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "KitLoop home":
+  [36m<a[39m
+    [33maria-label[39m=[32m"KitLoop home"[39m
+    [33mclass[39m=[32m"brand"[39m
+    [33mhref[39m=[32m"/"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn--secondary"[39m
+  [36m/>[39m
+
+  Name "Add equipment":
+  [36m<button[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Edit details for Field camera, KL-CAM-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Edit details for Field camera, KL-CAM-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Retire Field camera, KL-CAM-001":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Retire Field camera, KL-CAM-001"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Edit details for Carbon tripod, KL-TRI-002":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Edit details for Carbon tripod, KL-TRI-002"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"dashboard"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Manage the handoff.":
+  [36m<h1 />[39m
+
+  Name "Add equipment":
+  [36m<h2[39m
+    [33mid[39m=[32m"asset-create-heading"[39m
+  [36m/>[39m
+
+  Name "My inventory":
+  [36m<h2[39m
+    [33mid[39m=[32m"inventory-heading"[39m
+  [36m/>[39m
+
+  Name "Equipment catalog":
+  [36m<h2[39m
+    [33mid[39m=[32m"catalog-heading"[39m
+  [36m/>[39m
+
+  Name "Field camera":
+  [36m<h3 />[39m
+
+  Name "Carbon tripod":
+  [36m<h3 />[39m
+
+  Name "Pending requests":
+  [36m<h2[39m
+    [33mid[39m=[32m"requests-heading"[39m
+  [36m/>[39m
+
+  Name "Active loans":
+  [36m<h2[39m
+    [33mid[39m=[32m"loans-heading"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"empty"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"empty"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "Add equipment":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"asset-create-heading"[39m
+    [33mclass[39m=[32m"panel"[39m
+  [36m/>[39m
+
+  Name "My inventory":
+  [36m<section[39m
+    [33maria-busy[39m=[32m"false"[39m
+    [33maria-labelledby[39m=[32m"inventory-heading"[39m
+    [33mclass[39m=[32m"panel"[39m
+  [36m/>[39m
+
+  Name "Equipment catalog":
+  [36m<section[39m
+    [33maria-busy[39m=[32m"false"[39m
+    [33maria-labelledby[39m=[32m"catalog-heading"[39m
+    [33mclass[39m=[32m"panel catalog"[39m
+  [36m/>[39m
+
+  Name "Pending requests":
+  [36m<section[39m
+    [33maria-busy[39m=[32m"false"[39m
+    [33maria-labelledby[39m=[32m"requests-heading"[39m
+    [33mclass[39m=[32m"panel"[39m
+  [36m/>[39m
+
+  Name "Active loans":
+  [36m<section[39m
+    [33maria-busy[39m=[32m"false"[39m
+    [33maria-labelledby[39m=[32m"loans-heading"[39m
+    [33mclass[39m=[32m"panel"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  form:
+
+  Name "Add equipment":
+  [36m<form[39m
+    [33maria-label[39m=[32m"Add equipment"[39m
+    [33mclass[39m=[32m"asset-create-form"[39m
+    [33mnovalidate[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Asset ID":
+  [36m<input[39m
+    [33maria-describedby[39m=[32m"asset-create-assetId-hint"[39m
+    [33mautocomplete[39m=[32m"off"[39m
+    [33mid[39m=[32m"asset-create-assetId"[39m
+    [33mmaxlength[39m=[32m"40"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mtype[39m=[32m"text"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Name":
+  [36m<input[39m
+    [33mautocomplete[39m=[32m"off"[39m
+    [33mid[39m=[32m"asset-create-name"[39m
+    [33mmaxlength[39m=[32m"200"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mtype[39m=[32m"text"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Category":
+  [36m<input[39m
+    [33mautocomplete[39m=[32m"off"[39m
+    [33mid[39m=[32m"asset-create-category"[39m
+    [33mmaxlength[39m=[32m"100"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mtype[39m=[32m"text"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Description":
+  [36m<textarea[39m
+    [33mid[39m=[32m"asset-create-description"[39m
+    [33mmaxlength[39m=[32m"1000"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mrows[39m=[32m"3"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"record"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"record"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"asset-grid"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  [36m<code />[39m
+
+  Name "":
+  [36m<code />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"shell shell--authenticated"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"topbar"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"KitLoop home"[39m
+          [33mclass[39m=[32m"brand"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"kitloop-logo"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mviewBox[39m=[32m"0 0 32 32"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.7"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-opacity[39m=[32m"0.65"[39m
+              [33mstroke-width[39m=[32m"1.4"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"27.02"[39m
+              [33mcy[39m=[32m"9.11"[39m
+              [33mfill[39m=[32m"#38BDF8"[39m
+              [33mr[39m=[32m"2.15"[39m
+            [36m>[39m
+              [36m<animatemotion[39m
+                [33mcalcMode[39m=[32m"paced"[39m
+                [33mdur[39m=[32m"14s"[39m
+                [33mpath[39m=[32m"M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"[39m
+                [33mrepeatCount[39m=[32m"indefinite"[39m
+              [36m/>[39m
+            [36m</circle>[39m
+          [36m</svg>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-name"[39m
+          [36m>[39m
+            [0mKitLoop[0m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"topbar-controls"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"identity-tag"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"visually-hidden"[39m
+            [36m>[39m
+              [0mSigned in as [0m
+            [36m</span>[39m
+            [0mCustodian account[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn--secondary"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"btn-label"[39m
+            [36m>[39m
+              [0mSign out[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"dashboard"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"page-heading"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mCUSTODIAN[0m
+              [0m WORKSPACE[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mManage the handoff.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mReview requests and check out equipment in your assigned inventory.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33maria-labelledby[39m=[32m"asset-create-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"asset-create-heading"[39m
+            [36m>[39m
+              [0mAdd equipment[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<form[39m
+            [33maria-label[39m=[32m"Add equipment"[39m
+            [33mclass[39m=[32m"asset-create-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-assetId"[39m
+              [36m>[39m
+                [0mAsset ID[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"asset-create-assetId-hint"[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-assetId"[39m
+                [33mmaxlength[39m=[32m"40"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<small[39m
+                [33mclass[39m=[32m"checkout-help"[39m
+                [33mid[39m=[32m"asset-create-assetId-hint"[39m
+              [36m>[39m
+                [0m3–40 capital letters, digits and single hyphens, for example KL-CAM-003.[0m
+              [36m</small>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-name"[39m
+                [33mmaxlength[39m=[32m"200"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-category"[39m
+              [36m>[39m
+                [0mCategory[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-category"[39m
+                [33mmaxlength[39m=[32m"100"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-description"[39m
+              [36m>[39m
+                [0mDescription[0m
+              [36m</label>[39m
+              [36m<textarea[39m
+                [33mid[39m=[32m"asset-create-description"[39m
+                [33mmaxlength[39m=[32m"1000"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mrows[39m=[32m"3"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mAdd equipment[0m
+            [36m</button>[39m
+          [36m</form>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"inventory-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"inventory-heading"[39m
+            [36m>[39m
+              [0mMy inventory[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m2[0m
+              [0m assets[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"record-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33mclass[39m=[32m"record"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0mField camera[0m
+                  [0m · [0m
+                  [0mAvailable[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mKL-CAM-001[0m
+                  [0m · [0m
+                  [0mCamera[0m
+                [36m</small>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"request-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit details for Field camera, KL-CAM-001"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit details[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Retire Field camera, KL-CAM-001"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mRetire[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+            [36m<article[39m
+              [33mclass[39m=[32m"record"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0mCarbon tripod[0m
+                  [0m · [0m
+                  [0mChecked out[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mKL-TRI-002[0m
+                  [0m · [0m
+                  [0mSupport[0m
+                [36m</small>[39m
+                [36m<small>[39m
+                  [0mReturn the loan before retiring.[0m
+                [36m</small>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"request-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit details for Carbon tripod, KL-TRI-002"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit details[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"catalog-heading"[39m
+          [33mclass[39m=[32m"panel catalog"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"catalog-heading"[39m
+            [36m>[39m
+              [0mEquipment catalog[0m
+            [36m</h2>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"catalog-count"[39m
+            [36m>[39m
+              [0m2[0m
+              [0m [0m
+              [0massets[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"asset-grid"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [36m<article[39m
+                [33mclass[39m=[32m"asset-card"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-meta"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mCamera[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"available"[39m
+                  [36m>[39m
+                    [0mAvailable[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<h3>[39m
+                  [0mField camera[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mMirrorless body[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-footer"[39m
+                [36m>[39m
+                  [36m<code>[39m
+                    [0mKL-CAM-001[0m
+                  [36m</code>[39m
+                [36m</div>[39m
+              [36m</article>[39m
+            [36m</li>[39m
+            [36m<li>[39m
+              [36m<article[39m
+                [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-meta"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mSupport[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"unavailable"[39m
+                  [36m>[39m
+                    [0mChecked out[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<h3>[39m
+                  [0mCarbon tripod[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mTravel tripod[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-footer"[39m
+                [36m>[39m
+                  [36m<code>[39m
+                    [0mKL-TRI-002[0m
+                  [36m</code>[39m
+                [36m</div>[39m
+              [36m</article>[39m
+            [36m</li>[39m
+          [36m</ul>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"requests-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"requests-heading"[39m
+            [36m>[39m
+              [0mPending requests[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m0[0m
+              [0m records[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"empty"[39m
+          [36m>[39m
+            [0mNo pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"loans-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"loans-heading"[39m
+            [36m>[39m
+              [0mActive loans[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m0[0m
+              [0m records[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"empty"[39m
+          [36m>[39m
+            [0mNo loans to show yet.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ panel tests/inventory-summary.test.tsx:48:28
+     46| })
+     47|
+     48| const panel = () => screen.getByRole('region', { name: 'Inventory summ…
+       |                            ^
+     49| /** The four labelled counts, read as label → value. */
+     50| function shownCounts() {
+ ❯ shownCounts tests/inventory-summary.test.tsx:52:29
+ ❯ tests/inventory-summary.test.tsx:65:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/inventory-summary.test.tsx > FR-17 Inventory summary panel (mocked HTTP) > TS-17-04 AC-17-4 [RED]: a failed read shows an alert with a retry that loads the counts
+TestingLibraryElementError: Unable to find role="region" and name "Inventory summary"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"shell shell--authenticated"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"topbar"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"KitLoop home"[39m
+          [33mclass[39m=[32m"brand"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"kitloop-logo"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mviewBox[39m=[32m"0 0 32 32"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.7"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-opacity[39m=[32m"0.65"[39m
+              [33mstroke-width[39m=[32m"1.4"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"27.02"[39m
+              [33mcy[39m=[32m"9.11"[39m
+              [33mfill[39m=[32m"#38BDF8"[39m
+              [33mr[39m=[32m"2.15"[39m
+            [36m>[39m
+              [36m<animatemotion[39m
+                [33mcalcMode[39m=[32m"paced"[39m
+                [33mdur[39m=[32m"14s"[39m
+                [33mpath[39m=[32m"M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"[39m
+                [33mrepeatCount[39m=[32m"indefinite"[39m
+              [36m/>[39m
+            [36m</circle>[39m
+          [36m</svg>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-name"[39m
+          [36m>[39m
+            [0mKitLoop[0m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"topbar-controls"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"identity-tag"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"visually-hidden"[39m
+            [36m>[39m
+              [0mSigned in as [0m
+            [36m</span>[39m
+            [0mCustodian account[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn--secondary"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"btn-label"[39m
+            [36m>[39m
+              [0mSign out[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"dashboard"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"page-heading"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mCUSTODIAN[0m
+              [0m WORKSPACE[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mManage the handoff.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mReview requests and check out equipment in your assigned inventory.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33maria-labelledby[39m=[32m"asset-create-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"asset-create-heading"[39m
+            [36m>[39m
+              [0mAdd equipment[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<form[39m
+            [33maria-label[39m=[32m"Add equipment"[39m
+            [33mclass[39m=[32m"asset-create-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-assetId"[39m
+              [36m>[39m
+                [0mAsset ID[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"asset-create-assetId-hint"[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-assetId"[39m
+                [33mmaxlength[39m=[32m"40"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<small[39m
+                [33mclass[39m=[32m"checkout-help"[39m
+                [33mid[39m=[32m"asset-create-assetId-hint"[39m
+              [36m>[39m
+                [0m3–40 capital letters, digits and single hyphens, for example KL-CAM-003.[0m
+              [36m</small>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-name"[39m
+                [33mmaxlength[39m=[32m"200"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-category"[39m
+              [36m>[39m
+                [0mCategory[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-category"[39m
+                [33mmaxlength[39m=[32m"100"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-description"[39m
+              [36m>[39m
+                [0mDescription[0m
+              [36m</label>[39m
+              [36m<textarea[39m
+                [33mid[39m=[32m"asset-create-description"[39m
+                [33mmaxlength[39m=[32m"1000"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mrows[39m=[32m"3"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mAdd equipment[0m
+            [36m</button>[39m
+          [36m</form>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"inventory-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"inventory-heading"[39m
+            [36m>[39m
+              [0mMy inventory[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m2[0m
+              [0m assets[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"record-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33mclass[39m=[32m"record"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0mField camera[0m
+                  [0m · [0m
+                  [0mAvailable[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mKL-CAM-001[0m
+                  [0m · [0m
+                  [0mCamera[0m
+                [36m</small>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"request-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit details for Field camera, KL-CAM-001"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit details[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Retire Field camera, KL-CAM-001"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mRetire[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+            [36m<article[39m
+              [33mclass[39m=[32m"record"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0mCarbon tripod[0m
+                  [0m · [0m
+                  [0mChecked out[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mKL-TRI-002[0m
+                  [0m · [0m
+                  [0mSupport[0m
+                [36m</small>[39m
+                [36m<small>[39m
+                  [0mReturn the loan before retiring.[0m
+                [36m</small>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"request-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit details for Carbon tripod, KL-TRI-002"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit details[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"catalog-heading"[39m
+          [33mclass[39m=[32m"panel catalog"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"catalog-heading"[39m
+            [36m>[39m
+              [0mEquipment catalog[0m
+            [36m</h2>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"catalog-count"[39m
+            [36m>[39m
+              [0m2[0m
+              [0m [0m
+              [0massets[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"asset-grid"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [36m<article[39m
+                [33mclass[39m=[32m"asset-card"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-meta"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mCamera[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"available"[39m
+                  [36m>[39m
+                    [0mAvailable[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<h3>[39m
+                  [0mField camera[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mMirrorless body[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-footer"[39m
+                [36m>[39m
+                  [36m<code>[39m
+                    [0mKL-CAM-001[0m
+                  [36m</code>[39m
+                [36m</div>[39m
+              [36m</article>[39m
+            [36m</li>[39m
+            [36m<li>[39m
+              [36m<article[39m
+                [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-meta"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mSupport[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"unavailable"[39m
+                  [36m>[39m
+                    [0mChecked out[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<h3>[39m
+                  [0mCarbon tripod[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mTravel tripod[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-footer"[39m
+                [36m>[39m
+                  [36m<code>[39m
+                    [0mKL-TRI-002[0m
+                  [36m</code>[39m
+                [36m</div>[39m
+              [36m</article>[39m
+            [36m</li>[39m
+          [36m</ul>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"requests-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"requests-heading"[39m
+            [36m>[39m
+              [0mPending requests[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m0[0m
+              [0m records[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"empty"[39m
+          [36m>[39m
+            [0mNo pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"loans-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"loans-heading"[39m
+            [36m>[39m
+              [0mActive loans[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m0[0m
+              [0m records[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"empty"[39m
+          [36m>[39m
+            [0mNo loans to show yet.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"shell shell--authenticated"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"topbar"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"KitLoop home"[39m
+          [33mclass[39m=[32m"brand"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"kitloop-logo"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mviewBox[39m=[32m"0 0 32 32"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M 27.02 9.11 C 28.93 12.16 25.53 17.71 19.44 21.51 C 13.36 25.32 6.88 25.93 4.98 22.89 C 3.07 19.84 6.47 14.29 12.56 10.49 C 18.64 6.68 25.12 6.07 27.02 9.11 Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.7"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M 27.02 22.89 C 25.12 25.93 18.64 25.32 12.56 21.51 C 6.47 17.71 3.07 12.16 4.98 9.11 C 6.88 6.07 13.36 6.68 19.44 10.49 C 25.53 14.29 28.93 19.84 27.02 22.89 Z"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-opacity[39m=[32m"0.65"[39m
+              [33mstroke-width[39m=[32m"1.4"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"27.02"[39m
+              [33mcy[39m=[32m"9.11"[39m
+              [33mfill[39m=[32m"#38BDF8"[39m
+              [33mr[39m=[32m"2.15"[39m
+            [36m>[39m
+              [36m<animatemotion[39m
+                [33mcalcMode[39m=[32m"paced"[39m
+                [33mdur[39m=[32m"14s"[39m
+                [33mpath[39m=[32m"M 0 0 C 1.91 3.05 -1.49 8.60 -7.58 12.40 C -13.66 16.21 -20.14 16.82 -22.04 13.78 C -23.95 10.73 -20.55 5.18 -14.46 1.38 C -8.38 -2.43 -1.90 -3.04 0 0 Z"[39m
+                [33mrepeatCount[39m=[32m"indefinite"[39m
+              [36m/>[39m
+            [36m</circle>[39m
+          [36m</svg>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-name"[39m
+          [36m>[39m
+            [0mKitLoop[0m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"topbar-controls"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"identity-tag"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"visually-hidden"[39m
+            [36m>[39m
+              [0mSigned in as [0m
+            [36m</span>[39m
+            [0mCustodian account[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn--secondary"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"btn-label"[39m
+            [36m>[39m
+              [0mSign out[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"dashboard"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"page-heading"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mCUSTODIAN[0m
+              [0m WORKSPACE[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mManage the handoff.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mReview requests and check out equipment in your assigned inventory.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33maria-labelledby[39m=[32m"asset-create-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"asset-create-heading"[39m
+            [36m>[39m
+              [0mAdd equipment[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<form[39m
+            [33maria-label[39m=[32m"Add equipment"[39m
+            [33mclass[39m=[32m"asset-create-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-assetId"[39m
+              [36m>[39m
+                [0mAsset ID[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"asset-create-assetId-hint"[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-assetId"[39m
+                [33mmaxlength[39m=[32m"40"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<small[39m
+                [33mclass[39m=[32m"checkout-help"[39m
+                [33mid[39m=[32m"asset-create-assetId-hint"[39m
+              [36m>[39m
+                [0m3–40 capital letters, digits and single hyphens, for example KL-CAM-003.[0m
+              [36m</small>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-name"[39m
+                [33mmaxlength[39m=[32m"200"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-category"[39m
+              [36m>[39m
+                [0mCategory[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mid[39m=[32m"asset-create-category"[39m
+                [33mmaxlength[39m=[32m"100"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"asset-create-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"asset-create-description"[39m
+              [36m>[39m
+                [0mDescription[0m
+              [36m</label>[39m
+              [36m<textarea[39m
+                [33mid[39m=[32m"asset-create-description"[39m
+                [33mmaxlength[39m=[32m"1000"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mrows[39m=[32m"3"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mAdd equipment[0m
+            [36m</button>[39m
+          [36m</form>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"inventory-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"inventory-heading"[39m
+            [36m>[39m
+              [0mMy inventory[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m2[0m
+              [0m assets[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"record-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33mclass[39m=[32m"record"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0mField camera[0m
+                  [0m · [0m
+                  [0mAvailable[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mKL-CAM-001[0m
+                  [0m · [0m
+                  [0mCamera[0m
+                [36m</small>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"request-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit details for Field camera, KL-CAM-001"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit details[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Retire Field camera, KL-CAM-001"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mRetire[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+            [36m<article[39m
+              [33mclass[39m=[32m"record"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0mCarbon tripod[0m
+                  [0m · [0m
+                  [0mChecked out[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mKL-TRI-002[0m
+                  [0m · [0m
+                  [0mSupport[0m
+                [36m</small>[39m
+                [36m<small>[39m
+                  [0mReturn the loan before retiring.[0m
+                [36m</small>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"request-actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit details for Carbon tripod, KL-TRI-002"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit details[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"catalog-heading"[39m
+          [33mclass[39m=[32m"panel catalog"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"catalog-heading"[39m
+            [36m>[39m
+              [0mEquipment catalog[0m
+            [36m</h2>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"catalog-count"[39m
+            [36m>[39m
+              [0m2[0m
+              [0m [0m
+              [0massets[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"asset-grid"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [36m<article[39m
+                [33mclass[39m=[32m"asset-card"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-meta"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mCamera[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"available"[39m
+                  [36m>[39m
+                    [0mAvailable[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<h3>[39m
+                  [0mField camera[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mMirrorless body[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-footer"[39m
+                [36m>[39m
+                  [36m<code>[39m
+                    [0mKL-CAM-001[0m
+                  [36m</code>[39m
+                [36m</div>[39m
+              [36m</article>[39m
+            [36m</li>[39m
+            [36m<li>[39m
+              [36m<article[39m
+                [33mclass[39m=[32m"asset-card asset-card--unavailable"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-meta"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mSupport[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"unavailable"[39m
+                  [36m>[39m
+                    [0mChecked out[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<h3>[39m
+                  [0mCarbon tripod[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mTravel tripod[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"asset-footer"[39m
+                [36m>[39m
+                  [36m<code>[39m
+                    [0mKL-TRI-002[0m
+                  [36m</code>[39m
+                [36m</div>[39m
+              [36m</article>[39m
+            [36m</li>[39m
+          [36m</ul>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"requests-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"requests-heading"[39m
+            [36m>[39m
+              [0mPending requests[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m0[0m
+              [0m records[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"empty"[39m
+          [36m>[39m
+            [0mNo pending requests for the equipment assigned to you. Requests for equipment assigned to another custodian are not shown.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-labelledby[39m=[32m"loans-heading"[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"loans-heading"[39m
+            [36m>[39m
+              [0mActive loans[0m
+            [36m</h2>[39m
+            [36m<span>[39m
+              [0m0[0m
+              [0m records[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"empty"[39m
+          [36m>[39m
+            [0mNo loans to show yet.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/inventory-summary.test.tsx:76:45
+     74|     failSummary = true
+     75|     render(<App />)
+     76|     const alert = await within(await screen.findByRole('region', { nam…
+       |                                             ^
+     77|     expect(alert.textContent).toContain('Inventory summary could not b…
+     78|     failSummary = false
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  3 failed | 142 passed (145)
+   Start at  21:13:57
+   Duration  16.64s (environment 45%, tests 41%, setup 7%, transform 3%, import 3%)
+
+Environment  jsdom was created 18 times · 65.96s total, 45% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

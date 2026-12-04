@@ -1,0 +1,80 @@
+
+> server@1.0.0 test
+> vitest run tests/inventory-summary.test.ts
+
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 C:/SE/kitloop-125/server
+
+ ❯ tests/inventory-summary.test.ts (3 tests | 3 failed) 2919ms
+   ❯ FR-17 GET /api/inventory/summary (PostgreSQL) (3)
+     × TS-17-01 AC-17-1/2 [RED]: counts equal the caller's list, foreign assets excluded, total = available + checkedOut + retired 306ms
+     × TS-17-02 AC-17-2 [RED]: borrower 403, anonymous 401, query parameters 400 10ms
+     × TS-17-03 AC-17-3 [RED]: checkout, return, create and retire each move exactly one asset between the right buckets 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/inventory-summary.test.ts > FR-17 GET /api/inventory/summary (PostgreSQL) > TS-17-01 AC-17-1/2 [RED]: counts equal the caller's list, foreign assets excluded, total = available + checkedOut + retired
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/inventory-summary.test.ts:87:29
+     85|
+     86|     const response = await summary(custodian);
+     87|     expect(response.status).toBe(200);
+       |                             ^
+     88|     expect(response.headers["cache-control"]).toBe("no-store");
+     89|     expect(Object.keys(response.body).sort()).toEqual(["available", "c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/inventory-summary.test.ts > FR-17 GET /api/inventory/summary (PostgreSQL) > TS-17-02 AC-17-2 [RED]: borrower 403, anonymous 401, query parameters 400
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/inventory-summary.test.ts:100:30
+     98|   it("TS-17-02 AC-17-2 [RED]: borrower 403, anonymous 401, query param…
+     99|     const forbidden = await summary(borrower);
+    100|     expect(forbidden.status).toBe(403);
+       |                              ^
+    101|     expect(forbidden.body.error.code).toBe("FORBIDDEN");
+    102|     const anonymous = await request(app).get("/api/inventory/summary");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/inventory-summary.test.ts > FR-17 GET /api/inventory/summary (PostgreSQL) > TS-17-03 AC-17-3 [RED]: checkout, return, create and retire each move exactly one asset between the right buckets
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ counts tests/inventory-summary.test.ts:42:27
+     40| async function counts(who: Session): Promise<Summary> {
+     41|   const response = await summary(who);
+     42|   expect(response.status).toBe(200);
+       |                           ^
+     43|   return response.body as Summary;
+     44| }
+ ❯ tests/inventory-summary.test.ts:112:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  21:12:35
+   Duration  3.53s (tests 86%, import 10%, transform 4%)
+

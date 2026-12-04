@@ -126,6 +126,7 @@ beforeEach(() => {
     calls.push({ method, path, body: options?.body ? JSON.parse(options.body as string) : undefined,
       csrf: (options?.headers as Record<string, string> | undefined)?.['X-CSRF-Token'] })
     if (path === '/api/auth/me') return json({ id: role === 'CUSTODIAN' ? 'C1' : 'B1', role })
+    if (path === '/api/inventory/summary') return json({ total: 1, available: retired ? 0 : 1, checkedOut: 0, retired: retired ? 1 : 0 }) // FR-17
     if (path === '/api/inventory/assets') return json([{ ...camera, name: edited ? 'Studio camera' : camera.name, assetState: retired ? 'RETIRED' : 'AVAILABLE' }])
     if (path === '/api/assets/KL-CAM-001' && method === 'PATCH') {
       edited = true

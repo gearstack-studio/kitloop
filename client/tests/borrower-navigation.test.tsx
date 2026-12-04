@@ -16,6 +16,7 @@ function signedInAs(who: typeof borrower | typeof custodian) {
     if (path === '/api/auth/me') return json(who)
     // FR-15 (#125): custodians also read their inventory list; an empty list keeps this test's scope unchanged.
     if (path === '/api/inventory/assets') return json([])
+    if (path === '/api/inventory/summary') return json({ total: 0, available: 0, checkedOut: 0, retired: 0 }) // FR-17
     if (path === '/api/assets' || path.startsWith('/api/requests/') || path.startsWith('/api/loans/')) return json([])
     throw new Error(`Unexpected API call: ${path}`)
   }))
