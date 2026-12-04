@@ -1,0 +1,14 @@
+
+ RUN  v5.1.0 C:/SE/kitloop-125/client
+
+Not implemented: Window's scrollTo() method
+
+ Test Files  17 passed (17)
+      Tests  140 passed (140)
+   Start at  15:36:55
+   Duration  17.45s (environment 51%, tests 36%, setup 7%, import 3%, transform 2%, worker 1%)
+
+Environment  jsdom was created 17 times · 78.24s total, 51% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

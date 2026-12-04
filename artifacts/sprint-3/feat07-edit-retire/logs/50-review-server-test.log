@@ -1,0 +1,31 @@
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 C:/SE/kitloop-125/server
+
+ ❯ tests/bootstrap.test.ts (6 tests | 1 failed) 4996ms
+   ❯ Explicit production bootstrap (6)
+     × serializes concurrent reruns without duplicates or password changes 2138ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/bootstrap.test.ts > Explicit production bootstrap > serializes concurrent reruns without duplicates or password changes
+PrismaClientKnownRequestError: Transaction API error: Unable to start a transaction in the given time.
+ ❯ Qr.transaction node_modules/@prisma/client/src/runtime/core/engines/library/LibraryEngine.ts:217:13
+ ❯ Proxy._transactionWithCallback node_modules/@prisma/client/src/runtime/getPrismaClient.ts:715:20
+ ❯ bootstrap src/bootstrap.ts:71:3
+     69|     ...user, passwordHash: await hashPassword(user.password),
+     70|   })));
+     71|   await prisma.$transaction(async transaction => {
+       |   ^
+     72|     // Serialize bootstrap jobs so retries/concurrent invocations cann…
+     73|     await transaction.$queryRaw`SELECT pg_advisory_xact_lock(15453, 5)…
+ ❯ tests/bootstrap.test.ts:56:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 27 passed (28)
+      Tests  1 failed | 264 passed (265)
+   Start at  20:11:55
+   Duration  150.18s (tests 97%, import 3%)
+

@@ -1,0 +1,11 @@
+PR #132 review F-05: "My inventory" action sizing, measured in Chromium (Playwright) with client/src/index.css + App.css,
+one inventory record (Edit details + Retire). Command: node f05-check.mjs <index.css> <App.css> (throwaway script).
+
+without fix (App.css minus the final F-05 media block):
+375px: Edit button 172px, action group 360px
+320px: Edit button 172px, action group 360px
+1280px: Edit button 27px, action group 70px
+with fix:
+375px: Edit button 27px, action group 70px
+320px: Edit button 27px, action group 70px
+1280px: Edit button 27px, action group 70px

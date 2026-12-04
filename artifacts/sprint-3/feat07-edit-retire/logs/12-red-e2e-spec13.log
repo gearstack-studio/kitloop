@@ -1,0 +1,50 @@
+
+Running 5 tests using 1 worker
+
+  ok 1 [chromium] › tests\13-asset-edit-retire.spec.ts:34:7 › Sprint 3 edit and retire journey (TS-15-08) › 1. Borrower A sees the asset in the catalog and the request PENDING (5.6s)
+  x  2 [chromium] › tests\13-asset-edit-retire.spec.ts:41:7 › Sprint 3 edit and retire journey (TS-15-08) › 2. Custodian A edits the name in My inventory; the catalog shows the new name (56.3s)
+  -  3 [chromium] › tests\13-asset-edit-retire.spec.ts:53:7 › Sprint 3 edit and retire journey (TS-15-08) › 3. Custodian A retires it with confirmation; the pending request is declined and it leaves the catalog
+  -  4 [chromium] › tests\13-asset-edit-retire.spec.ts:64:7 › Sprint 3 edit and retire journey (TS-15-08) › 4. Borrower A no longer sees it in the catalog, the request shows DECLINED (Equipment retired), and a new request is 409
+  -  5 [chromium] › tests\13-asset-edit-retire.spec.ts:77:7 › Sprint 3 edit and retire journey (TS-15-08) › 5. A repeated retire is 409 ASSET_ALREADY_RETIRED; a borrower retire is 403
+
+
+  1) [chromium] › tests\13-asset-edit-retire.spec.ts:41:7 › Sprint 3 edit and retire journey (TS-15-08) › 2. Custodian A edits the name in My inventory; the catalog shows the new name 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('region', { name: 'My inventory' }).getByRole('button', { name: 'Edit details for Retire journey recorder, KL-S3-RET-001' })
+
+
+      41 |   test("2. Custodian A edits the name in My inventory; the catalog shows the new name", async ({ page }, testInfo) => {
+      42 |     await login(page, "custodianA");
+    > 43 |     await inventory(page).getByRole("button", { name: `Edit details for ${ASSET.name}, ${ASSET.assetId}` }).click();
+         |                                                                                                             ^
+      44 |     const form = page.getByRole("form", { name: `Edit ${ASSET.name}, ${ASSET.assetId}` });
+      45 |     await form.getByLabel("Name").fill(EDITED);
+      46 |     await form.getByRole("button", { name: "Save changes" }).click();
+        at C:\SE\kitloop-125\e2e\tests\13-asset-edit-retire.spec.ts:43:109
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\artifacts\13-asset-edit-retire-Sprin-81549--catalog-shows-the-new-name-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\artifacts\13-asset-edit-retire-Sprin-81549--catalog-shows-the-new-name-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\artifacts\13-asset-edit-retire-Sprin-81549--catalog-shows-the-new-name-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\artifacts\13-asset-edit-retire-Sprin-81549--catalog-shows-the-new-name-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\artifacts\13-asset-edit-retire-Sprin-81549--catalog-shows-the-new-name-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\13-asset-edit-retire.spec.ts:41:7 › Sprint 3 edit and retire journey (TS-15-08) › 2. Custodian A edits the name in My inventory; the catalog shows the new name 
+  3 did not run
+  1 passed (1.6m)

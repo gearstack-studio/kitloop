@@ -657,6 +657,13 @@
 .field-error { color: var(--color-error); font-size: 13px; }
 .asset-create-form button { justify-self: start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); }
 
+/* FR-15 (#125, PR #132 review F-05): on narrow screens .record is a column, so the action group's 360px flex-basis
+   became a height (155-300px tall Edit/Retire buttons at 375/320px). Size action groups to their content there. */
+@media (max-width: 700px) {
+  .record .request-actions { flex: none; }
+  .record .asset-create-form { width: 100%; }
+}
+
 /* FEAT-02 search and filter (FR-16): same control styling as the other catalog forms; one column on narrow screens. */
 .catalog-filters {
   display: grid;
