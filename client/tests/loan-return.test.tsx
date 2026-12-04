@@ -27,6 +27,8 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async (input: string, options?: RequestInit) => {
     const path = new URL(input).pathname
     if (path === '/api/auth/me') return json({ id: role === 'CUSTODIAN' ? 'C1' : 'B1', role })
+    // FR-15 (#125): custodians also read their inventory list; an empty list keeps this test's scope unchanged.
+    if (path === '/api/inventory/assets') return json([])
     if (path === '/api/assets') { catalogReads++; return json([{ ...asset, available: returned }]) }
     if (path === '/api/requests/pending' || path === '/api/requests/mine') return json([])
     if (path === '/api/loans/active') { loanReads++; return json(returned ? [] : [activeLoan]) }
