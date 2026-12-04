@@ -76,6 +76,8 @@ describe('FR-16 catalog search and filter UI (mocked HTTP)', () => {
     await vi.waitFor(() => expect(shown()).toEqual(['KL-CAM-001']))
     await userEvent.type(search(), 'mirror')
     await vi.waitFor(() => expect(queries.at(-1)).toBe('?q=mirror&category=Camera&available=true'))
+    // Wait for the response to render, not only for the request to be sent (CI run 47341243400 caught this race).
+    await vi.waitFor(() => expect(within(catalog()).queryByText('Loading equipment…')).toBeNull())
     expect(shown()).toEqual(['KL-CAM-001'])
     // The category list still comes from the unfiltered catalog.
     expect([...category().options].map(option => option.textContent)).toEqual(['All categories', 'Audio', 'Camera'])
