@@ -64,6 +64,13 @@ export function parseBootstrap(value: string | undefined): BootstrapInput {
   return { users, assets };
 }
 
+/**
+ * #131: how long bootstrap waits for a pooled connection before its transaction starts. Prisma's default (2 s) is
+ * too short for a cold Cloud SQL connection or a slow local one, and a concurrent bootstrap then failed with P2028
+ * instead of waiting. The advisory lock still serializes concurrent runs; 15 s stays well inside the 30 s timeout.
+ */
+export const BOOTSTRAP_MAX_WAIT_MS = 15000;
+
 export async function bootstrap(prisma: PrismaClient, input: BootstrapInput): Promise<void> {
   const users = await Promise.all(input.users.map(async user => ({
     ...user, passwordHash: await hashPassword(user.password),
@@ -96,5 +103,5 @@ export async function bootstrap(prisma: PrismaClient, input: BootstrapInput): Pr
         create: { custodianId, assetId: asset.assetId },
       });
     }
-  }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted, timeout: 30000 });
+  }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted, maxWait: BOOTSTRAP_MAX_WAIT_MS, timeout: 30000 });
 }
