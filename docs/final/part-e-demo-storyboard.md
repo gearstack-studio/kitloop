@@ -16,10 +16,10 @@
 | # | Time (plan) | Who speaks / drives | Screen | What is shown | Requirement IDs | Precondition (start state) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 0:00–0:15 | Both on camera; yiiipunn speaks | Webcam + browser | Names, project theme, final tag. Open `/api/version` to show the final SHA | Cover, NFR-08 | Final release deployed (**TBD**) |
-| 2 | 0:15–0:35 | DEV4952 drives, yiiipunn narrates | Borrower UI | Borrower signs in; catalog with Asset IDs and availability; search/filter **only if FR-16 delivered** | FR-01, FR-03–FR-05, (FR-16) | Synthetic borrower A with 0 pending requests |
+| 2 | 0:15–0:35 | DEV4952 drives, yiiipunn narrates | Borrower UI | Borrower signs in; catalog with Asset IDs and availability; search/filter **only if FR-16 delivered** (on `sprint-3-staging` since #133; it must be in the final deployed release) | FR-01, FR-03–FR-05, (FR-16) | Synthetic borrower A with 0 pending requests |
 | 3 | 0:35–1:00 | yiiipunn | Borrower UI | Submit request 1 and 2; quota shows 2 of 2; attempt a 3rd → rejection message (409 `BORROWING_QUOTA_EXCEEDED`) | FR-06, FR-07, **BR-14** rejection | 3 available synthetic assets |
 | 4 | 1:00–1:30 | DEV4952 | Custodian UI | Custodian queue; check out one request with a due date; borrower's "My loans" shows the active loan and due date; an overdue loan is flagged | FR-08–FR-11, FR-13 | A synthetic past-due active loan exists (**TBD**: how to create it honestly on production) |
-| 5 | 1:30–1:55 | DEV4952 | Custodian UI | Add a new asset (unique ID); edit its details **if FR-15 delivered** | FR-14, (FR-15) | Synthetic asset ID **TBD** |
+| 5 | 1:30–1:55 | DEV4952 | Custodian UI | Add a new asset (unique ID); edit its details **if FR-15 delivered** (on `sprint-3-staging` since #132; it must be in the final deployed release) | FR-14, (FR-15) | Synthetic asset ID **TBD** |
 | 6 | 1:55–2:20 | yiiipunn | Custodian UI | Try to **retire an asset with an active loan → rejected**; return the loan; retire now succeeds | **FR-15 / BR-13** rejection, FR-12 | Only if FR-15 is delivered; otherwise replace with return (FR-12) and state the gap in scene 10 |
 | 7 | 2:20–2:40 | DEV4952 | Custodian UI | Inventory summary counts agree with the asset list **if FR-17 delivered** | FR-17 | — |
 | 8 | 2:40–3:00 | yiiipunn | Borrower UI, new tab/private window | **Persisted result**: sign out/in (or new browser) and read back the returned loan and request history created earlier | FR-11, NFR-05 | Records from scenes 3–6 |

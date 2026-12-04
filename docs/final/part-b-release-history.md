@@ -20,7 +20,7 @@
 
 Disclosures carried from D2 (#105): the #117 and #122 releases were merged before one member's written release authorization existed on #105; both are recorded there. PR #123 (D2 report source) was merged into `sprint-3-staging` with no GitHub review recorded.
 
-Sprint 3 work on `sprint-3-staging` since `d2-candidate` (not yet on `main`): #123 (D2 docs), #130 FR-13 (`93c0964`, 2026-12-04 02:08 ICT). Open: #132 FR-15.
+Sprint 3 work on `sprint-3-staging` since `d2-candidate` (not yet on `main`): #123 (D2 docs), #130 FR-13 (`93c0964`, 2026-12-04 02:08 ICT), #132 FR-15 (`788ccc5`, 2026-12-04 20:39 ICT), #133 FR-16 (`1fe039d`, 2026-12-04 21:13 ICT). Open: #134 and #135 (final-delivery docs), #136 (#131 bootstrap fix). FR-17 not started.
 
 ## B.2 Two Issue → branch → PR → review → staging → release chains
 

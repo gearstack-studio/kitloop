@@ -1,6 +1,6 @@
 # KitLoop Final Delivery: PDF structure (DRAFT)
 
-> **DRAFT, issue #129.** Prepared 2026-12-04 on branch `docs/129-final-delivery-prep` (from `sprint-3-staging` `93c0964`). Nothing in this folder is final evidence. Every value marked **TBD** must be filled by the students from the final release. Historical results (Sprint 1–2, Labs 5–7, D2) are labelled as such and must not be presented as final verification.
+> **DRAFT, issue #129.** Prepared 2026-12-04 on branch `docs/129-final-delivery-prep` (from `sprint-3-staging` `93c0964`; refreshed after merging `1fe039d`, which adds FR-15 #132 and FR-16 #133). Nothing in this folder is final evidence. Every value marked **TBD** must be filled by the students from the final release. Historical results (Sprint 1–2, Labs 5–7, D2) are labelled as such and must not be presented as final verification.
 
 ## 1. Cover fields
 

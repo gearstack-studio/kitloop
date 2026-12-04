@@ -2,7 +2,7 @@
 
 > **DRAFT, issue #129. Every item below is HISTORICAL.** It was produced for an earlier sprint, lab or D2 on an earlier commit. None of it is final-release evidence and none of it may be captioned as verification of the final version. In the final PDF, cite these only as history (for example in Part B) with their original version and date. Final Part A/D evidence is **TBD** (#128) and is added in §3 when it exists.
 >
-> Index built on 2026-12-04 from the files in `docs/` and `artifacts/` at `sprint-3-staging` `93c0964` (≈450 files). Commit and date columns come from the README/evidence files themselves; "see file" means the folder states its own provenance.
+> Index built on 2026-12-04 from the files in `docs/` and `artifacts/` at `sprint-3-staging` `93c0964` (≈450 files); the two Sprint 3 folders added by #132 and #133 were indexed at `1fe039d`. Commit and date columns come from the README/evidence files themselves; "see file" means the folder states its own provenance.
 
 ## 1. `artifacts/`
 
@@ -20,6 +20,8 @@
 | `artifacts/deliverable-2/part-b/` (`feat04-return-*`, `feat05-*`) | FR-12 return r1/r2 RED/GREEN logs; FR-11 returned-loan RED/GREEN, restart readback, Playwright | FEAT-04 return, FEAT-05 readback | Sprint 2 (D2 Part B) | `f1d8bc8`…`c00479c`; `ca6a327`…`b44f168` | 2026-11-29 |
 | `artifacts/deliverable-2/part-c/` (`feat07-asset-create-*`, restart script) | FR-14 RED/GREEN, review RED/GREEN, TS-14-14 restart readback | FEAT-07 create (FR-14) | Sprint 3 (D2 Part C) | `166804a`…`22abb66` | 2026-11-29 |
 | `artifacts/sprint-3/feat05-overdue/` (`README.md`, `logs/10–38`) | FR-13 RED/GREEN server, client, Playwright default and quota, review run | FR-13 overdue (BR-12) on a branch | Sprint 3 | RED `dffa42b`, GREEN `e79a83f`, review follow-up | 2026-12-03 |
+| `artifacts/sprint-3/feat07-edit-retire/` (`README.md`, `logs/10–57`) | FR-15 RED/GREEN server, client, Playwright default (spec 13) and quota; review-fix RED and GREEN runs; mobile measurement | FR-15 edit and retire (BR-13, BR-05) on a branch | Sprint 3 | RED `189ebba`, GREEN `49c9064`, review RED `9967823`; review GREEN commit not stated in the README (PR head after the fix `a50a111`) | 2026-12-04 |
+| `artifacts/sprint-3/feat02-search/` (`README.md`, `logs/00–67`) | FR-16 RED/GREEN server, client, Playwright spec 14; full regressions after the FR-15 merge and after the review suggestions | FR-16 search and filter on a branch | Sprint 3 | RED `eecd514`, `933e3d8`, `026a755`, `147f908`; GREEN `8a5bdce`, `d8d0173`, `44c21be` | 2026-12-04 |
 
 ## 2. `docs/`
 

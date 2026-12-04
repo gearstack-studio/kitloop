@@ -1,6 +1,6 @@
 # Part A: Feature / FR completion table (DRAFT)
 
-> **DRAFT, issue #129. Snapshot of 2026-12-04 (ICT), not the final status.** Facts come from `gh pr list`/`gh pr view`, `git log origin/main`, `origin/sprint-3-staging` (`93c0964`) and the #105 deployment record. The **Final-verified** column is `PENDING-FINAL` for every row: it may only be filled with results run on the final released and deployed version (#128). Re-run the queries in §3 before the final PDF.
+> **DRAFT, issue #129. Snapshot of 2026-12-04 (ICT), not the final status.** Facts come from `gh pr list`/`gh pr view`, `git log origin/main`, `origin/sprint-3-staging` (`1fe039d`; first drafted at `93c0964`) and the #105 deployment record. The **Final-verified** column is `PENDING-FINAL` for every row: it may only be filled with results run on the final released and deployed version (#128). Re-run the queries in §3 before the final PDF.
 
 ## 1. Column meanings
 
@@ -31,11 +31,11 @@
 | FR-12 | FEAT-04 | Custodian returns an active loan | Yes: #108 (DEV4952), Sprint 2; contract #107 | yiiipunn CHANGES_REQUESTED `412f220`, then APPROVED `5dddf11` | `sprint-2-staging` `552e0c6` (2026-11-29 18:57 ICT) | Yes: #117 `7028470`, tag `sprint-2` | Yes (`e7c8401`) | PENDING-FINAL |
 | FR-13 | FEAT-05 | Due date and overdue flag on active loans (BR-12) | Yes: #130 (DEV4952), Sprint 3 | yiiipunn COMMENTED `e79a83f`, then APPROVED `ccb240a` | `sprint-3-staging` `93c0964` (2026-12-04 02:08 ICT) | **No** (not yet released) | **No** | PENDING-FINAL |
 | FR-14 | FEAT-07 | Custodian creates a uniquely identified asset | Yes: #118 (DEV4952), Sprint 3; contract #111 | yiiipunn CHANGES_REQUESTED `e381ad8`, then APPROVED `22abb66` | `sprint-3-staging` `00f5508` (2026-11-29 20:57 ICT) | Yes: #122 `e7c8401`, tag `d2-candidate` (2026-11-29 21:37 ICT) | Yes (`e7c8401`) | PENDING-FINAL |
-| FR-15 | FEAT-07 | Edit catalog details; retire (not with an active loan, BR-13) | **No**: PR #132 (DEV4952) is **OPEN** | yiiipunn **CHANGES_REQUESTED** on `49c9064` (2026-12-04 19:40 ICT) | No | No | No | PENDING-FINAL |
-| FR-16 | FEAT-02 | Catalog search and filter | **No**: not started (issue #126 open; contract r1.1 only, #115/#120) | — | No | No | No | PENDING-FINAL |
+| FR-15 | FEAT-07 | Edit catalog details; retire (not with an active loan, BR-13) | Yes: #132 (DEV4952), Sprint 3 | yiiipunn CHANGES_REQUESTED `49c9064` (2026-12-04 19:40 ICT), then APPROVED `a50a111` | `sprint-3-staging` `788ccc5` (2026-12-04 20:39 ICT) | **No** (not yet released) | **No** | PENDING-FINAL |
+| FR-16 | FEAT-02 | Catalog search and filter | Yes: #133 (yiiipunn), Sprint 3 | DEV4952 APPROVED `46350e0`, then APPROVED `44c21be` after two review suggestions | `sprint-3-staging` `1fe039d` (2026-12-04 21:13 ICT) | **No** (not yet released) | **No** | PENDING-FINAL |
 | FR-17 | FEAT-06 | Custodian inventory summary | **No**: not started (issue #126 open; contract r1.1 only, #115/#120) | — | No | No | No | PENDING-FINAL |
 
-Status summary at this snapshot: 14 of 17 FR implemented and peer reviewed (FR-01–FR-14); 13 on `main` and in production (all except FR-13); FR-15 in review; FR-16 and FR-17 not started. **0 of 17 final-verified.**
+Status summary at this snapshot: 16 of 17 FR implemented and peer reviewed (FR-01–FR-16); 13 on `main` and in production (FR-01–FR-12, FR-14); FR-13, FR-15 and FR-16 on `sprint-3-staging` only; FR-17 not started. **0 of 17 final-verified.**
 
 ## 3. To fill before the final PDF
 
