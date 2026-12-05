@@ -3,6 +3,7 @@ import Brand from './components/Brand'
 import Landing from './Landing'
 import Backdrop from './components/Backdrop'
 import Catalog, { type Asset, type CatalogStatus } from './components/Catalog'
+import { categoriesOf, filterQuery, filtersFromSearch, noFilters, type CatalogFilters } from './catalogFilters'
 import Requests, { BorrowRequestForm, type BorrowRequest, type RequestStatus } from './components/Requests'
 import Checkout from './components/Checkout'
 import IdentityTag from './components/IdentityTag'
@@ -11,6 +12,8 @@ import { CancelRequest, DeclineRequest } from './components/RequestActions'
 import Loans, { type Loan, type LoanStatus } from './components/Loans'
 import BorrowingLimit from './components/BorrowingLimit'
 import AssetCreate, { type AssetCreateResult, type AssetDraft } from './components/AssetCreate'
+import InventorySummary, { type InventoryCounts, type InventorySummaryStatus } from './components/InventorySummary'
+import Inventory, { type AssetEdit, type AssetEditResult, type InventoryAsset, type InventoryStatus } from './components/Inventory'
 import { isBorrowingQuota, type BorrowingQuota, type QuotaStatus } from './borrowingQuota'
 import { AmbientButton, AmbientLink } from './components/Ambient'
 import { AuthButton, AuthCard, Field } from './components/Auth'
@@ -67,6 +70,8 @@ function App() {
   const requestReadId = useRef(0)
   const loanReadId = useRef(0)
   const quotaReadId = useRef(0)
+  const inventoryReadId = useRef(0)
+  const summaryReadId = useRef(0)
   const previousRoute = useRef<string | null | undefined>(undefined)
   const path = usePath()
   const [identity, setIdentity] = useState<Identity | null>(null)
@@ -81,6 +86,11 @@ function App() {
   const [notice, setNotice] = useState('')
   const [assets, setAssets] = useState<Asset[]>([])
   const [catalogStatus, setCatalogStatus] = useState<CatalogStatus>('loading')
+  // FR-16: `assets` stays the unfiltered catalog (checkout picker, request form, category list, eligibility);
+  // the catalog panel shows `filteredRead` while any criterion is set.
+  const [filters, setFilters] = useState<CatalogFilters>(() => filtersFromSearch(window.location.search))
+  const [filteredRead, setFilteredRead] = useState<{ query: string; status: 'ready' | 'error'; assets: Asset[] } | null>(null)
+  const [filterRetry, setFilterRetry] = useState(0)
   const [requests, setRequests] = useState<BorrowRequest[]>([])
   const [requestStatus, setRequestStatus] = useState<RequestStatus>('loading')
   const [selectedAsset, setSelectedAsset] = useState('')
@@ -89,11 +99,54 @@ function App() {
   const [quotaEnabled, setQuotaEnabled] = useState(false)
   const [quota, setQuota] = useState<BorrowingQuota | null>(null)
   const [quotaStatus, setQuotaStatus] = useState<QuotaStatus>('loading')
+  // FR-15 (#125): the custodian's assigned assets (GET /api/inventory/assets), retired ones included.
+  const [inventory, setInventory] = useState<InventoryAsset[]>([])
+  const [inventoryStatus, setInventoryStatus] = useState<InventoryStatus>('loading')
+  const [summary, setSummary] = useState<InventoryCounts | null>(null)
+  const [summaryStatus, setSummaryStatus] = useState<InventorySummaryStatus>('loading')
 
   const endSession = useCallback((message: string) => {
     sessionEpoch.current++
-    setIdentity(null); setLifecycleActions(false); setLoanMaxDays(null); setCsrf(''); setAssets([]); setCatalogStatus('loading'); setRequests([]); setRequestStatus('loading'); setSelectedAsset(''); setLoans([]); setLoanStatus('loading'); setQuotaEnabled(false); setQuota(null); setQuotaStatus('loading'); setNotice(message); setError('')
+    setFilters(noFilters); setFilteredRead(null)
+    setIdentity(null); setLifecycleActions(false); setLoanMaxDays(null); setCsrf(''); setAssets([]); setCatalogStatus('loading'); setRequests([]); setRequestStatus('loading'); setSelectedAsset(''); setLoans([]); setLoanStatus('loading'); setQuotaEnabled(false); setQuota(null); setQuotaStatus('loading'); setInventory([]); setInventoryStatus('loading'); setSummary(null); setSummaryStatus('loading'); setNotice(message); setError('')
   }, [])
+
+  // FR-17: custodians only. Read with the inventory list (sign-in, every refresh after an action, retry); a refresh keeps
+  // the current counts on screen, marked busy by refreshData, until the new ones arrive.
+  const loadSummary = useCallback((role: Identity['role'], signal?: AbortSignal) => {
+    if (role !== 'CUSTODIAN') return Promise.resolve()
+    const epoch = sessionEpoch.current
+    const readId = ++summaryReadId.current
+    const isCurrent = () => !signal?.aborted && epoch === sessionEpoch.current && readId === summaryReadId.current
+    return api<InventoryCounts>('/inventory/summary', { signal }).then(({ data }) => {
+      if (!isCurrent()) return
+      setSummary(data)
+      setSummaryStatus('ready')
+    }, (failure: ApiFailure) => {
+      if (!isCurrent()) return
+      if (failure.status === 401) endSession('Your session has ended. Please sign in again.')
+      else setSummaryStatus('error')
+    })
+  }, [endSession])
+
+  // FR-15: custodians only. A refresh keeps the current list on screen until the new one arrives (no loading flash).
+  // FR-17: the summary is read at the same moments, so it follows every action that changes the list.
+  const loadInventory = useCallback((role: Identity['role'], signal?: AbortSignal) => {
+    if (role !== 'CUSTODIAN') return Promise.resolve()
+    void loadSummary(role, signal)
+    const epoch = sessionEpoch.current
+    const readId = ++inventoryReadId.current
+    const isCurrent = () => !signal?.aborted && epoch === sessionEpoch.current && readId === inventoryReadId.current
+    return api<InventoryAsset[]>('/inventory/assets', { signal }).then(({ data }) => {
+      if (!isCurrent()) return
+      setInventory(data)
+      setInventoryStatus('ready')
+    }, (failure: ApiFailure) => {
+      if (!isCurrent()) return
+      if (failure.status === 401) endSession('Your session has ended. Please sign in again.')
+      else setInventoryStatus('error')
+    })
+  }, [endSession, loadSummary])
 
   const loadRequests = useCallback((role: Identity['role'], options: {
     signal?: AbortSignal; reportRefreshFailure?: boolean
@@ -177,8 +230,40 @@ function App() {
     const controller = new AbortController()
     void loadRequests(identity.role, { signal: controller.signal })
     void loadLoans(identity.role, controller.signal)
+    void loadInventory(identity.role, controller.signal)
     return () => { active = false; controller.abort() }
-  }, [identity, endSession, loadLoans, loadRequests])
+  }, [identity, endSession, loadLoans, loadRequests, loadInventory])
+
+  // FR-16 filtered catalog read. It reruns when the criteria change, after every unfiltered catalog refresh (checkout,
+  // return, create...) and on retry. A superseded read is aborted and its late response ignored.
+  const filterParams = filterQuery(filters)
+  useEffect(() => {
+    if (!identity || !filterParams) return
+    const epoch = sessionEpoch.current
+    const controller = new AbortController()
+    const isCurrent = () => !controller.signal.aborted && epoch === sessionEpoch.current
+    api<Asset[]>(`/assets${filterParams}`, { signal: controller.signal }).then(({ data }) => {
+      if (isCurrent()) setFilteredRead({ query: filterParams, status: 'ready', assets: data })
+    }, (failure: ApiFailure) => {
+      if (!isCurrent()) return
+      if (failure.status === 401) endSession('Your session has ended. Please sign in again.')
+      else setFilteredRead({ query: filterParams, status: 'error', assets: [] })
+    })
+    return () => controller.abort()
+  }, [identity, filterParams, assets, filterRetry, endSession])
+
+  // FR-16 panel content. While a newer filtered read is in flight, the cards already on screen stay (marked busy)
+  // instead of flashing "Loading equipment…" after every debounce (PR #133 review suggestion 1).
+  const catalogView: { assets: Asset[]; status: CatalogStatus; refreshing: boolean } =
+    !filterParams || catalogStatus !== 'ready' ? { assets, status: catalogStatus, refreshing: false }
+    : filteredRead?.query === filterParams ? { assets: filteredRead.assets, status: filteredRead.status, refreshing: false }
+    : { assets: filteredRead?.status === 'ready' ? filteredRead.assets : assets, status: 'ready', refreshing: true }
+
+  // FR-16: the URL carries the criteria on the dashboard, so a reload keeps them.
+  useEffect(() => {
+    if (!identity || path !== '/dashboard' || window.location.search === filterParams) return
+    window.history.replaceState(null, '', `${window.location.pathname}${filterParams}`)
+  }, [identity, path, filterParams])
 
   // CR-01 (#82): read the quota on borrower sign-in and on session restore.
   useEffect(() => {
@@ -191,10 +276,12 @@ function App() {
   async function refreshData(role: Identity['role']) {
     const epoch = sessionEpoch.current
     setLoanStatus('loading')
+    if (role === 'CUSTODIAN') setSummaryStatus('loading') // FR-17: keep the current counts, marked busy (aria-busy)
     const [catalog] = await Promise.all([
       api<Asset[]>('/assets'),
       loadRequests(role, { reportRefreshFailure: true }),
       loadLoans(role),
+      loadInventory(role),
     ])
     if (epoch === sessionEpoch.current) {
       setAssets(catalog.data); setCatalogStatus('ready')
@@ -314,6 +401,39 @@ function App() {
     } finally { setBusy(false) }
   }
 
+  // FEAT-07 edit (FR-15). Like createAsset: the form needs the server's per-field messages back.
+  async function editAsset(asset: InventoryAsset, edit: AssetEdit): Promise<AssetEditResult> {
+    if (!identity) return { ok: false, fields: {} }
+    const epoch = sessionEpoch.current
+    setBusy(true); setError(''); setNotice('')
+    try {
+      const { data } = await api<Asset>(`/assets/${encodeURIComponent(asset.assetId)}`, { method: 'PATCH', body: JSON.stringify(edit) }, csrf)
+      if (epoch !== sessionEpoch.current) return { ok: false, fields: {} }
+      setNotice(`Saved ${data.assetId} ${data.name}.`)
+      try { await refreshData(identity.role) } catch (failure) {
+        if (epoch !== sessionEpoch.current) return { ok: true }
+        if ((failure as ApiFailure).status === 401) endSession('Your session has ended. Please sign in again.')
+        else { setCatalogStatus('error'); setError('The changes were saved, but the catalog could not be refreshed. Retry loading.') }
+      }
+      return { ok: true }
+    } catch (failure) {
+      if (epoch !== sessionEpoch.current) return { ok: false, fields: {} }
+      const issue = failure as ApiFailure
+      if (issue.status === 401) { endSession('Your session has ended. Please sign in again.'); return { ok: false, fields: {} } }
+      setError(issue.status === 403 ? 'You do not have permission for this action.' : issue.message)
+      return { ok: false, fields: issue.fields ?? {} }
+    } finally { setBusy(false) }
+  }
+
+  // FEAT-07 retire (FR-15). act() posts {} with CSRF and refreshes the catalog, requests, loans and inventory.
+  function retireAsset(asset: InventoryAsset) {
+    void act<{ declinedRequests?: number }>(`/assets/${encodeURIComponent(asset.assetId)}/retire`, {}, result => {
+      const declined = result.declinedRequests ?? 0
+      return `Retired ${asset.assetId} ${asset.name}. It is no longer borrowable${declined === 0 ? '.'
+        : `; ${declined} pending ${declined === 1 ? 'request was' : 'requests were'} declined.`}`
+    })
+  }
+
   const route = path === '/' || path === '/login' || path === '/dashboard' || path === '/requests' ? path : null
   // #91 (R05): entering My requests re-reads the quota (effect below). Invalidate the held quota in the same render that
   // changes the route, so stale capacity is never shown as usable or authorizes a request while that read is pending.
@@ -373,7 +493,17 @@ function App() {
       {error && <p className="alert" role="alert">{error}</p>}{notice && <p className="notice" role="status">{notice}</p>}
       {identity.role === 'BORROWER' && <BorrowerNav path={route} />}
       {identity.role === 'CUSTODIAN' && <AssetCreate busy={busy} onCreate={createAsset} />}
-      {route !== '/requests' && <Catalog assets={assets} status={catalogStatus} onRetry={retryCatalog}
+      {identity.role === 'CUSTODIAN' && <InventorySummary counts={summary} status={summaryStatus}
+        onRetry={() => { setSummaryStatus('loading'); void loadSummary(identity.role) }} />}
+      {identity.role === 'CUSTODIAN' && <Inventory assets={inventory} status={inventoryStatus} busy={busy}
+        descriptions={Object.fromEntries(assets.map(asset => [asset.assetId, asset.description]))}
+        onRetry={() => { setInventoryStatus('loading'); void loadInventory(identity.role) }}
+        onEdit={editAsset} onRetire={retireAsset} />}
+      {route !== '/requests' && <Catalog
+        assets={catalogView.assets} status={catalogView.status} refreshing={catalogView.refreshing}
+        onRetry={!filterParams || catalogStatus !== 'ready' ? retryCatalog : () => setFilterRetry(count => count + 1)}
+        filters={filters} categories={categoriesOf(assets)}
+        onFilters={next => { if (!filterQuery(next)) setFilteredRead(null); setFilters(next) }}
         canRequest={identity.role === 'BORROWER'} requests={requests} requestStatus={requestStatus}
         busy={busy} quota={identity.role === 'BORROWER' ? quotaState : 'off'}
         onRetryQuota={() => { setQuotaStatus('loading'); void loadQuota() }}

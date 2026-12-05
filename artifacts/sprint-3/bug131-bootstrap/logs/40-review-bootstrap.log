@@ -1,0 +1,20 @@
+﻿
+> server@1.0.0 test
+> vitest run tests/bootstrap.test.ts
+
+node.exe : ◇ injected env (4) from .env.test
+At line:1 char:1
++ & "C:\Users\hp\AppData\Local\fnm_multishells\30632_1796400462674/node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (◇ injected env (4) from .env.test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v5.0.5 C:/SE/kitloop-131/server
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  23:08:03
+   Duration  11.58s (tests 97%, import 2%, transform 1%)
+

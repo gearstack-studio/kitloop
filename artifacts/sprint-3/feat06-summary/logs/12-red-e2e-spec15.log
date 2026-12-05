@@ -1,0 +1,53 @@
+
+Running 4 tests using 1 worker
+
+  x  1 [chromium] › tests\15-inventory-summary.spec.ts:45:7 › Sprint 3 inventory summary journey (TS-17-05) › 1. Custodian A sees the four counts; they equal the API and the sum invariant holds (10.1s)
+  -  2 [chromium] › tests\15-inventory-summary.spec.ts:54:7 › Sprint 3 inventory summary journey (TS-17-05) › 2. Checking the asset out moves one asset from Available to Checked out
+  -  3 [chromium] › tests\15-inventory-summary.spec.ts:65:7 › Sprint 3 inventory summary journey (TS-17-05) › 3. Returning it moves the asset back; the counts equal the starting counts
+  -  4 [chromium] › tests\15-inventory-summary.spec.ts:76:7 › Sprint 3 inventory summary journey (TS-17-05) › 4. Borrowers see no summary panel, and the summary API is 403 for them
+
+
+  1) [chromium] › tests\15-inventory-summary.spec.ts:45:7 › Sprint 3 inventory summary journey (TS-17-05) › 1. Custodian A sees the four counts; they equal the API and the sum invariant holds 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'Inventory summary' })
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'Inventory summary' }) with timeout 8000ms
+      - waiting for getByRole('region', { name: 'Inventory summary' })
+
+
+      45 |   test("1. Custodian A sees the four counts; they equal the API and the sum invariant holds", async ({ page }, testInfo) => {
+      46 |     await login(page, "custodianA");
+    > 47 |     await expect(summaryPanel(page)).toBeVisible();
+         |                                      ^
+      48 |     await expectPanelMatchesApi(page);
+      49 |     before = await shown(page);
+      50 |     expect(before.total).toBe(before.available + before.checkedOut + before.retired);
+        at C:\SE\kitloop-125\e2e\tests\15-inventory-summary.spec.ts:47:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\artifacts\15-inventory-summary-Sprin-56659-and-the-sum-invariant-holds-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\artifacts\15-inventory-summary-Sprin-56659-and-the-sum-invariant-holds-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\artifacts\15-inventory-summary-Sprin-56659-and-the-sum-invariant-holds-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\artifacts\15-inventory-summary-Sprin-56659-and-the-sum-invariant-holds-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\artifacts\15-inventory-summary-Sprin-56659-and-the-sum-invariant-holds-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\15-inventory-summary.spec.ts:45:7 › Sprint 3 inventory summary journey (TS-17-05) › 1. Custodian A sees the four counts; they equal the API and the sum invariant holds 
+  3 did not run

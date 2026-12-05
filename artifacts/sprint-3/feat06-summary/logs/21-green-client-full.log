@@ -1,0 +1,20 @@
+﻿
+ RUN  v5.1.0 C:/SE/kitloop-125/client
+
+node.exe : Not implemented: Window's scrollTo() method
+At line:1 char:1
++ & "C:\Users\hp\AppData\Local\fnm_multishells\27652_1796393867045/node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Not implemented...rollTo() method:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ Test Files  18 passed (18)
+      Tests  145 passed (145)
+   Start at  21:17:48
+   Duration  11.92s (environment 44%, tests 43%, setup 7%, import 4%, transform 2%)
+
+Environment  jsdom was created 18 times · 40.58s total, 44% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

@@ -1,0 +1,15 @@
+# dir: client  HEAD: 147f90864327d41888c3859d1456c7d5cf6ad79e  tracked changes: 3
+# command: npx vitest run
+# node v24.19.0, PostgreSQL 17 (local container, port 55132), Windows 11
+# start: 2026-12-04T20:56:50+07:00
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-worktrees/feature-126-fr16/client
+
+Not implemented: Window's scrollTo() method
+
+ Test Files  18 passed (18)
+      Tests  149 passed (149)
+   Start at  20:56:51
+   Duration  17.19s (environment 46%, tests 27%, setup 14%, transform 8%, import 5%)
+
+# end: 2026-12-04T20:57:09+07:00  exit: 0  duration: 20s

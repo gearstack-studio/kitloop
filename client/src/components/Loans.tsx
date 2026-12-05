@@ -6,6 +6,9 @@ import { personName, type PersonName } from '../personName'
 export type Loan = {
   id: string; assetId: string; borrowerId: string; requestId: string; checkoutCustodianId: string
   checkedOutAt: string; dueAt: string; returnedAt: string | null; status: 'ACTIVE' | 'RETURNED'
+  // FR-13 (BR-12): derived by the server at read time; checkout and return responses carry it too (always false there).
+  // Optional so a response from an older API still renders.
+  overdue?: boolean
   // FEAT-05 (contract §4): opaque UUID only, never displayed to borrowers; null while the loan is active.
   returnCustodianId?: string | null
   // UAT-E03 (#63): readable names from the loan views; borrower and checkoutCustodian are sent to custodians only.
@@ -24,6 +27,8 @@ function LoanRecord({ loan, custodian, action }: { loan: Loan; custodian: boolea
   const label = custodian ? loan.status : loan.returnedAt ? 'Returned' : 'Active'
   return <article className="record">
     <div><strong>{loan.asset?.name ?? loan.assetId} · {label}</strong>
+      {/* FR-13 (AC-13-3): a text badge, not colour alone; never on a returned loan. */}
+      {loan.overdue === true && !loan.returnedAt && <span className="status-badge status-badge--overdue">Overdue</span>}
       {loan.asset?.name && <small>{loan.assetId}</small>}
       {/* Person names are custodian-only (FR-08/FR-12, BR-05). Borrowers get their own loan's equipment and times (FR-11). */}
       {custodian && <small>Borrower: {personName(loan.borrower)}</small>}
@@ -88,6 +93,14 @@ function ReturnLoan({ loan, busy, onReturn }: { loan: Loan; busy: boolean; onRet
   </div>
 }
 
+/**
+ * FR-13 (AC-13-3, sprint-3-contracts §1): the custodian list shows overdue loans first, then by due date ascending.
+ * Client-only: GET /api/loans/active keeps its checkedOutAt-descending order. Equal keys keep API order (stable sort).
+ */
+function custodianLoanOrder(loans: Loan[]): Loan[] {
+  return [...loans].sort((a, b) => Number(b.overdue === true) - Number(a.overdue === true) || Date.parse(a.dueAt) - Date.parse(b.dueAt))
+}
+
 export default function Loans({ loans, status, onRetry, custodian, busy = false, onReturn }: {
   loans: Loan[]; status: LoanStatus; onRetry: () => void; custodian: boolean
   busy?: boolean; onReturn?: (loan: Loan) => void
@@ -99,7 +112,7 @@ export default function Loans({ loans, status, onRetry, custodian, busy = false,
     {status === 'error' && <div role="alert"><p>Loans could not be loaded.</p><button type="button" onClick={onRetry}>Retry loans</button></div>}
     {status === 'ready' && !custodian && <BorrowerLoanGroups loans={loans} />}
     {status === 'ready' && custodian && (loans.length === 0 ? <p className="empty">No loans to show yet.</p> :
-      <div className="record-list">{loans.map(loan => <LoanRecord loan={loan} custodian key={loan.id}
+      <div className="record-list">{custodianLoanOrder(loans).map(loan => <LoanRecord loan={loan} custodian key={loan.id}
         action={onReturn && <ReturnLoan loan={loan} busy={busy} onReturn={onReturn} />} />)}</div>)}
   </section>
 }

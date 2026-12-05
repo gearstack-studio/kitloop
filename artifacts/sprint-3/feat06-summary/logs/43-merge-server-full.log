@@ -1,0 +1,42 @@
+﻿
+> server@1.0.0 test
+> vitest run
+
+node.exe : ◇ injected env (4) from .env.test
+At line:1 char:1
++ & "C:\Users\hp\AppData\Local\fnm_multishells\34284_1796394427484/node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (◇ injected env (4) from .env.test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+ RUN  v5.0.5 C:/SE/kitloop-125/server
+
+ ❯ tests/bootstrap.test.ts (6 tests | 1 failed) 5102ms
+   ❯ Explicit production bootstrap (6)
+     × serializes concurrent reruns without duplicates or password changes 2152ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/bootstrap.test.ts > Explicit production bootstrap > serializes concurrent reruns without duplicates or 
+password changes
+PrismaClientKnownRequestError: Transaction API error: Unable to start a transaction in the given time.
+ ❯ Qr.transaction node_modules/@prisma/client/src/runtime/core/engines/library/LibraryEngine.ts:217:13
+ ❯ Proxy._transactionWithCallback node_modules/@prisma/client/src/runtime/getPrismaClient.ts:715:20
+ ❯ bootstrap src/bootstrap.ts:71:3
+     69|     ...user, passwordHash: await hashPassword(user.password),
+     70|   })));
+     71|   await prisma.$transaction(async transaction => {
+       |   ^
+     72|     // Serialize bootstrap jobs so retries/concurrent invocations cann…
+     73|     await transaction.$queryRaw`SELECT pg_advisory_xact_lock(15453, 5)…
+ ❯ tests/bootstrap.test.ts:56:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 29 passed (30)
+      Tests  1 failed | 272 passed (273)
+   Start at  21:27:34
+   Duration  155.97s (tests 97%, import 2%)
+

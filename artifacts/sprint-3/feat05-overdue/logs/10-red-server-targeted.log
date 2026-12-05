@@ -1,0 +1,343 @@
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 C:/SE/kitloop-124/server
+
+ ❯ tests/loan-return.test.ts (14 tests | 1 failed) 9318ms
+   ❯ FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) (14)
+     × TS-04R-17 AC-04R-12: after a return the borrower DTO keeps exactly the FEAT-05 section 4 key set 124ms
+ ❯ tests/returned-loans.test.ts (5 tests | 1 failed) 3113ms
+   ❯ FEAT-05 returned-loan readback (PostgreSQL) (5)
+     × TS-05R-02 AC-05R-3 [PRES]: borrower list items and detail have exactly the §4 key set and no person name 45ms
+ ❯ tests/overdue.test.ts (5 tests | 4 failed) 3091ms
+   ❯ FEAT-05 overdue status (PostgreSQL, FR-13 / BR-12) (5)
+     × TS-13-02 AC-13-1/2 [RED]: /loans/mine flags only the past-due active loan, with dueAt unchanged 38ms
+     × TS-13-02 AC-13-1 [RED]: /loans/active (custodian scope) flags the past-due loan and not the future one 26ms
+     × TS-13-02 AC-13-1/2 [RED]: /loans/:id gives the same overdue value to the borrower and the custodian 19ms
+     × TS-13-03 AC-13-4 [RED]: the borrower key set is FEAT-05 §4 plus exactly `overdue`, with no person name 17ms
+ ❯ tests/returned-loans-unit.test.ts (3 tests | 3 failed) 13ms
+   ❯ borrowerLoanDto (FEAT-05 §4 allowlist) (3)
+     × TS-05R-03: an active row maps to exactly the §4 keys with status ACTIVE 9ms
+     × TS-05R-03: a returned row maps to exactly the §4 keys with status RETURNED 1ms
+     × TS-05R-03: extra columns, person relations and extra asset fields are dropped 1ms
+ ❯ tests/overdue-unit.test.ts (4 tests | 4 failed) 7ms
+   ❯ isOverdue (BR-12: overdue only when now is later than dueAt) (4)
+     × TS-13-01 AC-13-1 [RED]: an active loan 1 ms before dueAt is not overdue 4ms
+     × TS-13-01 AC-13-1 [RED]: an active loan exactly at dueAt is not overdue ("later than") 1ms
+     × TS-13-01 AC-13-1 [RED]: an active loan 1 ms after dueAt is overdue 0ms
+     × TS-13-01 AC-13-2 [RED]: a returned loan is never currently overdue, even when returned late 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/loan-return.test.ts > FEAT-04 return: POST /api/loans/:id/return (PostgreSQL) > TS-04R-17 AC-04R-12: after a return the borrower DTO keeps exactly the FEAT-05 section 4 key set
+AssertionError: expected [ 'asset', 'assetId', …(9) ] to deeply equal [ 'asset', 'assetId', …(10) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,10 @@
+    "borrowerId",
+    "checkedOutAt",
+    "checkoutCustodianId",
+    "dueAt",
+    "id",
+-   "overdue",
+    "requestId",
+    "returnCustodianId",
+    "returnedAt",
+    "status",
+  ]
+
+ ❯ tests/loan-return.test.ts:266:40
+    264|     const direct = await request(app).get(`/api/loans/${loanId}`).set(…
+    265|     for (const body of [listed, direct.body]) {
+    266|       expect(Object.keys(body).sort()).toEqual(keys);
+       |                                        ^
+    267|       expect(Object.keys(body.asset).sort()).toEqual(["assetId", "name…
+    268|       expect(JSON.stringify(body)).not.toContain(custodian.username);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/overdue-unit.test.ts > isOverdue (BR-12: overdue only when now is later than dueAt) > TS-13-01 AC-13-1 [RED]: an active loan 1 ms before dueAt is not overdue
+TypeError: isOverdue is not a function
+ ❯ tests/overdue-unit.test.ts:11:12
+      9| describe("isOverdue (BR-12: overdue only when now is later than dueAt)…
+     10|   it("TS-13-01 AC-13-1 [RED]: an active loan 1 ms before dueAt is not …
+     11|     expect(isOverdue({ dueAt, returnedAt: null }, at(-1))).toBe(false);
+       |            ^
+     12|   });
+     13|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/overdue-unit.test.ts > isOverdue (BR-12: overdue only when now is later than dueAt) > TS-13-01 AC-13-1 [RED]: an active loan exactly at dueAt is not overdue ("later than")
+TypeError: isOverdue is not a function
+ ❯ tests/overdue-unit.test.ts:15:12
+     13|
+     14|   it("TS-13-01 AC-13-1 [RED]: an active loan exactly at dueAt is not o…
+     15|     expect(isOverdue({ dueAt, returnedAt: null }, at(0))).toBe(false);
+       |            ^
+     16|   });
+     17|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/overdue-unit.test.ts > isOverdue (BR-12: overdue only when now is later than dueAt) > TS-13-01 AC-13-1 [RED]: an active loan 1 ms after dueAt is overdue
+TypeError: isOverdue is not a function
+ ❯ tests/overdue-unit.test.ts:19:12
+     17|
+     18|   it("TS-13-01 AC-13-1 [RED]: an active loan 1 ms after dueAt is overd…
+     19|     expect(isOverdue({ dueAt, returnedAt: null }, at(1))).toBe(true);
+       |            ^
+     20|   });
+     21|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/overdue-unit.test.ts > isOverdue (BR-12: overdue only when now is later than dueAt) > TS-13-01 AC-13-2 [RED]: a returned loan is never currently overdue, even when returned late
+TypeError: isOverdue is not a function
+ ❯ tests/overdue-unit.test.ts:24:12
+     22|   it("TS-13-01 AC-13-2 [RED]: a returned loan is never currently overd…
+     23|     const returnedLate = { dueAt, returnedAt: at(3_600_000) };
+     24|     expect(isOverdue(returnedLate, at(7_200_000))).toBe(false);
+       |            ^
+     25|     expect(isOverdue({ dueAt, returnedAt: at(-3_600_000) }, at(7_200_0…
+     26|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/overdue.test.ts > FEAT-05 overdue status (PostgreSQL, FR-13 / BR-12) > TS-13-02 AC-13-1/2 [RED]: /loans/mine flags only the past-due active loan, with dueAt unchanged
+AssertionError: expected { …(11) } to match object { status: 'ACTIVE', overdue: true }
+(12 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "overdue": true,
+    "status": "ACTIVE",
+  }
+
+ ❯ tests/overdue.test.ts:78:43
+     76|     const mine = await getAs(borrowerA, "/loans/mine");
+     77|     expect(mine.status).toBe(200);
+     78|     expect(findIn(mine.body, pastDue.id)).toMatchObject({ status: "ACT…
+       |                                           ^
+     79|     expect(findIn(mine.body, future.id)).toMatchObject({ status: "ACTI…
+     80|     expect(findIn(mine.body, returnedLate.id)).toMatchObject({ status:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/overdue.test.ts > FEAT-05 overdue status (PostgreSQL, FR-13 / BR-12) > TS-13-02 AC-13-1 [RED]: /loans/active (custodian scope) flags the past-due loan and not the future one
+AssertionError: expected { …(14) } to match object { overdue: true }
+(20 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "overdue": true,
++   "asset": {
++     "assetId": "F13-280b8cf5-cb8c-4454-8035-ac2cf8d02ceb",
++     "name": "Overdue-view camera 1",
++   },
++   "assetId": "F13-280b8cf5-cb8c-4454-8035-ac2cf8d02ceb",
++   "borrower": {
++     "id": "635522d4-b91e-4030-85ae-e4c71392c245",
++     "username": "f13-53a80a9e-33db-4832-a65f-e085b5b66801",
++   },
++   "borrowerId": "635522d4-b91e-4030-85ae-e4c71392c245",
++   "checkedOutAt": "2026-11-23T09:07:26.792Z",
++   "checkoutCustodian": {
++     "id": "b2f34b0c-356f-4b16-8467-a5fbad323ddf",
++     "username": "f13-088ad766-4015-4674-b1a3-d58a54e0c27c",
++   },
++   "checkoutCustodianId": "b2f34b0c-356f-4b16-8467-a5fbad323ddf",
++   "dueAt": "2026-11-30T09:07:26.792Z",
++   "id": "159f6a41-81ff-4b34-9dbe-a12917cf92f7",
++   "requestId": "bcc8fa18-3a6c-4497-a828-d96692fb4d65",
++   "returnCustodian": null,
++   "returnCustodianId": null,
++   "returnedAt": null,
++   "status": "ACTIVE",
+  }
+
+ ❯ tests/overdue.test.ts:88:45
+     86|     const active = await getAs(custodian, "/loans/active");
+     87|     expect(active.status).toBe(200);
+     88|     expect(findIn(active.body, pastDue.id)).toMatchObject({ overdue: t…
+       |                                             ^
+     89|     expect(findIn(active.body, future.id)).toMatchObject({ overdue: fa…
+     90|     expect(findIn(active.body, returnedLate.id)).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/overdue.test.ts > FEAT-05 overdue status (PostgreSQL, FR-13 / BR-12) > TS-13-02 AC-13-1/2 [RED]: /loans/:id gives the same overdue value to the borrower and the custodian
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/overdue.test.ts:98:37
+     96|         const detail = await getAs(who, `/loans/${loan.id}`);
+     97|         expect(detail.status).toBe(200);
+     98|         expect(detail.body.overdue).toBe(expected);
+       |                                     ^
+     99|       }
+    100|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  tests/overdue.test.ts > FEAT-05 overdue status (PostgreSQL, FR-13 / BR-12) > TS-13-03 AC-13-4 [RED]: the borrower key set is FEAT-05 §4 plus exactly `overdue`, with no person name
+AssertionError: expected [ 'asset', 'assetId', …(9) ] to deeply equal [ 'asset', 'assetId', …(10) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,10 @@
+    "borrowerId",
+    "checkedOutAt",
+    "checkoutCustodianId",
+    "dueAt",
+    "id",
+-   "overdue",
+    "requestId",
+    "returnCustodianId",
+    "returnedAt",
+    "status",
+  ]
+
+ ❯ tests/overdue.test.ts:105:68
+    103|   it("TS-13-03 AC-13-4 [RED]: the borrower key set is FEAT-05 §4 plus …
+    104|     const mine = await getAs(borrowerA, "/loans/mine");
+    105|     for (const item of mine.body) expect(Object.keys(item).sort()).toE…
+       |                                                                    ^
+    106|     const detail = await getAs(borrowerA, `/loans/${pastDue.id}`);
+    107|     expect(Object.keys(detail.body).sort()).toEqual(BORROWER_KEYS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  tests/returned-loans-unit.test.ts > borrowerLoanDto (FEAT-05 §4 allowlist) > TS-05R-03: an active row maps to exactly the §4 keys with status ACTIVE
+AssertionError: expected [ 'asset', 'assetId', …(9) ] to deeply equal [ 'asset', 'assetId', …(10) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,10 @@
+    "borrowerId",
+    "checkedOutAt",
+    "checkoutCustodianId",
+    "dueAt",
+    "id",
+-   "overdue",
+    "requestId",
+    "returnCustodianId",
+    "returnedAt",
+    "status",
+  ]
+
+ ❯ tests/returned-loans-unit.test.ts:19:37
+     17|   it("TS-05R-03: an active row maps to exactly the §4 keys with status…
+     18|     const dto = borrowerLoanDto(base);
+     19|     expect(Object.keys(dto).sort()).toEqual(KEYS);
+       |                                     ^
+     20|     expect(dto).toMatchObject({ status: "ACTIVE", returnedAt: null, re…
+     21|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  tests/returned-loans-unit.test.ts > borrowerLoanDto (FEAT-05 §4 allowlist) > TS-05R-03: a returned row maps to exactly the §4 keys with status RETURNED
+AssertionError: expected [ 'asset', 'assetId', …(9) ] to deeply equal [ 'asset', 'assetId', …(10) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,10 @@
+    "borrowerId",
+    "checkedOutAt",
+    "checkoutCustodianId",
+    "dueAt",
+    "id",
+-   "overdue",
+    "requestId",
+    "returnCustodianId",
+    "returnedAt",
+    "status",
+  ]
+
+ ❯ tests/returned-loans-unit.test.ts:26:37
+     24|     const returnedAt = new Date("2026-11-21T09:00:00Z");
+     25|     const dto = borrowerLoanDto({ ...base, returnedAt, returnCustodian…
+     26|     expect(Object.keys(dto).sort()).toEqual(KEYS);
+       |                                     ^
+     27|     expect(dto).toMatchObject({ status: "RETURNED", returnedAt, return…
+     28|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  tests/returned-loans-unit.test.ts > borrowerLoanDto (FEAT-05 §4 allowlist) > TS-05R-03: extra columns, person relations and extra asset fields are dropped
+AssertionError: expected [ 'asset', 'assetId', …(9) ] to deeply equal [ 'asset', 'assetId', …(10) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,10 @@
+    "borrowerId",
+    "checkedOutAt",
+    "checkoutCustodianId",
+    "dueAt",
+    "id",
+-   "overdue",
+    "requestId",
+    "returnCustodianId",
+    "returnedAt",
+    "status",
+  ]
+
+ ❯ tests/returned-loans-unit.test.ts:39:37
+     37|     };
+     38|     const dto = borrowerLoanDto(row);
+     39|     expect(Object.keys(dto).sort()).toEqual(KEYS);
+       |                                     ^
+     40|     expect(Object.keys(dto.asset).sort()).toEqual(["assetId", "name"]);
+     41|     expect(JSON.stringify(dto)).not.toMatch(/username|internal|never f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  tests/returned-loans.test.ts > FEAT-05 returned-loan readback (PostgreSQL) > TS-05R-02 AC-05R-3 [PRES]: borrower list items and detail have exactly the §4 key set and no person name
+AssertionError: expected [ 'asset', 'assetId', …(9) ] to deeply equal [ 'asset', 'assetId', …(10) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,10 @@
+    "borrowerId",
+    "checkedOutAt",
+    "checkoutCustodianId",
+    "dueAt",
+    "id",
+-   "overdue",
+    "requestId",
+    "returnCustodianId",
+    "returnedAt",
+    "status",
+  ]
+
+ ❯ tests/returned-loans.test.ts:98:68
+     96|       returned: { at: new Date(t0.getTime() + 5 * HOUR), by: otherCust…
+     97|     const mine = await getAs(borrowerA, "/loans/mine");
+     98|     for (const item of mine.body) expect(Object.keys(item).sort()).toE…
+       |                                                                    ^
+     99|     const detail = await getAs(borrowerA, `/loans/${returned.id}`);
+    100|     expect(detail.status).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  13 failed | 18 passed (31)
+   Start at  16:07:10
+   Duration  17.59s (tests 93%, import 5%, transform 1%)
+

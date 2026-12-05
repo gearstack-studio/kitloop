@@ -26,6 +26,9 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async (input: string, options?: RequestInit) => {
     const path = new URL(input).pathname
     if (path === '/api/auth/me') return json({ id: role === 'BORROWER' ? 'B1' : 'C1', role, features: { requestLifecycleActions: lifecycleActions } })
+    // FR-15 (#125): custodians also read their inventory list; an empty list keeps this test's scope unchanged.
+    if (path === '/api/inventory/assets') return json([])
+    if (path === '/api/inventory/summary') return json({ total: 0, available: 0, checkedOut: 0, retired: 0 }) // FR-17
     if (path === '/api/assets') return json([asset])
     if (path === '/api/requests/mine' || path === '/api/requests/pending') return json(records)
     if (path === '/api/loans/mine' || path === '/api/loans/active') return json([])

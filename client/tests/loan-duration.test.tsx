@@ -93,6 +93,9 @@ describe('UAT-E02 checkout due-date maximum (app, mocked HTTP)', () => {
         { status, headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': 'test-csrf' } })
       const path = new URL(input).pathname
       if (path === '/api/auth/me') return json({ id: 'C1', role: 'CUSTODIAN', features: { requestLifecycleActions: true, loanMaxDays: TEST_MAX_DAYS } })
+      // FR-15 (#125): custodians also read their inventory list; an empty list keeps this test's scope unchanged.
+      if (path === '/api/inventory/assets') return json([])
+      if (path === '/api/inventory/summary') return json({ total: 0, available: 0, checkedOut: 0, retired: 0 }) // FR-17
       if (path === '/api/assets') return json([asset])
       if (path === '/api/requests/pending') return json([{ ...pending, borrowerId: 'B1', asset, borrower: { id: 'B1', username: 'borrower.demo' } }])
       if (path === '/api/loans/active') return json([])
