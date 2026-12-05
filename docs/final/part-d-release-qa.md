@@ -16,13 +16,17 @@ Owner: DEV4952. Reviewer: yiiipunn. Earlier record: the D2 change and defect reg
 | Final Parts A/B/C/E preparation (PRs #134, #135) | merged (`3327eee`, `9e5cf09`) |
 | Release PR `sprint-3-staging` `9e5cf09` → `main` | #139, waiting for review and both deploy authorizations on #128 |
 | This draft and the README/setup update (this PR) | open |
-| Required CI green on the `sprint-3-staging` head | PENDING-FINAL |
+| Required CI green on the `sprint-3-staging` head | Green on `9e5cf09` (#139 checks). Re-checked on R |
 
 ## 2. Release procedure (AC-D1, AC-D4)
 
 1. Open a release PR `sprint-3-staging` → `main` with the full Sprint 1–3 scope. Merge only after review and with required CI green. Record the merge commit as **R** (PENDING-FINAL).
 2. Tag **R** as `v1.0.0-final` (immutable, annotated) and push the tag.
-3. Deploy **R** through the GitHub Actions deploy workflow (`.github/workflows/deploy.yml`, Workload Identity Federation). The workflow's migration step (`infra/gcp/release.sh migrate`) applies `20261204090000_asset_retired_close_reason`, which is additive. Before deploying, read its rollback note: PostgreSQL cannot drop an enum value, so only the application can be rolled back.
+3. Deploy **R**. The repository variable `LAB5_DEPLOY_ENABLED` is `false`, so a push to `main` runs CI only and **does not deploy**. The last three `deploy.yml` runs (`69d4963`, `7028470`, `e7c8401`) were CI only, and D2 was deployed manually with the same SHA. Both students choose one path and record it on #128 before #139 merges:
+   - **(a) Workflow (planned):** with both authorizations on #128 (OD-13), set `LAB5_DEPLOY_ENABLED=true` before merging #139. The push to `main` then runs `deploy.yml` (Workload Identity Federation), which waits for DEV4952's approval of the `lab5-production` environment. Set the variable back to `false` afterwards, as after the Lab 5 release.
+   - **(b) Manual, as in D2:** DEV4952 runs `infra/gcp/release.sh migrate R`, then `release.sh deploy R`, in Cloud Shell, and records each command's output.
+
+   Either path's migration step applies `20261204090000_asset_retired_close_reason`, which is additive. Before deploying, read its rollback note: PostgreSQL cannot drop an enum value, so only the application can be rolled back.
 4. Record the evidence, which must all name the same commit:
 
    | Evidence | Value |
@@ -62,7 +66,7 @@ Source: **REV** = teammate PR review; **DEV** = found by the developer while tes
 
 | ID | Source | Finding | Affected | Severity | Decision | Status | Fix | Re-test |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DEF-S3-01 [#131](https://github.com/gearstack-studio/kitloop/issues/131) | DEV (#130 verification), confirmed REV | A concurrent bootstrap on a slow connection failed with P2028, because Prisma's default 2 s `maxWait` expired | Production bootstrap; NFR-09 test evidence | Low (rerun is safe; bootstrap is idempotent) | Fix: `maxWait` 10 s, the same as Prisma's default `pool_timeout`, which also ends a pool wait (P2024). The reviewer measured this on #136 | Fix in review | PR #136: RED `346af26`, GREEN `1c8d168` (15 s), review fix `972562d` (10 s) | Local on `972562d`: bootstrap 7/7; server 266/266. Final: PENDING-FINAL |
+| DEF-S3-01 [#131](https://github.com/gearstack-studio/kitloop/issues/131) | DEV (#130 verification), confirmed REV | A concurrent bootstrap on a slow connection failed with P2028, because Prisma's default 2 s `maxWait` expired | Production bootstrap; NFR-09 test evidence | Low (rerun is safe; bootstrap is idempotent) | Fix: `maxWait` 10 s, the same as Prisma's default `pool_timeout`, which also ends a pool wait (P2024). The reviewer measured this on #136 | Resolved | merged `03e02a3`. PR #136: RED `346af26`, GREEN `1c8d168` (15 s), review fix `972562d` (10 s) | Local on `972562d`: bootstrap 7/7; server 266/266. Final: PENDING-FINAL |
 | DEF-S3-02 | REV (PR #132 F-01, MAJOR) | The FR-15 migration rollback note said an older release keeps working after the first retire. In fact it fails to read `ASSET_RETIRED` requests (500) | NFR-08 rollback procedure; FR-15 | Major (documentation of a release procedure) | Fix: correct the note and add a pre-rollback check query | Resolved | `a50a111` (#132, merged `788ccc5`) | Reviewer verified on a disposable database |
 | DEF-S3-03 | REV (PR #132 F-04) | Retire then checkout under contention returned `CHECKOUT_CONFLICT` instead of the contracted `ASSET_UNAVAILABLE`; no wrong state | FR-15, BR-13 error contract | Minor | Fix: re-read the asset after P2034 | Resolved | RED `9967823`, GREEN `a50a111` | PASS in `server/tests/asset-maintenance.test.ts` |
 | DEF-S3-04 | REV (PR #132 F-05) | "My inventory" Edit/Retire buttons were 155–300 px tall at 375/320 px widths | FR-15 UI, usability | Minor | Fix: size action groups to their content on narrow screens | Resolved | `a50a111` | Reviewer re-check on #132 |
@@ -70,6 +74,8 @@ Source: **REV** = teammate PR review; **DEV** = found by the developer while tes
 | DEF-S3-06 | DEV (#133, #137) | On Windows, Vitest run from a lower-case `c:\` working directory loads twice and fails every file | Local test environment only | Environment | Document; run from `C:\` | Resolved (doc) | README "Windows note" (this PR) | Client 145/145 and server suites run normally from `C:\` |
 | DEF-S3-07 | REV (PR #130 review 1) | TS-13-05 (e2e spec 12) was first committed in GREEN and had no RED run from the branch | Process (TDD evidence for FR-13) | Process | Disclose; reviewer ran it on the RED commit and it failed for the right reason | Accepted, disclosed | Contract r1.2 §6.1 | Reviewer run on `dffa42b`: failed (badge missing) |
 | DEF-S3-08 | REV (PR #133 suggestions 1–2) | Filtering flashed "Loading equipment…" between debounced reads; the `q=_` assertion could pass with an empty result | FR-16 UI; test strength | Minor | Fix | Resolved | RED `147f908`, GREEN `44c21be` (#133, merged `1fe039d`) | PASS: client 149, Playwright 115 passed (#133 logs 60–67) |
+| DEF-S3-09 | REV (PR #137 F-02) | No test pinned that the summary counts stay on screen during a refresh. The panel was also not marked busy (`aria-busy`) while the refresh ran | FR-17 UI; test strength | Minor | Fix | Resolved | RED `7282900`, GREEN `09cbecd` (#137, merged `b1c5ded`) | PASS: client 154; the reviewer's mutant M1 now fails the test |
+| DEF-S3-10 | REV (PR #137 F-01) | Contract §6.4 (the FR-17 status and the decisions §4 left open) was missing, although the PR had promised it | Process (traceability for the RTM) | Minor | Fix | Resolved | Contract r1.6 §6.4 in `09cbecd` | Reviewer check on #137 |
 
 Carried over from D2 and still open (to be closed or re-dispositioned in the final run): UAT-E01 Team 7 re-test, UAT-E02 policy value (OQ-01), LAB5-C04/C05 and LAB5-E5 console captures, REL-01 tags, and ENV-01, which this PR resolves in the README.
 
