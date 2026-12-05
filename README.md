@@ -40,7 +40,7 @@ Create a separate PostgreSQL test database with `test` in its name. From `server
 
 **Docker.** `docker compose up --build` starts PostgreSQL 17, the API and the web client (on `127.0.0.1:8080` by default), using values from the root `.env` (see [.env.example](.env.example)). `docker compose --profile test run --rm test` runs the server suite against a throwaway `kitloop_test` database. Migrations run with `npm run db:deploy` (locally) or the `db:deploy:job` migration job (Cloud Run).
 
-**Windows note.** Run the Vitest suites from a path whose drive letter is upper case (`C:SE...`). From a lower-case `c:` working directory, Vitest can load two copies of itself and fail every file with "failed to find the runner" or "failed to find the current suite".
+**Windows note.** Run the Vitest suites from a path whose drive letter is upper case (`C:\SE\...`). From a lower-case `c:` working directory, Vitest can load two copies of itself and fail every file with "failed to find the runner" or "failed to find the current suite".
 
 Run `npm test` from `client/` for the request form/history and mocked-HTTP app workflow tests (jsdom). These do not require a database; server integration tests do. The session token is random and only its SHA-256 hash is stored in PostgreSQL. Logout deletes the current session; expiration is checked on every protected request. All protected domain routes validate the session and server-derived role. Borrower record reads and Custodian record reads use owner/asset-assignment filters in database queries. See `docs/sprints/sprint-1/FEAT-01-authentication.md` for the versioned contract, acceptance criteria, and test evidence.
 
