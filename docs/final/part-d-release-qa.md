@@ -11,8 +11,10 @@ Owner: DEV4952. Reviewer: yiiipunn. Earlier record: the D2 change and defect reg
 | FR-13 overdue (#124, PR #130) | merged into `sprint-3-staging` (`93c0964`) |
 | FR-15 edit and retire (#125, PR #132) | merged (`788ccc5`) |
 | FR-16 search and filter (#126, PR #133) | merged (`1fe039d`) |
-| FR-17 inventory summary (#126, PR #137) | open; review fixes pushed, re-review requested |
-| #131 bootstrap transaction wait (PR #136) | open; review fixes pushed (`972562d`), re-review requested |
+| FR-17 inventory summary (#126, PR #137) | merged (`b1c5ded`) |
+| #131 bootstrap transaction wait (PR #136) | merged (`03e02a3`) |
+| Final Parts A/B/C/E preparation (PRs #134, #135) | merged (`3327eee`, `9e5cf09`) |
+| Release PR `sprint-3-staging` `9e5cf09` → `main` | #139, waiting for review and both deploy authorizations on #128 |
 | This draft and the README/setup update (this PR) | open |
 | Required CI green on the `sprint-3-staging` head | PENDING-FINAL |
 
