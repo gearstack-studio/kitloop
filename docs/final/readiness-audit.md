@@ -1,6 +1,6 @@
 # Final Delivery readiness audit (DRAFT)
 
-> **DRAFT, issue #129. Audit as of 2026-12-06 15:45 ICT**, after the final release R = `4531801` (#139) merged and while its deploy (`deploy.yml` run 47614690692) waited for the `lab5-production` approval. It checks every acceptance criterion of the three Final Delivery issues (#127 Part C, #128 Part D, #129 Parts A, B and E) against evidence that exists now. Every item is classified as **Done**, **Actionable now** (with an owner), **Blocked by deploy** (needs `/api/version` = R) or **Blocked by people** (needs a decision, the other team, a recording or a submission). Nothing here is a result. It points to where results are, or will be.
+> **DRAFT, issue #129. Audit as of 2026-12-06 15:39 ICT**, after the final release R = `4531801` (#139) merged and while its deploy (`deploy.yml` run 47614690692) waited for the `lab5-production` approval. It checks every acceptance criterion of the three Final Delivery issues (#127 Part C, #128 Part D, #129 Parts A, B and E) against evidence that exists now. Every item is classified as **Done**, **Actionable now** (with an owner), **Blocked by deploy** (needs `/api/version` = R) or **Blocked by people** (needs a decision, the other team, a recording or a submission). Nothing here is a result. It points to where results are, or will be.
 
 ## 1. Summary
 
