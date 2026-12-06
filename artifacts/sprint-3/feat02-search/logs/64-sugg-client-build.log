@@ -1,0 +1,20 @@
+# dir: client  HEAD: 147f90864327d41888c3859d1456c7d5cf6ad79e  tracked changes: 3
+# command: npm run build
+# node v24.19.0, PostgreSQL 17 (local container, port 55132), Windows 11
+# start: 2026-12-04T20:57:20+07:00
+
+> client@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 46 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.52 kB │ gzip:  0.33 kB
+dist/assets/light-trails-Civz05j4.svg    4.43 kB │ gzip:  1.25 kB
+dist/assets/index-BwvVYZvN.css          34.89 kB │ gzip:  7.53 kB
+dist/assets/index-BAEpu88i.js          267.38 kB │ gzip: 81.66 kB
+
+✓ built in 642ms
+# end: 2026-12-04T20:57:24+07:00  exit: 0  duration: 4s

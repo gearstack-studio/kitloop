@@ -1,0 +1,9 @@
+# dir: e2e  HEAD: e7572e69019609bc96f240095a26ed7b0fb4a405  tracked changes: 0
+# command: npm run typecheck
+# node v24.19.0, PostgreSQL 17 (local container, port 55132), Windows 11
+# start: 2026-12-04T20:44:07+07:00
+
+> kitloop-e2e@0.0.0 typecheck
+> tsc --noEmit
+
+# end: 2026-12-04T20:44:09+07:00  exit: 0  duration: 2s

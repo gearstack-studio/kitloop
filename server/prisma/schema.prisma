@@ -30,6 +30,7 @@ enum RequestCloseReason {
   BORROWER_NOT_ELIGIBLE
   DUPLICATE_REQUEST
   OTHER
+  ASSET_RETIRED                         // set by asset retirement only (FR-15); never a custodian decline choice
 }
 
 model User {

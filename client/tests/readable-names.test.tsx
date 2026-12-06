@@ -116,6 +116,9 @@ describe('UAT-E03 header shows the signed-in username', () => {
     vi.stubGlobal('fetch', vi.fn(async (input: string) => {
       const path = new URL(input).pathname
       if (path === '/api/auth/me') return json({ id: who.id, role, username: who.username })
+      // FR-15 (#125): custodians also read their inventory list; an empty list keeps this test's scope unchanged.
+      if (path === '/api/inventory/assets') return json([])
+      if (path === '/api/inventory/summary') return json({ total: 0, available: 0, checkedOut: 0, retired: 0 }) // FR-17
       if (path === '/api/assets' || path.startsWith('/api/requests/')) return json([])
       if (path === `/api/loans/${loans}`) return json([])
       throw new Error(`Unexpected API call: ${path}`)

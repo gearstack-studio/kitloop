@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from '../src/App'
 
@@ -20,6 +20,9 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async (input: string, options?: RequestInit) => {
     const path = new URL(input).pathname
     if (path === '/api/auth/me') return json({ id: 'C1', role: 'CUSTODIAN' })
+    // FR-15 (#125): custodians also read their inventory list; an empty list keeps this test's scope unchanged.
+    if (path === '/api/inventory/assets') return json([])
+    if (path === '/api/inventory/summary') return json({ total: 0, available: 0, checkedOut: 0, retired: 0 }) // FR-17
     if (path === '/api/assets') return json([{ ...asset, available: !checkedOut && !unavailable }])
     if (path === '/api/requests/pending') {
       if (checkedOut && mode === 'refresh-error') return json({ error: { message: 'Read failed' } }, 500)
@@ -61,7 +64,8 @@ describe('Custodian checkout app workflow (mocked HTTP)', () => {
     await submit()
     await screen.findByText('Loan L1')
     expect(screen.getByText('CAM-01 · ACTIVE')).toBeTruthy()
-    expect(screen.getByText('Checked out')).toBeTruthy()
+    // FR-17 (#126): the Inventory summary also has a "Checked out" label, so the availability check is scoped to the catalog.
+    expect(within(screen.getByRole('region', { name: 'Equipment catalog' })).getByText('Checked out')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Check out' })).toBeNull()
     expect(screen.getByText(/Checkout recorded. Request CHECKED_OUT/)).toBeTruthy()
     expect(posts).toBe(1)
