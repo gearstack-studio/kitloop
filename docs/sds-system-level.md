@@ -356,15 +356,15 @@ This section records what Lab 5 built and Lab 7 used. It doesn't change the desi
 | Feature flags | `lab5-production` variables `KITLOOP_REQUEST_LIFECYCLE_WRITES=enabled` (RG-01) and `KITLOOP_BORROWING_QUOTA=enabled` (CR-01, RG-05). As of 2026-11-29, `LAB5_DEPLOY_ENABLED=false`, so a merge to `main` doesn't deploy until the team enables it for the D2 release (#105). |
 | Serving now | `69d4963` (Sprint 1 + CR-01), revision `kitloop-69d4963d21a6-20261128171609` (Part A §3, #85). |
 
-## Final design addendum (prepared 2026-12-04, issue #127)
+## Final design addendum (prepared 2026-12-04, refreshed 2026-12-06 to the final release, issue #127)
 
-This addendum records the design **as built** on `sprint-3-staging` `1fe039d`, and marks what is **not started**. It was first prepared at `93c0964` and refreshed at `1fe039d` after PR #132 (FR-15, `788ccc5`) and PR #133 (FR-16, `1fe039d`) merged; nothing outside FR-15 and FR-16 changed in the code between the two commits. It is taken only from the code, the migrations, the workflows and the existing documents. The sections above stay as the design of record. Where they differ from the code, the difference is listed in F.6. Every item must be re-checked against the final release before this addendum is finalized.
+This addendum records the design **as built** in the final release **R = `4531801`** (`main`, merge of release PR #139, 2026-12-06; its tree equals `sprint-3-staging` `49bd0b9`). It was first prepared at `93c0964` and refreshed at `1fe039d` (PR #132 FR-15, PR #133 FR-16). The 2026-12-06 refresh adds what changed in the code between `1fe039d` and R: FR-17 (PR #137, `b1c5ded`) and the #131 bootstrap wait (PR #136, `03e02a3`). PRs #134, #135 and #138 changed documents only. It is taken only from the code, the migrations, the workflows and the existing documents. The sections above stay as the design of record. Where they differ from the code, the difference is listed in F.6. Every item must be re-checked against the final release before this addendum is finalized.
 
 ### F.1 Data model as built
 
 The entities in §4 are unchanged. Since §4 was written, the schema (`server/prisma/schema.prisma`; migrations `20261102125822_auth_baseline`, `20261103090000_unique_pending_request`, `20261103100000_checked_out_request_status`, `20261121090000_request_lifecycle`, `20261204090000_asset_retired_close_reason`) has gained:
 
-| Element | As built at `1fe039d` | Source |
+| Element | As built at R (`4531801`) | Source |
 | --- | --- | --- |
 | `RequestStatus` | `PENDING`, `CHECKED_OUT`, `DECLINED`, `CANCELLED`, `EXPIRED`. Only `PENDING` is open. `EXPIRED` is reserved: nothing sets it. | schema; migration `20261121090000_request_lifecycle` (UAT-E01, PR #72) |
 | `RequestCloseReason` | `ASSET_CHECKED_OUT_TO_ANOTHER_BORROWER` (checkout auto-decline only), `CANCELLED_BY_BORROWER` (borrower cancel only), `EQUIPMENT_UNAVAILABLE`, `BORROWER_NOT_ELIGIBLE`, `DUPLICATE_REQUEST`, `OTHER` (custodian decline reasons). | schema |
@@ -382,7 +382,7 @@ The entities in §4 are unchanged. Since §4 was written, the schema (`server/pr
 
 All paths are under `/api`. Every domain route runs `requireAuth` first (`domain.ts`), and every write also requires Origin and CSRF (`requireCsrf`).
 
-| Method and path | Role | Status at `1fe039d` |
+| Method and path | Role | Status at R (`4531801`) |
 | --- | --- | --- |
 | `GET /health`, `GET /version`, `GET /ready` | Public | Built (`app.ts`) |
 | `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` | Login public (Origin check); others authenticated | Built (`auth.ts`) |
@@ -391,7 +391,7 @@ All paths are under `/api`. Every domain route runs `requireAuth` first (`domain
 | `PATCH /assets/:assetId` | Custodian | Built; FR-15 all-field validation, response and UI (PR #132) |
 | `POST /assets/:assetId/retire` | Custodian | Built (PR #132) |
 | `GET /inventory/assets` | Custodian | Built (PR #132, implemented early from contract §4 for the FR-15 inventory panel) |
-| `GET /inventory/summary` | Custodian | **Not started (FR-17, #126)** |
+| `GET /inventory/summary` | Custodian | Built (FR-17, PR #137, `b1c5ded`). Returns `{ total, available, checkedOut, retired }`. It counts the same scoped list that `GET /inventory/assets` returns (`inventorySummary` → `inventoryAssets`, one read), so the counts always agree with the list and `total = available + checkedOut + retired`. Any query parameter gives 400 `VALIDATION_ERROR`. `Cache-Control: no-store` |
 | `POST /requests`, `GET /requests/mine`, `GET /borrowing-quota`, `POST /requests/:id/cancel` | Borrower | Built |
 | `GET /requests/pending`, `POST /requests/:id/checkout`, `POST /requests/:id/decline` | Custodian | Built |
 | `GET /requests/:id`, `GET /loans/:id` | Either role; ownership (borrower) or scope (custodian) checked, else 404 | Built |
@@ -409,7 +409,7 @@ The §6 matrix still holds, with these additions:
 | Direct read `GET /requests/:id`, `GET /loans/:id` | 401 | Own records, else 404 | Assigned assets, else 404 |
 | `overdue` flag | n/a | On own loans only. The borrower key set is FEAT-05 §4 plus `overdue`, with no person names (AC-13-4) | On loans of assigned assets |
 | Retire, inventory list (#132) | 401 | 403 | Assigned assets only, else 404; scope re-checked under the asset lock |
-| Inventory summary (not started) | 401 (contract) | 403 (contract) | Assigned assets only (contract §4) |
+| Inventory summary (#137) | 401 | 403 | Assigned assets only. Foreign assets are never counted (TS-17-01) |
 
 Lock order for custody changes is Asset first, then request or loan. Checkout, return and retire all take `Asset FOR UPDATE` and re-check scope under the lock (FEAT-04 TS-04R-19 pattern; PR #132 TS-15-06). A checkout that waited while its asset was retired answers 409 `ASSET_UNAVAILABLE` (review finding F-04 on #132).
 
@@ -421,27 +421,29 @@ The "Deployed architecture" table above remains correct for the platform. Change
 | --- | --- | --- |
 | Runtime | Cloud Run service `kitloop`, `asia-southeast1`, one image serving the API and the built client | table above; `infra/gcp/README.md` |
 | Database | Cloud SQL PostgreSQL 17, private IP, credentials in Secret Manager; migrations applied by the release job (`infra/gcp/release.sh`) | table above |
-| CI | `pull-request-ci.yml` on PRs into `sprint-1/2/3-staging` and `main`: offline checks of the GCP release tooling and the WIF trust policy, builds, server and client suites, Docker Compose smoke. `e2e-quota.yml`: spec 09 only. **The default Playwright suite (specs 00–08, 10–12) is not run in CI.** | workflow files |
+| CI | `pull-request-ci.yml` on PRs into `sprint-1/2/3-staging` and `main`: offline checks of the GCP release tooling and the WIF trust policy, builds, server and client suites, Docker Compose smoke. `e2e-quota.yml`: spec 09 only. **The default Playwright suite (specs 00–08, 10–15) is not run in CI.** | workflow files |
 | CD | `deploy.yml` on push to `main`; the release job runs only when `LAB5_DEPLOY_ENABLED == 'true'`; GitHub OIDC Workload Identity Federation (`id-token: write`, `vars.LAB5_DEPLOY_WIF_PROVIDER`), no stored key | `.github/workflows/deploy.yml` |
 | WIF verification | `wif-auth.yml` (keyless authentication check on `sprint-1-staging` and manual dispatch) and `wif-negative.yml` (untrusted-ref and wrong-audience probes must be rejected) | workflow files |
-| Serving (last record) | `e7c8401` (`d2-candidate`), revision `kitloop-e7c84019cfed-20261129155535`, deployed **manually, same SHA, through Cloud Shell** with `infra/gcp/release.sh` on 2026-11-29 23:01 ICT, because `deploy.yml` run 46273899299 skipped the release job. This replaces "Serving now: `69d4963`" in the table above. Current serving revision on 2026-12-04: **TBD** (not checked). | issue #105 comment 7258549147 |
-| Final release | Sprint 3 release PR to `main`, tag, deploy, post-deploy and persistence checks: **planned for 12 Dec**, not done | `sprint-3-contracts.md` §7 |
+| Serving (last record) | `e7c8401` (`d2-candidate`), revision `kitloop-e7c84019cfed-20261129155535`, deployed **manually, same SHA, through Cloud Shell** with `infra/gcp/release.sh` on 2026-11-29 23:01 ICT, because `deploy.yml` run 46273899299 skipped the release job. This replaces "Serving now: `69d4963`" in the table above. On 2026-12-06 15:12 ICT, while the R deploy waited for approval, `/api/version` still returned `e7c84019cfed…`. | issue #105 comment 7258549147 |
+| Final release | Release PR #139 (`sprint-3-staging` → `main`) merged as R = `4531801` on 2026-12-06. Both members authorized deployment path (a), the workflow, on #128. `LAB5_DEPLOY_ENABLED` was set to `true` before the merge, and `deploy.yml` run 47614690692 on R is **waiting for DEV4952's `lab5-production` approval** (2026-12-06 15:08 ICT). Tag `v1.0.0-final`, the serving revision, `/api/version` and the post-deploy and persistence checks: **TBD** (#128) | #128; `gh run view 47614690692` |
+| Bootstrap wait (#131) | `bootstrap.ts` waits at most 10 s for a pooled connection (`maxWait` 10 s, equal to Prisma's default `pool_timeout`), then a 30 s transaction timeout. Before, Prisma's default 2 s `maxWait` made a concurrent bootstrap on a slow connection fail with P2028 | PR #136, `03e02a3`; `bootstrap.ts` comment |
 | FR-15 migration | The final release will carry the first new migration since `69d4963`. Rollback rules are in the migration header (F.1). | migration header |
 
 ### F.5 Feature design status
 
-| Feature | Design source | Status at `1fe039d` |
+| Feature | Design source | Status at R (`4531801`) |
 | --- | --- | --- |
-| FR-13 overdue | `sprint-3-contracts.md` §1 | Implemented and on staging (#130) |
-| FR-14 create | `FEAT-07-asset-create.md` r1.1 | Implemented, on staging and `main` (#118, #122) |
-| FR-15 edit/retire | `sprint-3-contracts.md` §2, r1.4 §6.2 | Implemented and on staging (#132, `788ccc5`) |
-| FR-16 search/filter | `sprint-3-contracts.md` §3, r1.5 §6.3 | Implemented and on staging (#133, `1fe039d`) |
-| FR-17 summary | `sprint-3-contracts.md` §4 | **Not started** (#126); the list endpoint `GET /inventory/assets` is built (#132) |
+| FR-13 overdue | `sprint-3-contracts.md` §1 | Implemented; in R (#130, `93c0964`) |
+| FR-14 create | `FEAT-07-asset-create.md` r1.1 | Implemented; on `main` since `e7c8401` (#118, #122), and in R |
+| FR-15 edit/retire | `sprint-3-contracts.md` §2, r1.4 §6.2 | Implemented; in R (#132, `788ccc5`) |
+| FR-16 search/filter | `sprint-3-contracts.md` §3, r1.5 §6.3 | Implemented; in R (#133, `1fe039d`) |
+| FR-17 summary | `sprint-3-contracts.md` §4, r1.6 §6.4 | Implemented; in R (#137, `b1c5ded`). The list endpoint `GET /inventory/assets` came first, in #132 |
 
 ### F.6 Differences between the sections above and the code (not corrected above)
 
 1. §4 says "BorrowRequest status is `PENDING` or `CHECKED_OUT`" and the ER diagram has no close fields. The code has five statuses and the close fields (F.1).
 2. §1 and §3 say cancellation is not introduced. Cancel and decline exist (UAT-E01, PR #72), and BR-14 depends on them.
 3. §3's contract table has no rows for `/version`, `/ready`, `/requests/:id`, `/requests/:id/cancel`, `/requests/:id/decline`, `/loans/:id`, `/inventory/assets` (F.2).
+6. §5's FEAT-06 row says "scoped single-snapshot aggregate query". As built, the summary is computed in the application from one read of the scoped asset list (F.2), not from a SQL aggregate. Both read one snapshot, and the list and the counts cannot disagree.
 4. §6 says the catalog is "proposed authenticated". It is authenticated (`domainRouter.use(requireAuth)`).
 5. "Deployed architecture" says production serves `69d4963`. Since 2026-11-29 23:01 ICT the last recorded serving commit is `e7c8401` (F.4).

@@ -1,0 +1,13 @@
+# dir: server  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npm run build
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 1.4 GB
+# start: 2026-12-06T15:17:05+07:00
+
+> server@1.0.0 build
+> npm run typecheck && tsc -p tsconfig.build.json
+
+
+> server@1.0.0 typecheck
+> tsc --noEmit
+
+# end: 2026-12-06T15:17:19+07:00  exit: 0  duration: 16s

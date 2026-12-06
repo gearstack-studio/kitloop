@@ -1,0 +1,21 @@
+# dir: client  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npx vitest run tests/asset-create.test.tsx --reporter=verbose
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 3.39 GB
+# start: 2026-12-06T15:32:55+07:00
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-worktrees/final-R/client
+
+ ✓ tests/asset-create.test.tsx > FEAT-07 add equipment (mocked HTTP) > TS-14-11: posts exactly the four trimmed fields with CSRF, then notifies, clears the form and refreshes the catalog 1453ms
+ ✓ tests/asset-create.test.tsx > FEAT-07 add equipment (mocked HTTP) > TS-14-11: disables the form controls while the create is in flight 1373ms
+ ✓ tests/asset-create.test.tsx > FEAT-07 add equipment (mocked HTTP) > TS-14-12: a 400 shows each field message under its input and keeps the typed values 1051ms
+ ✓ tests/asset-create.test.tsx > FEAT-07 add equipment (mocked HTTP) > TS-14-12: a 409 shows the duplicate message under Asset ID and keeps the values 1100ms
+ ✓ tests/asset-create.test.tsx > FEAT-07 add equipment (mocked HTTP) > TS-14-12 (review F-06): a 403 shows the permission message and keeps the values 1030ms
+ ✓ tests/asset-create.test.tsx > FEAT-07 add equipment (mocked HTTP) > TS-14-12 (review F-06): a 401 ends the session with the session-ended notice 1182ms
+ ✓ tests/asset-create.test.tsx > FEAT-07 add equipment (mocked HTTP) > TS-14-13: a borrower sees no Add equipment form 26ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:32:58
+   Duration  9.96s (tests 75%, environment 19%, setup 3%, import 2%, transform 1%)
+
+# end: 2026-12-06T15:33:08+07:00  exit: 0  duration: 15s

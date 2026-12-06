@@ -1,0 +1,31 @@
+# dir: server  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npx prisma migrate deploy
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 1.41 GB
+# start: 2026-12-06T15:12:34+07:00
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "kitloop_test_final_r", schema "public" at "127.0.0.1:55132"
+
+5 migrations found in prisma/migrations
+
+Applying migration `20261102125822_auth_baseline`
+Applying migration `20261103090000_unique_pending_request`
+Applying migration `20261103100000_checked_out_request_status`
+Applying migration `20261121090000_request_lifecycle`
+Applying migration `20261204090000_asset_retired_close_reason`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261102125822_auth_baseline/
+    └─ migration.sql
+  └─ 20261103090000_unique_pending_request/
+    └─ migration.sql
+  └─ 20261103100000_checked_out_request_status/
+    └─ migration.sql
+  └─ 20261121090000_request_lifecycle/
+    └─ migration.sql
+  └─ 20261204090000_asset_retired_close_reason/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+# end: 2026-12-06T15:12:41+07:00  exit: 0  duration: 9s
