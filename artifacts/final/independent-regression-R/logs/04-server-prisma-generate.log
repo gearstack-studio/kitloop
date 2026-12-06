@@ -1,0 +1,23 @@
+# dir: server  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npx prisma generate
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 0.86 GB
+# start: 2026-12-06T15:14:08+07:00
+Prisma schema loaded from prisma\schema.prisma
+┌─────────────────────────────────────────────────────────┐
+│  Update available 6.19.3 -> 8.0.0-rc.40                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 300ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+# end: 2026-12-06T15:14:21+07:00  exit: 0  duration: 24s

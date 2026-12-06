@@ -1,0 +1,7 @@
+# dir: e2e  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npx playwright test
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e kitloop_e2e_final_r2), Windows 11, free RAM at start 2.3 GB
+# start: 2026-12-06T15:20:25+07:00
+Error: read ECONNRESET
+
+# end: 2026-12-06T15:20:45+07:00  exit: 1  duration: 23s

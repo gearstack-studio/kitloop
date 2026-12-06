@@ -1,0 +1,22 @@
+# dir: server  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npm test
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 1.57 GB
+# start: 2026-12-06T15:17:21+07:00
+
+> server@1.0.0 test
+> vitest run
+
+◇ injected env (4) from .env.test
+
+ RUN  v5.0.5 D:/SWE_Project/kitloop-worktrees/final-R/server
+
+
+ Test Files  30 passed (30)
+      Tests  274 passed (274)
+   Start at  15:17:23
+   Duration  128.08s (tests 89%, import 11%)
+
+    Isolate  30 workers spawned · ~366ms startup each (spawn + environment, per file)
+             at least ~10.62s faster with isolate: false — reuses workers across files instead of one per file
+
+# end: 2026-12-06T15:19:31+07:00  exit: 0  duration: 132s

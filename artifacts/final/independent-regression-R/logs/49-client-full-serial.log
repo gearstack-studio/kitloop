@@ -1,0 +1,19 @@
+# dir: client  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npx vitest run --no-file-parallelism
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 2.94 GB
+# start: 2026-12-06T15:33:20+07:00
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-worktrees/final-R/client
+
+Not implemented: Window's scrollTo() method
+
+ Test Files  19 passed (19)
+      Tests  154 passed (154)
+   Start at  15:33:22
+   Duration  82.73s (tests 46%, environment 42%, setup 7%, import 4%, transform 1%)
+
+Environment  jsdom was created 19 times · 32.70s total, 42% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+# end: 2026-12-06T15:34:45+07:00  exit: 0  duration: 87s
