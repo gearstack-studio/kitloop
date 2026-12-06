@@ -1,0 +1,24 @@
+stateDiagram-v2
+    direction LR
+    state "Borrow request" as RQ {
+        [*] --> PENDING: borrower submits (BR-06, BR-14 quota of 2)
+        PENDING --> CHECKED_OUT: assigned custodian checks out (BR-05, BR-07)
+        PENDING --> CANCELLED: borrower cancels own request
+        PENDING --> DECLINED: custodian declines with a reason
+        PENDING --> DECLINED: another borrower's request for the asset is checked out
+        PENDING --> DECLINED: asset retired (ASSET_RETIRED, FR-15)
+        note right of PENDING: EXPIRED exists in the enum but is reserved, no expiry runs (request-lifecycle.ts)
+    }
+    state "Loan" as LN {
+        [*] --> ACTIVE: created by checkout, dueAt later than checkedOutAt
+        ACTIVE --> RETURNED: custodian return (FR-12)
+        ACTIVE --> ACTIVE: overdue derived, now after dueAt (FR-13)
+    }
+    state "Asset" as AS {
+        state "CHECKED OUT" as CHECKED_OUT_A
+        [*] --> AVAILABLE: custodian creates (FR-14, unique Asset ID)
+        AVAILABLE --> CHECKED_OUT_A: checkout
+        CHECKED_OUT_A --> AVAILABLE: return
+        AVAILABLE --> RETIRED: retire (FR-15)
+        CHECKED_OUT_A --> CHECKED_OUT_A: retire refused 409 ASSET_HAS_ACTIVE_LOAN (BR-13)
+    }

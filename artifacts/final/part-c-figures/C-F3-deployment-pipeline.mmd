@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph GH[GitHub: gearstack-studio/kitloop]
+        PR[Feature or fix branch PR to sprint-3-staging] --> STG[sprint-3-staging]
+        STG --> REL[Release PR #139 to main]
+        REL --> MAIN[main: merge commit R 4531801]
+        MAIN --> CI[deploy.yml job 1: required build and test, Docker smoke]
+        CI --> GATE{lab5-production approval by DEV4952}
+        GATE --> JOB[deploy.yml job 2: Approved Cloud Run release]
+        MAIN -.-> TAG[Annotated tag v1.0.0-final]
+    end
+    JOB -->|OIDC token| WIF[Workload Identity Federation: kitloop-github-deploy pool]
+    WIF --> SA[Deployment service account]
+    subgraph GCP[GCP project, region asia-southeast1]
+        SA --> CB[Cloud Build: app image and migrate image]
+        CB --> AR[Artifact Registry]
+        SA --> MIG[Cloud Run job: prisma migrate deploy]
+        MIG --> SQL[(Cloud SQL PostgreSQL)]
+        SA --> CAND[Cloud Run revision kitloop-45318014f990-20261206103502 at 0 percent, tag candidate]
+        CAND -->|/api/version, /api/ready pass| SERVE[Route 100 percent traffic]
+        SERVE --> RUN[Cloud Run service kitloop]
+        RUN --> SQL
+    end
+    USERS[Borrowers and Custodians, browser] -->|HTTPS| RUN
