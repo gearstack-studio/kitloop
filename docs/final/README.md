@@ -30,7 +30,7 @@ Page numbers are filled after PDF rendering (`{{P_x}}` placeholders, as in the D
 | E. Demo video | 10 | {{P_E}} | Video title, link, release, timestamps; participation statement | AC-F3 | [part-e-demo-storyboard.md](part-e-demo-storyboard.md) |
 | Appendices | — | {{P_APP}} | See §3 | — | — |
 
-Supporting drafts in this folder: [evidence-index.md](evidence-index.md) (existing historical evidence) and [submission-checklist.md](submission-checklist.md) (AC-F1–AC-F4).
+Supporting drafts in this folder: [evidence-index.md](evidence-index.md) (existing historical evidence), [submission-checklist.md](submission-checklist.md) (AC-F1–AC-F4) and [part-a-demo-checklist.md](part-a-demo-checklist.md) (Part A screenshot checklist and Part E video script).
 
 ## 3. Appendices (inside the same PDF)
 
