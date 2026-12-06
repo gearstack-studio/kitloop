@@ -1,0 +1,29 @@
+[
+ {
+  "name": "P-01-api-version",
+  "at": "2026-12-06T13:45:04.523Z",
+  "url": "https://kitloop-610347790049.asia-southeast1.run.app/api/version",
+  "status": 200,
+  "body": "{\"commit\":\"45318014f990ac3f82e51db416c13c88e0a0b7af\"}"
+ },
+ {
+  "name": "P-03-anon-inventory-summary-401",
+  "at": "2026-12-06T13:45:04.678Z",
+  "url": "https://kitloop-610347790049.asia-southeast1.run.app/api/inventory/summary",
+  "status": 401,
+  "body": "{\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"Authentication required\"}}"
+ },
+ {
+  "name": "P-04-anon-loans-mine-401",
+  "at": "2026-12-06T13:45:04.962Z",
+  "url": "https://kitloop-610347790049.asia-southeast1.run.app/api/loans/mine",
+  "status": 401,
+  "body": "{\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"Authentication required\"}}"
+ },
+ {
+  "name": "P-02-login-page",
+  "at": "2026-12-06T13:45:07.052Z",
+  "url": "https://kitloop-610347790049.asia-southeast1.run.app/login",
+  "status": 200
+ }
+]
