@@ -1,0 +1,9 @@
+# dir: e2e  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npm ci
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 1.49 GB
+# start: 2026-12-06T15:12:22+07:00
+
+added 26 packages, and audited 27 packages in 7s
+
+found 0 vulnerabilities
+# end: 2026-12-06T15:12:29+07:00  exit: 0  duration: 10s

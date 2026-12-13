@@ -1,0 +1,17 @@
+# dir: client  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npm ci
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 1.4 GB
+# start: 2026-12-06T15:10:30+07:00
+
+added 251 packages, and audited 252 packages in 2m
+
+65 packages are looking for funding
+  run `npm fund` for details
+
+10 vulnerabilities (9 moderate, 1 critical)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+# end: 2026-12-06T15:12:19+07:00  exit: 0  duration: 111s

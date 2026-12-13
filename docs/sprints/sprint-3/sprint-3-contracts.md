@@ -13,6 +13,7 @@ Baseline: `sprint-3-staging` at `8f03034`. That is Sprint 1, the Lab 7 CR-01 rel
 | r1.4 | 2026-12-04 | yiiipunn's review of PR #132: §6.2 corrects the migration rollback note (F-01) and the request-vs-retire explanation (F-02), and records the checkout-vs-retire answer, now `ASSET_UNAVAILABLE` as §2 states (F-04), the mobile action sizing (F-05) and edit-form focus. r1.3 was labelled "status only" but also moved FR-15 retire ownership and recorded new decisions (partial edit, `declinedRequests`, editing retired assets through the API); yiiipunn accepted these as the FR-15 reviewer on PR #132 |
 | r1.5 | 2026-12-04 | Status only, no wording change to §3: §6.3 records FR-16 implemented and tested (#126, PR #133) and the four decisions §3 left open, which DEV4952 accepted on PR #133 |
 | r1.6 | 2026-12-04 | Status only, no wording change to §4: §6.4 records FR-17 implemented and tested (#126, PR #137) and the decisions §4 left open, for yiiipunn's review on PR #137. FR-17 owner is DEV4952, as §7 already states (#126 listed yiiipunn) |
+| r1.7 | 2026-12-06 | Status only, no contract wording change: §6.5 records the final release R = `4531801` (release PR #139), which contains FR-13 to FR-17, and the actual dates against the §7 targets. #127 |
 
 Conventions used by every contract below:
 - **Errors:** the existing envelope `{ error: { code, message, fields? } }`. The status codes are 401 `UNAUTHENTICATED`, 403 `FORBIDDEN` / `FORBIDDEN_ORIGIN` / `INVALID_CSRF`, 404 `NOT_FOUND` (no disclosure), 400 `VALIDATION_ERROR` / `INVALID_JSON`, and 413.
@@ -228,6 +229,20 @@ Decisions taken inside §4 where the contract was silent (for review on PR #137)
 3. **Labels.** The panel is a region "Inventory summary" with a description list: **Total**, **Available**, **Checked out**, **Retired**. "Checked out" follows the catalog's availability wording, not the API key `checkedOut`.
 4. **Refresh and errors.** The summary is read on sign-in, after every action (checkout, return, create, edit, retire) through the same refresh as the inventory list, and on retry. During a refresh the current counts stay on screen and the panel has `aria-busy="true"` (review F-02, RED `test(inventory)` commit, then GREEN). A superseded or late response is ignored. A 401 ends the session. Any other failure shows "Inventory summary could not be loaded." with a **Retry summary** button, independent of the inventory list panel.
 5. **Placement and roles.** The panel is shown above My inventory, for custodians only. Borrowers never see it and never call the endpoint (TS-17-04). The API answers 403 to borrowers and 401 to anonymous callers (TS-17-02).
+
+### 6.5 Status at the final release, 6 December (r1.7)
+
+R = `4531801` is the merge of release PR #139 (`sprint-3-staging` `49bd0b9` → `main`). DEV4952 merged it on 2026-12-06 at 12:46 ICT, after yiiipunn approved `49bd0b9`. Its tree equals `49bd0b9`.
+
+| Feature | Final PR, approval | Merged into `sprint-3-staging` | §7 target | In R | Deployed |
+| --- | --- | --- | --- | --- | --- |
+| FR-13 overdue | #130; yiiipunn APPROVED `ccb240a` | `93c0964`, 2026-12-04 02:08 ICT | 3 Dec | Yes | Yes (R, 2026-12-06 17:35 ICT) |
+| FR-15 edit and retire | #132; yiiipunn APPROVED `a50a111` | `788ccc5`, 2026-12-04 20:39 ICT | 6 Dec | Yes | Yes (R, 2026-12-06 17:35 ICT) |
+| FR-16 search and filter | #133; DEV4952 APPROVED `44c21be` | `1fe039d`, 2026-12-04 21:13 ICT | 7 Dec | Yes | Yes (R, 2026-12-06 17:35 ICT) |
+| FR-17 inventory summary | #137; yiiipunn APPROVED `09cbecd` (the "re-review pending" in §6.4 is closed) | `b1c5ded`, 2026-12-05 01:19 ICT | 9 Dec | Yes | Yes (R, 2026-12-06 17:35 ICT) |
+| #131 bootstrap wait (not a contract item) | #136; yiiipunn APPROVED `972562d` | `03e02a3`, 2026-12-05 00:34 ICT | — | Yes | Yes (R, 2026-12-06 17:35 ICT) |
+
+FR-13 was merged one day after its target; FR-15, FR-16 and FR-17 were merged before theirs. **Deployed (updated 2026-12-13, review F-01 on #141):** both members authorized deploying R through the workflow on #128. R is deployed: `deploy.yml` run [47614690692](https://github.com/gearstack-studio/kitloop/actions/runs/47614690692) **attempt 3, success**, 2026-12-06 17:35 ICT (DEV4952 approved `lab5-production`), revision `kitloop-45318014f990-20261206103502`, 100% traffic; the workflow's HTTP checks passed (`/`, `/api/health`, `/api/ready` 200; `/api/version` = `45318014f990…`). Tag `v1.0.0-final` (annotated, tag object `74f6a8c`) is on R. On 2026-12-13 R was redeployed with the same SHA (attempt 5, 10:42 ICT, revision `kitloop-45318014f990-20261213034203`, 100% traffic, the same checks passed); `/api/version` still returned R on 2026-12-13 12:09 ICT. Sources: [#128 release record](https://github.com/gearstack-studio/kitloop/issues/128#issuecomment-7457834439); the job logs of attempts 3 and 5. No comment on #128 records the reason for the 2026-12-13 redeploy. The tag, the post-deploy checks, the UAT re-tests and the final verification results are recorded on #128 and in the RTM final matrix, not here. The §7 table below is kept as the plan.
 
 ## 7. Remaining work to 13 December
 

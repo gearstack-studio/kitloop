@@ -1,0 +1,14 @@
+# dir: client  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npx vitest run tests/asset-create.test.tsx
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 1.8 GB
+# start: 2026-12-06T15:32:03+07:00
+
+ RUN  v5.1.0 D:/SWE_Project/kitloop-worktrees/final-R/client
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:32:07
+   Duration  11.25s (tests 68%, environment 25%, setup 4%, import 2%, transform 1%)
+
+# end: 2026-12-06T15:32:18+07:00  exit: 0  duration: 17s

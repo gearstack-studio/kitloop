@@ -1,0 +1,54 @@
+# dir: server  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npx tsx ../artifacts/deliverable-2/part-b/feat05-restart-readback.mjs
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 2.21 GB
+# start: 2026-12-06T15:34:51+07:00
+2026-12-06T08:34:54.585Z fixture: returned loan 9a0b576b-d2de-40b7-adfc-48674e13acea in kitloop_test_final_r
+2026-12-06T08:34:55.958Z API #1 pid 45388
+2026-12-06T08:34:56.466Z API #1 stopped
+2026-12-06T08:34:57.739Z API #2 pid 39284
+{
+  "before": {
+    "list": {
+      "status": "RETURNED",
+      "checkedOutAt": "2026-11-20T09:00:00.000Z",
+      "dueAt": "2026-11-22T09:00:00.000Z",
+      "returnedAt": "2026-11-21T15:30:00.000Z",
+      "returnCustodianId": "f54c68b6-2aa5-48ed-8935-c85d8d06f7e0",
+      "keys": "asset,assetId,borrowerId,checkedOutAt,checkoutCustodianId,dueAt,id,overdue,requestId,returnCustodianId,returnedAt,status"
+    },
+    "detail": {
+      "status": "RETURNED",
+      "checkedOutAt": "2026-11-20T09:00:00.000Z",
+      "dueAt": "2026-11-22T09:00:00.000Z",
+      "returnedAt": "2026-11-21T15:30:00.000Z",
+      "returnCustodianId": "f54c68b6-2aa5-48ed-8935-c85d8d06f7e0",
+      "keys": "asset,assetId,borrowerId,checkedOutAt,checkoutCustodianId,dueAt,id,overdue,requestId,returnCustodianId,returnedAt,status"
+    }
+  },
+  "after": {
+    "list": {
+      "status": "RETURNED",
+      "checkedOutAt": "2026-11-20T09:00:00.000Z",
+      "dueAt": "2026-11-22T09:00:00.000Z",
+      "returnedAt": "2026-11-21T15:30:00.000Z",
+      "returnCustodianId": "f54c68b6-2aa5-48ed-8935-c85d8d06f7e0",
+      "keys": "asset,assetId,borrowerId,checkedOutAt,checkoutCustodianId,dueAt,id,overdue,requestId,returnCustodianId,returnedAt,status"
+    },
+    "detail": {
+      "status": "RETURNED",
+      "checkedOutAt": "2026-11-20T09:00:00.000Z",
+      "dueAt": "2026-11-22T09:00:00.000Z",
+      "returnedAt": "2026-11-21T15:30:00.000Z",
+      "returnCustodianId": "f54c68b6-2aa5-48ed-8935-c85d8d06f7e0",
+      "keys": "asset,assetId,borrowerId,checkedOutAt,checkoutCustodianId,dueAt,id,overdue,requestId,returnCustodianId,returnedAt,status"
+    }
+  },
+  "row": {
+    "returnedAt": "2026-11-21T15:30:00.000Z",
+    "returnCustodianId": "f54c68b6-2aa5-48ed-8935-c85d8d06f7e0"
+  },
+  "foreignBorrowerDetail": 404,
+  "custodianMine": 403
+}
+2026-12-06T08:34:57.863Z TS-05R-07 restart readback: PASS
+# end: 2026-12-06T15:34:58+07:00  exit: 0  duration: 9s

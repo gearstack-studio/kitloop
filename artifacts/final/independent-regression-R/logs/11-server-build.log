@@ -1,0 +1,135 @@
+# dir: server  HEAD: 45318014f990ac3f82e51db416c13c88e0a0b7af  tracked changes: 0
+# command: npm run build
+# node v24.19.0, PostgreSQL 17 (local container 55132, db kitloop_test_final_r / e2e default), Windows 11, free RAM at start 1.36 GB
+# start: 2026-12-06T15:13:35+07:00
+
+> server@1.0.0 build
+> npm run typecheck && tsc -p tsconfig.build.json
+
+
+> server@1.0.0 typecheck
+> tsc --noEmit
+
+src/asset-create.ts(53,33): error TS2339: Property 'PrismaClientKnownRequestError' does not exist on type 'typeof Prisma'.
+src/asset-create.ts(53,66): error TS18046: 'error' is of type 'unknown'.
+src/asset-maintenance.ts(1,18): error TS2305: Module '"@prisma/client"' has no exported member 'RequestCloseReason'.
+src/asset-maintenance.ts(1,38): error TS2305: Module '"@prisma/client"' has no exported member 'RequestStatus'.
+src/asset-maintenance.ts(55,20): error TS2694: Namespace '"D:/SWE_Project/kitloop-worktrees/final-R/server/node_modules/.prisma/client/default".Prisma' has no exported member 'AssetSelect'.
+src/asset-maintenance.ts(65,78): error TS2694: Namespace '"D:/SWE_Project/kitloop-worktrees/final-R/server/node_modules/.prisma/client/default".Prisma' has no exported member 'AssetWhereInput'.
+src/asset-maintenance.ts(69,36): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/asset-maintenance.ts(95,36): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/asset-maintenance.ts(109,31): error TS2339: Property 'TransactionIsolationLevel' does not exist on type 'typeof Prisma'.
+src/asset-maintenance.ts(119,19): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/asset-maintenance.ts(130,50): error TS7006: Parameter 'asset' implicitly has an 'any' type.
+src/auth.ts(3,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+src/auth.ts(166,36): error TS7006: Parameter 'transaction' implicitly has an 'any' type.
+src/bootstrap.ts(1,37): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+src/bootstrap.ts(81,35): error TS7006: Parameter 'transaction' implicitly has an 'any' type.
+src/bootstrap.ts(109,31): error TS2339: Property 'TransactionIsolationLevel' does not exist on type 'typeof Prisma'.
+src/borrow-requests.ts(1,18): error TS2305: Module '"@prisma/client"' has no exported member 'RequestStatus'.
+src/borrow-requests.ts(45,46): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/borrow-requests.ts(62,35): error TS2339: Property 'TransactionIsolationLevel' does not exist on type 'typeof Prisma'.
+src/borrow-requests.ts(64,35): error TS2339: Property 'PrismaClientKnownRequestError' does not exist on type 'typeof Prisma'.
+src/borrow-requests.ts(65,13): error TS18046: 'error' is of type 'unknown'.
+src/borrow-requests.ts(73,13): error TS18046: 'error' is of type 'unknown'.
+src/borrow-requests.ts(76,13): error TS18046: 'error' is of type 'unknown'.
+src/borrow-requests.ts(87,20): error TS2694: Namespace '"D:/SWE_Project/kitloop-worktrees/final-R/server/node_modules/.prisma/client/default".Prisma' has no exported member 'BorrowRequestInclude'.
+src/catalog-search.ts(50,23): error TS2694: Namespace '"D:/SWE_Project/kitloop-worktrees/final-R/server/node_modules/.prisma/client/default".Prisma' has no exported member 'AssetWhereInput'.
+src/catalog-search.ts(73,11): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/catalog-search.ts(74,16): error TS7031: Binding element 'state' implicitly has an 'any' type.
+src/catalog-search.ts(75,16): error TS7031: Binding element 'state' implicitly has an 'any' type.
+src/catalog-search.ts(76,13): error TS7031: Binding element 'row' implicitly has an 'any' type.
+src/catalog-search.ts(76,18): error TS7031: Binding element 'state' implicitly has an 'any' type.
+src/checkout.ts(1,18): error TS2305: Module '"@prisma/client"' has no exported member 'RequestCloseReason'.
+src/checkout.ts(1,38): error TS2305: Module '"@prisma/client"' has no exported member 'RequestStatus'.
+src/checkout.ts(1,58): error TS2305: Module '"@prisma/client"' has no exported member 'Loan'.
+src/checkout.ts(49,33): error TS2339: Property 'PrismaClientKnownRequestError' does not exist on type 'typeof Prisma'.
+src/checkout.ts(50,7): error TS18046: 'error' is of type 'unknown'.
+src/checkout.ts(50,33): error TS18046: 'error' is of type 'unknown'.
+src/checkout.ts(51,21): error TS18046: 'error' is of type 'unknown'.
+src/checkout.ts(52,10): error TS18046: 'error' is of type 'unknown'.
+src/checkout.ts(88,93): error TS2694: Namespace '"D:/SWE_Project/kitloop-worktrees/final-R/server/node_modules/.prisma/client/default".Prisma' has no exported member 'LoanInclude'.
+src/checkout.ts(96,20): error TS2694: Namespace '"D:/SWE_Project/kitloop-worktrees/final-R/server/node_modules/.prisma/client/default".Prisma' has no exported member 'LoanInclude'.
+src/checkout.ts(100,50): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/checkout.ts(146,33): error TS2339: Property 'TransactionIsolationLevel' does not exist on type 'typeof Prisma'.
+src/domain.ts(1,10): error TS2305: Module '"@prisma/client"' has no exported member 'RequestStatus'.
+src/domain.ts(1,25): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+src/domain.ts(166,27): error TS7006: Parameter 'loan' implicitly has an 'any' type.
+src/domain.ts(179,27): error TS7006: Parameter 'loan' implicitly has an 'any' type.
+src/lifecycle-rollout.ts(27,33): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/lifecycle-rollout.ts(34,31): error TS2339: Property 'TransactionIsolationLevel' does not exist on type 'typeof Prisma'.
+src/lifecycle-rollout.ts(41,43): error TS2339: Property 'sql' does not exist on type 'typeof Prisma'.
+src/lifecycle-rollout.ts(41,76): error TS2339: Property 'join' does not exist on type 'typeof Prisma'.
+src/lifecycle-rollout.ts(41,111): error TS2339: Property 'empty' does not exist on type 'typeof Prisma'.
+src/lifecycle-rollout.ts(44,49): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/lifecycle-rollout.ts(46,14): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/lifecycle-rollout.ts(47,14): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/lifecycle-rollout.ts(47,19): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/loan-return.ts(30,104): error TS2694: Namespace '"D:/SWE_Project/kitloop-worktrees/final-R/server/node_modules/.prisma/client/default".Prisma' has no exported member 'LoanWhereInput'.
+src/loan-return.ts(31,36): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/loan-return.ts(53,31): error TS2339: Property 'TransactionIsolationLevel' does not exist on type 'typeof Prisma'.
+src/reconcile-competing-requests.ts(48,21): error TS2339: Property 'sql' does not exist on type 'typeof Prisma'.
+src/reconcile-competing-requests.ts(48,54): error TS2339: Property 'join' does not exist on type 'typeof Prisma'.
+src/reconcile-competing-requests.ts(48,106): error TS2339: Property 'empty' does not exist on type 'typeof Prisma'.
+src/reconcile-competing-requests.ts(74,33): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/reconcile-competing-requests.ts(77,31): error TS2339: Property 'TransactionIsolationLevel' does not exist on type 'typeof Prisma'.
+src/reconcile-competing-requests.ts(82,33): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/reconcile-competing-requests.ts(93,24): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/reconcile-competing-requests.ts(94,31): error TS2339: Property 'TransactionIsolationLevel' does not exist on type 'typeof Prisma'.
+src/reconcile-competing-requests.ts(117,57): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/reconcile-competing-requests.ts(120,55): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/reconcile-competing-requests.ts(125,56): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/request-lifecycle.ts(1,18): error TS2305: Module '"@prisma/client"' has no exported member 'RequestCloseReason'.
+src/request-lifecycle.ts(1,38): error TS2305: Module '"@prisma/client"' has no exported member 'RequestStatus'.
+src/request-lifecycle.ts(43,23): error TS2694: Namespace '"D:/SWE_Project/kitloop-worktrees/final-R/server/node_modules/.prisma/client/default".Prisma' has no exported member 'BorrowRequestWhereInput'.
+src/request-lifecycle.ts(47,44): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/request-lifecycle.ts(67,33): error TS2339: Property 'TransactionIsolationLevel' does not exist on type 'typeof Prisma'.
+tests/asset-create.test.ts(3,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/asset-create.test.ts(70,45): error TS7006: Parameter 'a' implicitly has an 'any' type.
+tests/asset-create.test.ts(89,45): error TS7006: Parameter 'a' implicitly has an 'any' type.
+tests/asset-create.test.ts(206,45): error TS7006: Parameter 'a' implicitly has an 'any' type.
+tests/asset-maintenance.test.ts(4,10): error TS2305: Module '"@prisma/client"' has no exported member 'RequestCloseReason'.
+tests/asset-maintenance.test.ts(4,30): error TS2305: Module '"@prisma/client"' has no exported member 'RequestStatus'.
+tests/asset-maintenance.test.ts(4,45): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/asset-maintenance.test.ts(228,37): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+tests/asset-maintenance.test.ts(251,37): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+tests/auth.test.ts(2,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/bootstrap.test.ts(1,24): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/bootstrap.test.ts(70,46): error TS7006: Parameter 'transaction' implicitly has an 'any' type.
+tests/borrow-requests.test.ts(2,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/borrowing-quota.test.ts(2,18): error TS2305: Module '"@prisma/client"' has no exported member 'RequestStatus'.
+tests/borrowing-quota.test.ts(2,33): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/borrowing-quota.test.ts(189,26): error TS2339: Property 'PrismaClientKnownRequestError' does not exist on type 'typeof Prisma'.
+tests/borrowing-quota.test.ts(358,41): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/borrowing-quota.test.ts(361,27): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/catalog-search.test.ts(2,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/catalog-search.test.ts(177,61): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/catalog.test.ts(2,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/checkout-unit.test.ts(6,14): error TS2339: Property 'PrismaClientKnownRequestError' does not exist on type 'typeof Prisma'.
+tests/checkout.test.ts(2,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/checkout.test.ts(196,37): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+tests/inventory-summary.test.ts(5,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/lifecycle-rollout.test.ts(2,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/loan-duration.test.ts(2,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/loan-return-clock.test.ts(2,10): error TS2305: Module '"@prisma/client"' has no exported member 'RequestStatus'.
+tests/loan-return-clock.test.ts(2,25): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/loan-return.test.ts(3,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/loan-return.test.ts(276,37): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+tests/overdue.test.ts(5,10): error TS2305: Module '"@prisma/client"' has no exported member 'RequestStatus'.
+tests/overdue.test.ts(5,25): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/readable-names.test.ts(2,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/reconcile-competing-requests.test.ts(2,10): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/request-lifecycle.test.ts(2,32): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+tests/request-lifecycle.test.ts(274,17): error TS2694: Namespace '"D:/SWE_Project/kitloop-worktrees/final-R/server/node_modules/.prisma/client/default".Prisma' has no exported member 'BorrowRequestUpdateInput'.
+tests/request-lifecycle.test.ts(303,28): error TS2347: Untyped function calls may not accept type arguments.
+tests/request-lifecycle.test.ts(305,27): error TS2347: Untyped function calls may not accept type arguments.
+tests/request-lifecycle.test.ts(307,37): error TS7031: Binding element '_a' implicitly has an 'any' type.
+tests/request-lifecycle.test.ts(307,54): error TS7031: Binding element '_r' implicitly has an 'any' type.
+tests/request-lifecycle.test.ts(307,70): error TS7031: Binding element '_c' implicitly has an 'any' type.
+tests/request-lifecycle.test.ts(308,26): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/request-lifecycle.test.ts(309,28): error TS2347: Untyped function calls may not accept type arguments.
+tests/request-lifecycle.test.ts(312,25): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/request-lifecycle.test.ts(320,29): error TS2347: Untyped function calls may not accept type arguments.
+tests/returned-loans.test.ts(5,10): error TS2305: Module '"@prisma/client"' has no exported member 'RequestStatus'.
+tests/returned-loans.test.ts(5,25): error TS2305: Module '"@prisma/client"' has no exported member 'Role'.
+# end: 2026-12-06T15:13:42+07:00  exit: 2  duration: 9s
