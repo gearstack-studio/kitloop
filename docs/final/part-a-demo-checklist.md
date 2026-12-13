@@ -1,6 +1,6 @@
 # Part A demo screenshot checklist and Part E video script (DRAFT)
 
-> **DRAFT, issue #129. Prepared 2026-12-06. Nothing here has been captured or recorded.** Use it only once production `GET /api/version` returns the final release R = `45318014f990ac3f82e51db416c13c88e0a0b7af` (#139). Until then, the deploy (`deploy.yml` run 47614690692) is waiting for approval (#128). A screenshot or clip taken on any other version is not Part A or Part E evidence. Label it "historical" with its version, or discard it.
+> **DRAFT, issue #129. Prepared 2026-12-06; precondition updated 2026-12-13 (review F-01 on #140).** Use it only while production `GET /api/version` returns the final release R = `45318014f990ac3f82e51db416c13c88e0a0b7af` (#139). **This precondition is met:** R has served since 2026-12-06 17:35 ICT (run 47614690692 attempt 3, revision `kitloop-45318014f990-20261206103502`); after the same-SHA redeploy of 2026-12-13 (attempt 5, revision `kitloop-45318014f990-20261213034203`) `/api/version` still returns R (re-checked 2026-12-13 12:09 ICT). Name the revision serving at capture time in each caption. **No item below has been captured on production yet.** `artifacts/final/part-a-capture-R/` is a local build of R with synthetic data plus anonymous read-only production GETs; it does not fill the Captured/Result columns. A screenshot or clip taken on any other version is not Part A or Part E evidence. Label it "historical" with its version, or discard it.
 
 ## 1. Rules for every capture
 

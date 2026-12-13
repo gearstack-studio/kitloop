@@ -1,6 +1,6 @@
 # Evidence index (DRAFT)
 
-> **DRAFT, issue #129. Every item below is HISTORICAL.** It was produced for an earlier sprint, lab or D2 on an earlier commit. None of it is final-release evidence and none of it may be captioned as verification of the final version. In the final PDF, cite these only as history (for example in Part B) with their original version and date. Final Part A/D evidence is **TBD** (#128) and is added in §3 when it exists.
+> **DRAFT, issue #129. Every item below is HISTORICAL.** It was produced for an earlier sprint, lab or D2 on an earlier commit. None of it is final-release evidence and none of it may be captioned as verification of the final version. In the final PDF, cite these only as history (for example in Part B) with their original version and date. Final-release records are listed separately in §3 as they come to exist (updated 2026-12-13: CI and deploy records recorded; Part A production demos, test excerpts and independent UAT still **TBD**, #128).
 >
 > Index built on 2026-12-04 from the files in `docs/` and `artifacts/` at `sprint-3-staging` `93c0964` (≈450 files); the two Sprint 3 folders added by #132 and #133 were indexed at `1fe039d`, and the two added by #136 and #137 at the final release R = `4531801` (2026-12-06). Commit and date columns come from the README/evidence files themselves; "see file" means the folder states its own provenance.
 
@@ -48,8 +48,9 @@ Not in the repository: the D2 production verification evidence (V1–V5, deploy-
 
 | ID | Evidence | Version | Path | Status |
 | --- | --- | --- | --- | --- |
-| TBD | Final CI runs | TBD | TBD | TBD |
-| TBD | Final deploy record and `/api/version` | TBD | TBD | TBD |
+| F-CI | Final CI: `deploy.yml` run 47614690692 "Required build and test" (attempts 3, 4, 5 success); PR CI on the same tree `49bd0b9`, runs 47543810989 and 47543810992 | R `4531801` | GitHub Actions (no repository file) | Recorded |
+| F-DEP | Final deploy record and `/api/version`: attempt 3 (2026-12-06 17:35 ICT, revision `kitloop-45318014f990-20261206103502`) and the same-SHA redeploy attempt 5 (2026-12-13 10:42 ICT, revision `kitloop-45318014f990-20261213034203`) | R `4531801` | [#128 release record](https://github.com/gearstack-studio/kitloop/issues/128#issuecomment-7457834439); run 47614690692 job logs | Recorded (workflow HTTP checks only; signed-in smoke and persistence are Part D, #128) |
+| F-A-LOCAL | Part A element screenshots and API evidence from a **local** build of R (synthetic DB), plus anonymous read-only production GETs | R `4531801` (local; production anonymous only) | `artifacts/final/part-a-capture-R/` (#140) | Local only: not production demo evidence |
 | TBD | Part A captioned demos (persisted retrieval, retire-with-active-loan rejection, BR-14 rejection, forbidden role, ownership denial) | TBD | TBD | TBD |
 | TBD | Two test excerpts (one domain/cross-feature rule, one access restriction) | TBD | TBD | TBD |
 | TBD | Independent UAT re-test | TBD | TBD | TBD |
