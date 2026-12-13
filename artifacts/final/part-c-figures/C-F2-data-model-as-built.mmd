@@ -1,0 +1,55 @@
+erDiagram
+    USER ||--o{ SESSION : holds
+    USER ||--o{ CUSTODIAN_ASSET : manages
+    ASSET ||--o{ CUSTODIAN_ASSET : assigned_to
+    USER ||--o{ BORROW_REQUEST : submits
+    USER o|--o{ BORROW_REQUEST : closes
+    ASSET ||--o{ BORROW_REQUEST : requested_for
+    BORROW_REQUEST ||--o| LOAN : results_in
+    ASSET ||--o{ LOAN : loan_history
+    USER ||--o{ LOAN : borrows
+    USER ||--o{ LOAN : checks_out
+    USER o|--o{ LOAN : records_return
+    USER {
+        uuid id PK
+        string username UK
+        string passwordHash
+        Role role "BORROWER or CUSTODIAN"
+    }
+    SESSION {
+        string tokenHash PK
+        uuid userId FK
+        timestamptz expiresAt
+    }
+    CUSTODIAN_ASSET {
+        uuid custodianId PK
+        string assetId PK
+    }
+    ASSET {
+        string assetId PK
+        string name
+        string category
+        string description
+        timestamptz retiredAt "null = in service"
+    }
+    BORROW_REQUEST {
+        uuid id PK
+        uuid borrowerId FK
+        string assetId FK
+        timestamptz submittedAt
+        RequestStatus status
+        timestamptz closedAt
+        RequestCloseReason closeReason
+        uuid closedById FK
+    }
+    LOAN {
+        uuid id PK
+        uuid requestId UK
+        string assetId FK
+        uuid borrowerId FK
+        uuid checkoutCustodianId FK
+        timestamptz checkedOutAt
+        timestamptz dueAt "CHECK dueAt > checkedOutAt"
+        timestamptz returnedAt "null = active"
+        uuid returnCustodianId FK
+    }

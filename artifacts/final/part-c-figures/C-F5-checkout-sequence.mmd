@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor C as Authorized Custodian
+    participant UI as Custodian UI
+    participant API as API and Loan Service
+    participant DB as PostgreSQL transaction
+    C->>UI: Confirm handoff, request, asset and due date
+    UI->>API: POST request checkout
+    API->>API: Validate session, role and input
+    API->>DB: Begin, lock asset, then request
+    API->>DB: Recheck authority, availability and pending request match
+    alt Valid transition
+        API->>DB: Insert loan and set request CHECKED_OUT
+        API->>DB: Commit
+        API-->>UI: 201 loan and checked-out request
+    else Conflict or validation failure
+        API->>DB: Roll back
+        API-->>UI: Safe error, no partial transition
+    end

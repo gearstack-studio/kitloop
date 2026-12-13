@@ -1,0 +1,40 @@
+  1) [chromium] › capture\part-a-capture.spec.ts:100:5 › A-02 retire with an active loan is refused (409), nothing changes 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('region', { name: 'My inventory' }).getByRole('button', { name: /^Retire .*KL-CAM-001$/ })
+
+
+      100 | test("A-02 retire with an active loan is refused (409), nothing changes", async ({ page }) => {
+      101 |   await login(page, "custodianA");
+    > 102 |   await inventory(page).getByRole("button", { name: /^Retire .*KL-CAM-001$/ }).click();
+          |                                                                                ^
+      103 |   await page.getByRole("button", { name: /^Confirm retirement of .*KL-CAM-001$/ }).click();
+      104 |   await page.waitForTimeout(1000);
+      105 |   await shotPage(page, "A-02a-retire-refused-viewport");
+        at d:\SWE_Project\kitloop-worktrees\final-R\e2e\capture\part-a-capture.spec.ts:102:80
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-capture\part-a-capture-A-02-retire-f0382-refused-409-nothing-changes-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-capture\part-a-capture-A-02-retire-f0382-refused-409-nothing-changes-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-capture\part-a-capture-A-02-retire-f0382-refused-409-nothing-changes-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-capture\part-a-capture-A-02-retire-f0382-refused-409-nothing-changes-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-capture\part-a-capture-A-02-retire-f0382-refused-409-nothing-changes-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › capture\part-a-capture.spec.ts:100:5 › A-02 retire with an active loan is refused (409), nothing changes 
+  6 did not run
+  5 passed (1.3m)

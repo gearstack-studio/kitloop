@@ -1,6 +1,6 @@
 # Part B: Release history and Issue → PR chains (DRAFT)
 
-> **DRAFT, issue #129.** Collected 2026-12-04 with `git fetch origin --prune --tags`, `git tag -l`, `git log origin/main --first-parent`, `gh release list`, `gh pr view <n> --json …,reviews` and `gh issue view <n>`. GitHub timestamps are UTC; ICT = UTC+7. The final Sprint 3 release row is **TBD** (#128).
+> **DRAFT, issue #129.** Collected 2026-12-04 and refreshed 2026-12-06 (after the final release PR #139 merged) with `git fetch origin --prune --tags`, `git tag -l`, `git log origin/main --first-parent`, `gh release list`, `gh pr view <n> --json …,reviews` and `gh issue view <n>`. GitHub timestamps are UTC; ICT = UTC+7. The final release row was filled up to the merge; **its deploy and tag were added on 2026-12-13 (review F-01 on #140)** from the [#128 release record](https://github.com/gearstack-studio/kitloop/issues/128#issuecomment-7457834439) and the run 47614690692 job logs.
 
 ## B.1 Release / history table (Sprints 1–3)
 
@@ -16,11 +16,11 @@
 | 6 | Lab 7 CR-01 maintenance (BR-14 quota) | #97 (yiiipunn → DEV4952 APPROVED) | `69d4963` | 2026-11-28 18:36 | — | Deployed; quota activated 2026-11-29 00:17 ICT (historical) |
 | 7 | Sprint 2 release | #117 `sprint-2-staging` → `main` (yiiipunn → DEV4952 DISMISSED `25565f5`, APPROVED `0f8f1c0`) | `7028470` | 2026-11-29 20:22 | `sprint-2` → `7028470` | |
 | 8 | D2 candidate (Sprint 1 + 2 + FR-14) | #122 `sprint-3-staging` → `main` (yiiipunn → DEV4952 APPROVED `a05dd6b`) | `e7c8401` | 2026-11-29 21:37 | `d2-candidate` → `e7c8401` | Manual same-SHA deploy 2026-11-29 23:01 ICT, both members authorized on #105. Still served on 2026-12-04 |
-| 9 | **Final Sprint 3 release** | **TBD** | **TBD** | **TBD** | **TBD** | #128 |
+| 9 | **Final release (Sprints 1–3)** | #139 `sprint-3-staging` → `main` (DEV4952 → yiiipunn APPROVED `49bd0b9`; merged by DEV4952) | `4531801` | 2026-12-06 12:46 | `v1.0.0-final` → `4531801` (annotated, tag object `74f6a8c`, created by DEV4952 after the deploy) | Both members authorized deploy path (a), the workflow, on #128. `LAB5_DEPLOY_ENABLED` was set to `true` at 12:46:33, before the merge. `deploy.yml` run [47614690692](https://github.com/gearstack-studio/kitloop/actions/runs/47614690692): attempts 1 and 2 cancelled, because "prevent self-review" blocked DEV4952, the only reviewer, while the run's actor stayed DEV4952; with both members agreeing the rule was turned off for one approval and turned back on (disclosure on #128). **Attempt 3: DEV4952 approved; success 2026-12-06 17:35 ICT**, revision `kitloop-45318014f990-20261206103502`, 100% traffic, `/api/version` = R; `LAB5_DEPLOY_ENABLED` back to `false`. **Same-SHA redeploy:** attempt 4 (2026-12-12, release job skipped) and attempt 5 (2026-12-13 10:21–10:43 ICT, success, revision `kitloop-45318014f990-20261213034203`, `/api/version` = R); no comment on #128 records its reason |
 
 Disclosures carried from D2 (#105): the #117 and #122 releases were merged before one member's written release authorization existed on #105; both are recorded there. PR #123 (D2 report source) was merged into `sprint-3-staging` with no GitHub review recorded.
 
-Sprint 3 work on `sprint-3-staging` since `d2-candidate` (not yet on `main`): #123 (D2 docs), #130 FR-13 (`93c0964`, 2026-12-04 02:08 ICT), #132 FR-15 (`788ccc5`, 2026-12-04 20:39 ICT), #133 FR-16 (`1fe039d`, 2026-12-04 21:13 ICT). Open: #134 and #135 (final-delivery docs), #136 (#131 bootstrap fix). FR-17 not started.
+Sprint 3 work released in #139 (on `sprint-3-staging` after `d2-candidate`): #123 (D2 docs), #130 FR-13 (`93c0964`, 2026-12-04 02:08 ICT), #132 FR-15 (`788ccc5`, 2026-12-04 20:39 ICT), #133 FR-16 (`1fe039d`, 2026-12-04 21:13 ICT), #136 #131 bootstrap fix (`03e02a3`, 2026-12-05 00:34 ICT), #137 FR-17 (`b1c5ded`, 2026-12-05 01:19 ICT), #134 and #135 (final-delivery drafts, `3327eee`, `9e5cf09`, 2026-12-05 01:43 ICT), #138 (Part D draft, README and setup, `49bd0b9`, 2026-12-05 23:44 ICT).
 
 ## B.2 Two Issue → branch → PR → review → staging → release chains
 

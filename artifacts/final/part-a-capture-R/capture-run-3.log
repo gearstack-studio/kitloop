@@ -1,0 +1,17 @@
+
+Running 12 tests using 1 worker
+
+  ok  1 [chromium] › capture\part-a-capture.spec.ts:43:5 › A-11 anonymous requests are 401 (116ms)
+  ok  2 [chromium] › capture\part-a-capture.spec.ts:51:5 › A-06 borrower catalog, search and filter (3.9s)
+  ok  3 [chromium] › capture\part-a-capture.spec.ts:61:5 › A-10a custodian summary before (2.5s)
+  ok  4 [chromium] › capture\part-a-capture.spec.ts:70:5 › A-07 request and checkout (6.0s)
+  ok  5 [chromium] › capture\part-a-capture.spec.ts:92:5 › A-10b summary after checkout (3.1s)
+  ok  6 [chromium] › capture\part-a-capture.spec.ts:100:5 › A-02 retire with an active loan is refused (409), nothing changes (2.1s)
+  ok  7 [chromium] › capture\part-a-capture.spec.ts:115:5 › A-04 borrower is forbidden from the custodian summary and retire (403) (1.9s)
+  ok  8 [chromium] › capture\part-a-capture.spec.ts:125:5 › A-05 borrower B cannot read or return borrower A's loan (3.7s)
+  ok  9 [chromium] › capture\part-a-capture.spec.ts:139:5 › A-08 overdue badge (4.5s)
+  ok 10 [chromium] › capture\part-a-capture.spec.ts:152:5 › A-07e return, then A-02c retire succeeds, A-10c/d summary (4.7s)
+  ok 11 [chromium] › capture\part-a-capture.spec.ts:174:5 › A-01 persisted returned loan read back in a new session (2.7s)
+  ok 12 [chromium] › capture\part-a-capture.spec.ts:186:5 › A-09 custodian adds and edits an asset (4.0s)
+
+  12 passed (56.8s)
