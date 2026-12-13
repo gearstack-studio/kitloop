@@ -236,13 +236,13 @@ R = `4531801` is the merge of release PR #139 (`sprint-3-staging` `49bd0b9` → 
 
 | Feature | Final PR, approval | Merged into `sprint-3-staging` | §7 target | In R | Deployed |
 | --- | --- | --- | --- | --- | --- |
-| FR-13 overdue | #130; yiiipunn APPROVED `ccb240a` | `93c0964`, 2026-12-04 02:08 ICT | 3 Dec | Yes | Not yet |
-| FR-15 edit and retire | #132; yiiipunn APPROVED `a50a111` | `788ccc5`, 2026-12-04 20:39 ICT | 6 Dec | Yes | Not yet |
-| FR-16 search and filter | #133; DEV4952 APPROVED `44c21be` | `1fe039d`, 2026-12-04 21:13 ICT | 7 Dec | Yes | Not yet |
-| FR-17 inventory summary | #137; yiiipunn APPROVED `09cbecd` (the "re-review pending" in §6.4 is closed) | `b1c5ded`, 2026-12-05 01:19 ICT | 9 Dec | Yes | Not yet |
-| #131 bootstrap wait (not a contract item) | #136; yiiipunn APPROVED `972562d` | `03e02a3`, 2026-12-05 00:34 ICT | — | Yes | Not yet |
+| FR-13 overdue | #130; yiiipunn APPROVED `ccb240a` | `93c0964`, 2026-12-04 02:08 ICT | 3 Dec | Yes | Yes (R, 2026-12-06 17:35 ICT) |
+| FR-15 edit and retire | #132; yiiipunn APPROVED `a50a111` | `788ccc5`, 2026-12-04 20:39 ICT | 6 Dec | Yes | Yes (R, 2026-12-06 17:35 ICT) |
+| FR-16 search and filter | #133; DEV4952 APPROVED `44c21be` | `1fe039d`, 2026-12-04 21:13 ICT | 7 Dec | Yes | Yes (R, 2026-12-06 17:35 ICT) |
+| FR-17 inventory summary | #137; yiiipunn APPROVED `09cbecd` (the "re-review pending" in §6.4 is closed) | `b1c5ded`, 2026-12-05 01:19 ICT | 9 Dec | Yes | Yes (R, 2026-12-06 17:35 ICT) |
+| #131 bootstrap wait (not a contract item) | #136; yiiipunn APPROVED `972562d` | `03e02a3`, 2026-12-05 00:34 ICT | — | Yes | Yes (R, 2026-12-06 17:35 ICT) |
 
-FR-13 was merged one day after its target; FR-15, FR-16 and FR-17 were merged before theirs. **Deployed:** both members authorized deploying R through the workflow on #128. On 2026-12-06 15:12 ICT `deploy.yml` run 47614690692 was waiting for the `lab5-production` approval and production still served `e7c84019cfed…`. The tag, the post-deploy checks, the UAT re-tests and the final verification results are recorded on #128 and in the RTM final matrix, not here. The §7 table below is kept as the plan.
+FR-13 was merged one day after its target; FR-15, FR-16 and FR-17 were merged before theirs. **Deployed (updated 2026-12-13, review F-01 on #141):** both members authorized deploying R through the workflow on #128. R is deployed: `deploy.yml` run [47614690692](https://github.com/gearstack-studio/kitloop/actions/runs/47614690692) **attempt 3, success**, 2026-12-06 17:35 ICT (DEV4952 approved `lab5-production`), revision `kitloop-45318014f990-20261206103502`, 100% traffic; the workflow's HTTP checks passed (`/`, `/api/health`, `/api/ready` 200; `/api/version` = `45318014f990…`). Tag `v1.0.0-final` (annotated, tag object `74f6a8c`) is on R. On 2026-12-13 R was redeployed with the same SHA (attempt 5, 10:42 ICT, revision `kitloop-45318014f990-20261213034203`, 100% traffic, the same checks passed); `/api/version` still returned R on 2026-12-13 12:09 ICT. Sources: [#128 release record](https://github.com/gearstack-studio/kitloop/issues/128#issuecomment-7457834439); the job logs of attempts 3 and 5. No comment on #128 records the reason for the 2026-12-13 redeploy. The tag, the post-deploy checks, the UAT re-tests and the final verification results are recorded on #128 and in the RTM final matrix, not here. The §7 table below is kept as the plan.
 
 ## 7. Remaining work to 13 December
 
